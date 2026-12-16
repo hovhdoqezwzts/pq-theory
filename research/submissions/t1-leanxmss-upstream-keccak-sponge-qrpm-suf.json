@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Adaptive strong unforgeability of upstream leanXMSS with bidirectional quantum access to an ideal Keccak permutation",
+  "claim": "Lean 4.36.0 theorem leanxmss_upstream_keccak_sponge_qrpm_suf proves two statements for the keygen, sign and verify functions of Statement.LeanXmss. First, for every P : Equiv.Perm KeccakState, secret key, leaf and message, if signing returns some signature then verification accepts it under the generated public key.\n\nSecond, sample P uniformly and independently sample the 32 secret-key bytes uniformly. The public key, signing responses and verification all use the same P. The quantum oracle adds the value of P or its inverse to the answer register, with direction selected by a Boolean input. The theorem quantifies over additive commutative group structures on KeccakState, local interpretations, registers and initial substates. For any finite number of signing slots the adversary can choose classical leaf/message requests adaptively, keep quantum state between requests and finish early. A repeated leaf returns none. A win requires acceptance and no previous response returning that exact signature for its leaf and message.\n\nFor every natural q, budget q implies win <= (2*q + 233)^2 / 2^86. In particular, budget (2^20) -> win <= 1 / 2^43. The query budget applies to the entire adversary for every public key and signing reply function. The bound has no multiplicative signing-slot factor.",
+  "novelty": "The proof connects the upstream byte encodings and eight-block leaf hash to a bidirectional permutation game without replacing the sponge by independent digest oracles. It changes the key and signing distributions by swaps and averages over permutations that agree on a fixed set. A history-dependent comparison accounts for adaptive requests. The reduction simulates the transformed oracle with at most two queries per adversary query and appends a classical verifier of depth at most 233: one message hash, up to 192 chain steps, eight leaf blocks and 32 authentication nodes. On the unassigned inputs and outputs the remaining oracle is a uniform bijection. The proof bounds the weight of partial graphs witnessing a relevant digest or capacity event and combines the comparisons on square roots of probabilities before squaring.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1326",
+      "relationship": "The sibling proof studies the same upstream algorithms and adaptive signing interface with a forward random function. This proof must preserve bijectivity and handle inverse queries to the same permutation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1477",
+      "relationship": "Related two-way ideal-permutation sponge analysis. Here the partial permutation seen by the signature verifier must also respect a previously fixed graph from the signing and key-generation computations."
+    },
+    {
+      "reference": "Post-quantum Security of the Sponge Construction. https://eprint.iacr.org/2017/771 (PQCrypto 2018, DOI 10.1007/978-3-319-79063-3_9)",
+      "relationship": "Background on quantum security of sponge constructions. The result here concerns a signature game, not a generic indifferentiability claim."
+    },
+    {
+      "reference": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability. https://doi.org/10.1007/978-3-030-26951-7_9 (CRYPTO 2019)",
+      "relationship": "Background on recording quantum queries. Independent random-function cells do not model the two orientations of a single bijection used in this proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1037 (merged, t1-mu-xmss-mt-adaptive-corr-qrom-suf.json)",
+      "relationship": "A multi-user XMSS^MT theorem with adaptive disclosure in a domain-separated QROM. The present single-key result treats upstream leanXMSS over an ideal permutation and does not include that disclosure game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/412 (merged, t1-qrpm-adaptive-wotsc-xmss.json)",
+      "relationship": "Merged bidirectional-QRPM adaptive SUF theorem for an abstract single-block WOTS+C/Merkle construction. The present theorem lifts bidirectional QRPM adaptive SUF directly to verbatim upstream Statement.LeanXmss with its concrete byte encodings and multi-block 1,600-bit Keccak-256 sponge."
+    }
+  ],
+  "research_direction": "Summit T1: concrete quantum strong unforgeability of upstream leanXMSS in the two-way random-permutation model",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1326",
+        "title": "Upstream leanXMSS strong unforgeability over a random-function Keccak sponge",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "The sibling proof studies the same upstream algorithms and adaptive signing interface with a forward random function. This proof must preserve bijectivity and handle inverse queries to the same permutation.",
+        "priority_evidence": "Open pq-theory PR #1326, head 5ac3d6bc705667fb88406d3fc8db546b6f3b7c9b."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1477",
+        "title": "Bidirectional QRPM multi-block sponge security and ideal-permutation Keccak-256",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Related two-way ideal-permutation sponge analysis. Here the partial permutation seen by the signature verifier must also respect a previously fixed graph from the signing and key-generation computations.",
+        "priority_evidence": "Open pq-theory PR #1477, head ca84c5d9e4f0ff146ecd3add2ca411ba9cd786eb."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2017/771",
+        "title": "Post-quantum Security of the Sponge Construction",
+        "authors": [
+          "Jan Czajkowski",
+          "Leon Groot Bruinderink",
+          "Andreas Hülsing",
+          "Christian Schaffner",
+          "Dominique Unruh"
+        ],
+        "relationship": "Background on quantum security of sponge constructions. The result here concerns a signature game, not a generic indifferentiability claim.",
+        "priority_evidence": "IACR ePrint 2017/771; PQCrypto 2018, DOI 10.1007/978-3-319-79063-3_9."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-030-26951-7_9",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Background on recording quantum queries. Independent random-function cells do not model the two orientations of a single bijection used in this proof.",
+        "priority_evidence": "CRYPTO 2019, DOI 10.1007/978-3-030-26951-7_9."
+      }
+    ],
+    "discovery_basis": "Extends the adaptive upstream sponge question to a single uniform permutation with coherent access in both directions. All proof helpers are local to this bundle. The related PRs are comparisons, not imported proof dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-upstream-keccak-sponge-qrpm-suf.json",
+    "reproduce": "Run pnp check research/submissions/t1-leanxmss-upstream-keccak-sponge-qrpm-suf.json --lean under the pinned pq-theory Policy v7 configuration and Lean 4.36.0 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and integrated the upstream algorithm bridge, permutation comparisons, adaptive signing reduction, verifier trace analysis and concrete probability bounds with AI assistance."
+  },
+  "limitations": "Only completeness is pointwise in P, and it is conditional on signing succeeding. The probability bound averages over an ideal uniform permutation and an independent uniform secret key; it does not establish security for the fixed Keccak-f[1600] permutation. The signing interface is classical and consumes a leaf even if signing fails. It does not provide coherent signing access, key disclosure, state rollback or multiple users. The query bound counts adversary oracle queries, not the honest signing work or total running time. The estimate can exceed one for large q; no matching lower bound or optimality is claimed."
+}

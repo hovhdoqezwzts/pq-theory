@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: two-user keyed sponge, distinct public blocks: exact transcript law, optimal advantage r(r-1)c^2 N (N-2)! via the collision-free test (formal)",
+  "claim": "Theorem TwoUser.result (Lean 4.36.0, Mathlib only, no dependencies). Two users hold independent uniform capacity keys k1, k2 in C, absorb distinct public rate blocks m1 != m2 into one uniform permutation sigma of R x C and squeeze rates a = (sigma(m1,k1)).1, b = (sigma(m2,k2)).1; the ideal transcript is two independent uniform rates. Counts are over C x C x Perm(R x C); with r = |R| >= 2, c = |C| >= 1, N = rc, F = (N-2)! and every advantage scaled by r^2 c^2 N!: (1) every test S has gain <= r (r-1) c^2 N F; (2) the collision-free test {a != b} attains it; (3) exact transcript law: every collision transcript (a = b) has margin -(r-1) c^2 N F and every collision-free transcript has margin c^2 N F. In probability form the optimal advantage is (r-1)/(r(N-1)) and the collision bias is negative: with distinct blocks, output collisions are rarer than ideal. The law is derived in Lean by counting permutations: count1 ((N-1)! permutations send x to y) and count2 ((N-2)! send distinct x1, x2 to distinct y1, y2), proved by left multiplication with swaps and a fiber count, then summed over the rate columns and the c^2 key pairs.",
+  "novelty": "New argument: exact lazy-sampling counts for one and two points of a uniform permutation (swap transport makes the count constant over targets; a fiber sum fixes the constant) give the exact two-user law when the public blocks differ, and the sign pattern makes the collision-free test, not the collision test, optimal. Credited #658 fixes one common public block for all users and its limitations state that 'adversarially chosen distinct blocks' are outside scope; this record settles the distinct-block case for two users. It does not re-prove #658: the equal-block case is not in this bundle. Comparison, as arithmetic outside Lean: at U = 2, #658's one-pair count is c^2 (N-1)! + c^2 (c-1)^2 (N-2)!, so its optimal gain (sum of positive margins) equals r (r-1)^2 c^2 N F, exactly r - 1 times the distinct-block optimum proved here; reusing one block is therefore the adversary's better choice for r >= 3 (a tie at r = 2), and the optimal test switches from collision to collision-free. Closed, never-judged PR #726 (u users with distinct capacities) is the closest other work. Searched open and closed pq-theory PRs: 'multi-user keyed sponge', 'distinct blocks keyed sponge', 'chosen blocks multi-user', 'two users sponge', 'keyed sponge block', 'common block'; #647, #677, #986, #1578 are different questions.",
+  "limitations": "Two users and distinct blocks only; U >= 3 users with mixed block patterns are not decided, and the comparison with #658's equal-block value is arithmetic outside Lean (that case is not re-proved here). Ideal uniform permutation, independent uniform keys, one absorbed block and one squeezed rate per user, classical queries, no primitive oracle, no claim about Keccak-f[1600]. Advantages are integer cleared-denominator counts; division into probabilities is arithmetic outside Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/658",
+      "relationship": "Credited multi-user keyed sponge with one common public block: exact optimal advantage and collision-test threshold for U users. Its limitations exclude adversarially chosen distinct blocks; this record proves the distinct-block law and optimum for two users with its own permutation counts and compares with #658's U = 2 value in prose only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/726",
+      "relationship": "Closed, unjudged PR on u users with pairwise distinct capacities sharing one permutation; related distinct-input law, no comparison with a common block."
+    }
+  ],
+  "research_direction": "T2.5 companion distinguishers: multi-user keyed sponges with adversarially chosen blocks",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #658's excluded case: with distinct blocks the two sponge inputs never coincide, so the law is the rate projection of two distinct permutation outputs; counting permutations gives a negative collision bias and the collision-free test as optimum."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-user-sponge-block-choice.json",
+    "reproduce": "Run pnp check research/submissions/two-user-sponge-block-choice.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: TwoUser.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Derived the distinct-block law and proved transport, count1, count2, inner, cell_ne, real_ne, margin_ne, opt_off and TwoUser.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

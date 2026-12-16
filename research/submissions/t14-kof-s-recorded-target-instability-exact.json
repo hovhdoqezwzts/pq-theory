@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: k-of-s recorded-target instability is exactly 1/|Y| iff 1<=k<=min(s,t), else 0 (|Y|=256: 1/256)",
+  "claim": "Establishes the exact partition instability of the k-of-s recorded-target event for Summit T1.4 reusable compressed-oracle library theorems over pinned VCVio@de1c84d6, with root theorem KOfSInstability.result stated directly over the upstream declaration Quantum.Database.instability (ePrint 2025/2166 Definition 5.3): for finite address and answer types X, Y with Y nonempty, uniform answers, a finset S of s target addresses with prescribed values g, and thresholds k, t, the instability of the event that at least k targets already record their prescribed values, at query budget t, is exactly (Fintype.card Y : ENNReal)^-1 = 1/|Y| when 1 <= k <= s and k <= t, and exactly 0 otherwise; the nonzero value is attained by a database recording exactly k-1 targets completed by the unique prescribed answer at one more target, and below the cliff (k = 0, k > s, or t < k) no admissible database with fewer than t nonempty cells and fresh answer flips the event at all. For a byte-valued oracle |Y| = 256 the nonzero value is 1/256 for every 1 <= k <= min(s,t), independent of the number of targets and of the budget above the cliff, and the instability is nonzero exactly under those conditions. Consequence: the commutator machinery behind the T1 collision/preimage/second-preimage rungs gets its exact per-query instability input for threshold recording events, with a sharp budget cliff at t = k.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Compressed.Instability (pinned de1c84d6) defines Quantum.Database.instability and computes it only for a constant labelling and budget t = 0 (both 0), plus coarsening monotonicity. Credited instability computations cover collision-type events: a common recorded value at j+1 addresses (instability min(|Y|, floor(min(s,|X|-1)/j))/|Y|, growing with budget) and reachable Merkle-Damgard collisions (min(q-1,N)/N). None computes the instability of the threshold recorded-target event. This paper proves it is exactly 1/|Y| iff 1 <= k <= min(|S|,t) and 0 otherwise: a two-parameter cliff with no growth in the number of targets or the budget above the cliff, byte value 1/256, as a reusable T1.4 library theorem directly over Quantum.Database.instability.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio.Quantum.Oracle.Compressed.Instability: Quantum.Database.instability, instability_eq_iSup, instability_const, instability_zero, instability_comp_le",
+      "relationship": "Upstream Definition 5.3 partition instability and its spelling-out as a supremum of flip proportions; computed upstream only for constant labellings and t = 0. Here: exact value for the k-of-s recorded-target threshold event at every k, s, t."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited sharp-adaptive-multicollision-instability and md-adaptive-reachable-instability",
+      "relationship": "Exact instability for collision-type recording events, growing with budget (min(|Y|,floor(min(s,|X|-1)/j))/|Y| and min(q-1,N)/N). Here: threshold recorded-target event, instability constant 1/|Y| above the cliff t >= k and 0 below it; different event, different budget dependence."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Chiesa-Di-Hu-Zheng Definition 5.3 partition instability and the commutator bounds it feeds on the T1 ladder."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact partition instability of the k-of-s recorded-target threshold event over Quantum.Database.instability",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Compressed Oracle Instability)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned Quantum.Database.instability definition (Definition 5.3) and the instability_eq_iSup characterization used to compute the threshold-event value exactly.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "Definition 5.3 partition instability; the quantity controlling compressed-oracle commutator bounds on the T1 ladder.",
+        "priority_evidence": "IACR ePrint 2025/2166."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs (open+closed+merged) for instability, partition instability, Database.instability, target recording instability, commutator instability, k-of-s instability, threshold recorded target instability and multi-target instability; read credited instability neighbours at statement level (multicollision and Merkle-Damgard collision events, budget-growing values). No exact instability computation for the k-of-s recorded-target threshold event and no prior merit rejection of this result found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-kof-s-recorded-target-instability-exact.json",
+    "reproduce": "Run pnp check research/submissions/t14-kof-s-recorded-target-instability-exact.json --lean under Policy v7. Select KOfSInstability.result; conjuncts are the exact instability formula (1/|Y| iff 1<=k<=min(|S|,t), else 0), the |Y|=256 value 1/256, and the nonzero characterization."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: recorded-target count update law at an empty cell, count bounded by database size and by |S|, flip-needs-unique-completing-answer upper bound, attaining database recording exactly k-1 targets, and the below-cliff vanishing, packaged as KOfSInstability.result over Quantum.Database.instability."
+  },
+  "limitations": "This is the instability of the threshold recording event itself, not a commutator or adversary bound; converting it into a query bound still needs the compressed-oracle commutator estimate. Prescribed values g are fixed before the queries, as in the multi-target rungs. Uniform answers and nonempty Y are assumed, matching the upstream instability_eq_iSup characterization."
+}
