@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: radius-two plane batching for RS(n,n-3): passing seed pairs without joint agreement are exactly at most C(n,2)*q, attained on Sidon-sum domains; q^2 on F",
+  "research_direction": "T5.1 Johnson-regime correlated agreement with explicit constants",
+  "claim": "SeedPlane.seed_plane_exact_hyp, stated over Mathlib only, the test, seed set and joint-correction predicate entering as uniquely determined defining hypotheses (syndrome model, n = k+3, radius two = agreement n-2 = k+1, on the Johnson boundary (n-2)^2 = n(k-1)): words are represented by their three parity syndromes (A,B,C), a two-site correction on {x,y} exists iff C - (x+y)B + xyA = 0, and a plane a + s b + t c is evaluated at seed pairs (s,t) in K^2. (1) For every domain D and rows a, b, c with no joint correction on a common pair of sites, the number of passing seed pairs is at most C(|D|,2) * q. (2) If all unordered pairs of distinct sites of D have distinct sums (e.g. n basis elements of F_{2^n}), the rows (0,1,0), (0,0,1), (0,0,1) have no joint correction and exactly C(|D|,2) * q passing seed pairs. (3) On the full field D = K with q >= 5, the coordinate rows have no joint correction and all q^2 seed pairs pass, which is the maximum for every plane. The artifact also proves SeedPlane.correction, the exact two-error representation of syndromes.",
+  "novelty": "Two-parameter (plane) batching at radius two with two different sharp extremal behaviours: disjoint parallel passing strips on Sidon-sum domains (q*C(n,2)) and a complete cover of K^2 on the full field (q^2), both without joint agreement, for all field sizes. #432 and #349 give fixed numeric full-plane examples; #723 is one-parameter interleaved rows; #753 restricts a one-dimensional challenge set. Iterated line arguments cannot treat the q choices on one support as independent events, which these constructions make explicit.",
+  "limitations": "Proved in the syndrome model (three parity checks). Translation to evaluation RS, not formalized: with h(x) the inverse product of (x - y) over the other sites, the checks with columns h(x)(1, x, x^2) annihilate all polynomials of degree <= n-2, so their kernel is RS(D, k); any syndrome (A,B,C) is realized on three sites i, j, l by f(i) = [C - (j+l)B + jlA] / [h(i)(i-j)(i-l)] and cyclically, zero elsewhere. Radius two (n = k+3) only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/432",
+      "relationship": "Fixed numeric full-plane counterexample; here all fields q >= 5 and a second sharp family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/349",
+      "relationship": "Fixed numeric full-plane instance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+      "relationship": "One-parameter interleaved rows at radius two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/753",
+      "relationship": "Restricted one-dimensional challenge sets."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked for exact maxima of passing seed pairs for plane batching at radius two; proved the double-counting bound and both extremal constructions in Lean, and screened pq-theory T5 titles through #755."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-radius-two-seed-plane-exact-maxima.json",
+    "reproduce": "pnp check research/submissions/pq-rs-radius-two-seed-plane-exact-maxima.json --lean"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4 purified-measurement sequential commutator budget: q labels accumulate as sum of sqrt(24 instability)",
+  "claim": "Over VCVio@27feb655, PurifiedMeasurementSequential.result prices a finite sequence L of purified measurements of distinct database labellings against one truncated compressed oracle O^(t) tensor 1_E: each entry p of L is a labelling p.1 of databases by a common label type together with unitaries p.2 i on the ancilla E, the step operator is labelControlled (fun a => p.1 a.1.2) (fun i => 1 tensor p.2 i), and the sequential composite is the list product of the step operators in list order. If every p.2 i is unitary, the commutator norm of the composite with O^(t) tensor 1_E is at most the sum over the steps of sqrt(24 * (instability p.1 t).toReal), so q sequential purified measurements of different labellings accumulate exactly the sum of the one-step square-root instability budgets, with no cross terms and no dependence on the order beyond the product itself. Moreover the squared budget satisfies the Cauchy form (sum sqrt(24 * I_p))^2 <= 24 * |L| * sum I_p, so the squared sequential error is at most 24 q times the total instability. No self-defined notions enter the statement.",
+  "novelty": "Upstream VCVio proves the one-step purified-measurement commutator bound with the optimal constant 24 (l2_opNorm_commutator_purifiedMeasurement_sq_le_twentyFour_mul, Corollary 5.6 form) for a single labelling, and its optimality for that single step; it states no sequential composition over several different labellings. This result composes an arbitrary finite list of purified measurements of different labellings, in list order, against the same truncated oracle and shows the commutator error accumulates as the sum of the per-step sqrt(24 * instability) budgets, plus the Cauchy squared form 24 q sum I_p. It does not restate or improve the one-step constant 24 (the subject of open exact-constant work on classical reads) and is not a permutation commutator bound. Snapshot credited+open full-text search (401 credited + 685 open) for sequential commutator / purified measurement found no hits, and anonymous GitHub open search for sequential commutator and purified measurement commutator in the track repo returned zero results.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean (l2_opNorm_commutator_purifiedMeasurement_sq_le_twentyFour_mul, l2_opNorm_commutator_truncatedOracle_sq_le_twentyFour_mul)",
+      "relationship": "Pinned upstream one-step purified-measurement commutator bound with optimal constant 24 for a single labelling; composed sequentially over a list of different labellings here, with the constant itself unchanged."
+    },
+    {
+      "reference": "VCVio@27feb655 QuantumFoundations MatrixMap/Pinching.lean (Matrix.labelControlled, Matrix.labelControlled_mem_unitaryGroup)",
+      "relationship": "Label-controlled operator and its unitarity for label-preserving unitary blocks, used to show each purified-measurement step and hence the sequential product is a contraction, so commutator errors add without amplification."
+    }
+  ],
+  "research_direction": "Summit T1.4: compressed-oracle purified-measurement commutator, sequential multi-labelling accumulation budget",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio compressed-oracle commutator bounds: purified measurement with constant 24",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream one-step purified-measurement commutator theorem; this result lifts it to a finite sequence of different labellings by the commutator product identity and contractivity of each step, and adds the Cauchy squared budget.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records plus anonymous GitHub open search found no sequential or multi-labelling purified-measurement commutator statement."
+      }
+    ],
+    "discovery_basis": "A single purified measurement almost commutes with the truncated oracle at cost sqrt(24 I(pi,t)); a protocol that purifies several different labellings in sequence needs the composite cost. The commutator of a product splits as V (P O - O P) + (V O - O V) P and every step is unitary, so the per-step square-root budgets add with no cross terms, and Cauchy-Schwarz turns the sum into the squared budget 24 q sum I_p."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/purified-measurement-sequential-commutator-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/purified-measurement-sequential-commutator-budget-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the sequential purified-measurement commutator budget over the pinned VCVio labelControlled/truncatedOracle operators: list-order composition of different labellings, sum of sqrt(24 instability) step budgets, and the Cauchy squared form."
+  },
+  "limitations": "This composes purified measurements against one fixed truncated oracle at one truncation t and one ancilla; it does not improve or reprove the one-step constant 24, does not treat interleaved oracle queries between measurements (where t would grow), adaptive labellings depending on earlier outcomes, or general label-controlled unitaries whose blocks act on the database register. The Cauchy squared form is an upper budget, not claimed tight for a specific sequence."
+}

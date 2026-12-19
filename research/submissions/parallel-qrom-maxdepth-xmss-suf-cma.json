@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Tight multi-user parallel-QROM (MAXDEPTH) strong unforgeability (SUF-CMA) for full XMSS (Merkle + leaf hash + WOTS+C/WOTS+ + randomized message hash)",
+  "claim": "Proves non-asymptotic multi-user parallel-QROM (MAXDEPTH) strong unforgeability (SUF-CMA) and exact completeness for full XMSS (combining arbitrary-height Merkle trees, leaf compression, WOTS+C / WOTS+ hash chains, and randomized per-leaf message hashing) directly in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 parallel QROM (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromXmssSecurity.parallel_qrom_maxdepth_xmss_suf_cma`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): For arbitrary `U` users, Merkle height `h` (`N = 2^h` leaves per user), `L` chains of length `w`, finite hash group `Y`, randomizer/message types `Rand, Msg`, and 4 domain-separated sub-oracles (chain, leaf, node, msg): (1) Exact XMSS Completeness: for every oracle `H`, secret key `sk`, user `u`, leaf `idx`, and codeword `c : Fin L -> Fin (w+1)`, evaluating the remaining WOTS chains, leaf compression, and `h`-level Merkle authentication path reproduces `treeNode H sk u h 0`; (2) WOTS+C Constant-Sum Incomparability & Non-Top Property: any injective constant-sum encoding `enc : Y -> Option (Fin L -> Fin (w+1))` with target sum `S < L * w` is both incomparable (`d1 ≠ d2 => ∃ i, (c2 i).1 < (c1 i).1`) and non-top (`∃ i, (c i).1 < w`); (3) Tight Multi-User Parallel-QROM (`MAXDEPTH`) XMSS Strong Unforgeability (`SUF-CMA`): for any incomparable non-top `enc` and any signing schedule `signed : Fin U -> Fin (2^h) -> Option (Rand × Msg)` mixing unused and signed leaves, any parallel adversary with depth `<= q` (`IsTotalQueryBound q`) and total work `<= Q` (`IsPointBound Q`), given all `U` Merkle roots, all `U * 2^h` authentication paths, and all signed WOTS+C signatures, produces a valid SUF-CMA forgery (on an unused leaf, on a new `(R*, m*)`, with a distinct `wotsSig*` on the same `(R0, m0)`, or with a distinct `authPath*`) with probability at most `min 1 ((B(q + h, Q + h) + 2 * B(q, Q) + (1 + 4 * sqrt((q + w) * (Q + w)))^2 + 2 * B(q + w, Q + w)) / |Y|)` where `B(q, Q) = (1 + 2 * sqrt(q * Q))^2` — with zero multiplicative `U`, `2^h`, `L`, `h`, or `w` degradation.",
+  "novelty": "First machine-checked Lean 4 formalization of end-to-end multi-user strong unforgeability (SUF-CMA) for full XMSS (Merkle authentication tree + leaf compression + WOTS+C/WOTS+ chains + randomized message hash) in the parallel (`MAXDEPTH`, `q * Q`) Quantum Random Oracle Model with explicit non-asymptotic constants and zero multiplicative `U`, `2^h`, `L`, `h`, or `w` security loss. The proof decomposes any SUF-CMA forgery into four exhaustive events across the four independent sub-oracles: (E1) Merkle internal-node second preimage bounded via deterministic `h`-query auth-path trace simulation (`B(q+h, Q+h)/|Y|`), (E2) leaf-compression second preimage (`B(q, Q)/|Y|`), (E3) randomized message-hash target collision (`B(q, Q)/|Y|`), and (E4) WOTS+C chain forgery covering unused leaves, new codewords, and same-codeword SUF-CMA chain collisions via a `(q+w, Q+w)`-bounded chain-trace wrapper and one-way-to-hiding hybrid (`((1 + 4 * sqrt((q+w)*(Q+w)))^2 + 2 * B(q+w, Q+w)) / |Y|`), powered by a generalized subset-patched parallel finding theorem proved directly on `VCVio.Quantum.Oracle.Parallel`.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Parallel.lean, VCVio/Quantum/Comp/Hybrid.lean, VCVio/Quantum/Comp/ChargeWeight.lean, and QuantumFoundations@5ecbeec2",
+      "relationship": "Provides the parallel QROM runtime (`qromBatchSpec`, `parallelOracleRuntime`, `IsTotalQueryBound`, `IsPointBound`), square-root hybrid bound, and charge/weight machinery built on here."
+    },
+    {
+      "reference": "A. Hülsing, M. Kudinov, E. Kirshanova, C. Majenz (CRYPTO 2022 / NIST MAXDEPTH) and M. Kudinov, A. Hülsing (tight multi-user XMSS / SPHINCS+ security in the QROM)",
+      "relationship": "Establishes tight QROM security of XMSS and hash-based signatures without `U`, `2^h`, `L`, `h`, or `w` multiplicative degradation; here formalized end-to-end for full multi-user XMSS SUF-CMA in the parallel MAXDEPTH QROM with explicit constants."
+    },
+    {
+      "reference": "B. Khovratovich, J. Drake, et al. (Ethereum leanXMSS / leanSig specification: WOTS+C constant-sum encoding + Merkle tree)",
+      "relationship": "Directly motivates the Summit T1 target of formalizing tight QROM strong unforgeability with explicit concrete bounds for leanXMSS / WOTS+C + Merkle trees."
+    }
+  ],
+  "research_direction": "Summit T1 tight multi-user parallel-QROM (MAXDEPTH) SUF-CMA security for full XMSS (Merkle + leaf hash + WOTS+C + randomized message hash)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to formalize the Summit T1 end-to-end multi-user parallel-QROM (`MAXDEPTH`) strong unforgeability (`SUF-CMA`) reduction for full XMSS (Merkle tree + leaf compression + WOTS+C/WOTS+ + randomized message hashing) with explicit non-asymptotic constants and zero multiplicative `U`/`2^h`/`L`/`h`/`w` loss directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-xmss-suf-cma.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-xmss-suf-cma.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromXmssSecurity.parallel_qrom_maxdepth_xmss_suf_cma has statement_hash 6fbe2e99e753bab790fc2be9654dc8c77bdfaa6496bc5e1aac7aabc934796f7b, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the subset-patched parallel QROM finding engine, deterministic post-query trace wrappers, full XMSS completeness, WOTS+C constant-sum incomparability/non-top lemma, Merkle divergence lemma, four-event multi-user XMSS SUF-CMA security reduction, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The SUF-CMA bound holds unconditionally for all finite hash groups `Y` (`[AddCommGroup Y]`), all `U, h, L, w, q, Q : Nat`, all finite `Rand, Msg`, all incomparable non-top encodings `enc`, and all non-adaptive signing schedules `signed : Fin U -> Fin (2^h) -> Option (Rand × Msg)` (fixing which leaves are signed and with which `(R, m)` prior to the quantum adversary's oracle interaction, while giving the adversary all roots, all authentication paths, and all signed WOTS+C signatures). Domain separation between chain, leaf, internal Merkle node, and message hashes is explicit via the 4-branch sum domain."
+}

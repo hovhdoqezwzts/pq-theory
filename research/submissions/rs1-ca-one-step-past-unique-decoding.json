@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: dimension-one Reed-Solomon correlated agreement one step past unique decoding: at most t+2 close seeds at radius t = n/2, attained (formal)",
+  "claim": "Theorem RS1PastUD.result (Lean 4.36.0, Mathlib only, no dependencies, axioms propext, Classical.choice, Quot.sound). RS(D,1) is the code of constant words on any evaluation set D (the evaluation points play no role in dimension one); a pencil u + z v (u, v : D -> F, seed z in F) is t-close at z if it agrees with some constant c on at least a = n - t sites, and it has correlated agreement if u and v are simultaneously constant on some a sites. (1) Every field F (finite or not), every site set with n <= 2a sites (radius t >= n/2, beyond the unique-decoding range 2t < n), every a >= 3 and every pencil whose (u,v)-value classes all have fewer than a sites: every finite set of close seeds has at most a + 2 elements. (2) Exact: for every finite field with |F| >= a + 2 there is a pencil on n = 2a sites (one (u,v)-class of a - 1 sites plus a + 1 singletons on the line u = 1) with no correlated agreement and exactly a + 2 close seeds (0 and -1/e_j). (3) The hypothesis a >= 3 is necessary: over F_13 with n = 4, a = 2, the points (x^2, x), x in {0,1,3,7}, give 6 > a + 2 close seeds without correlated agreement.",
+  "novelty": "Credited #98 settles dimension-one RS correlated agreement only inside unique decoding (2t < n): maximum close seeds d+2 at n = 2t+1 and d+1 for n >= 2t+2. No record treats the first radius beyond unique decoding, t = n/2, where two close seeds may now have disjoint agreement sets and the #98 argument (any two agreement sets intersect) fails. The result shows the count does not jump there: it is still a + 2 = t + 2, exactly, over every field, and it does jump at a = 2. The proof is new: fix a largest (u,v)-class P; seeds whose agreement set contains P have disjoint remainders (at most a+1 of them); seeds avoiding P pairwise cover all sites outside P and meet in a class of maximal size, which forces at most 3 such seeds and at most 3 through P once two avoid P, with three avoiding P only when |P| = a/2. The 'steps past k + 3t <= n' line counts (#184, #294, #585, #599, #697) all stay inside unique decoding. The nearest credited results stop exactly short of this radius: #358's sharp threshold needs k + 2e <= n (here k + 2t = n + 1), and #483 leaves the band k + 2t + d >= n + 2 open, which for k = 1, n = 2a, t = a is exactly d >= 1, the case settled here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#98 (credited): exact close-seed counts at fixed best distance for dimension-one Reed-Solomon codes, 2t < n.",
+      "relationship": "Same object (RS(D,1) pencils, close seeds without correlated agreement) in the unique-decoding range only. We treat t = n/2, outside its hypothesis, with a different proof; no statement of #98 is reused."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#184, #294, #585, #599, #697 (credited): RS lines s steps past k + 3t <= n.",
+      "relationship": "Close-seed counts for RS(D,k) lines below the unique-decoding radius; their regimes need t < n/2 and do not reach t = n/2."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, Proximity gaps for Reed-Solomon codes (FOCS 2020).",
+      "relationship": "General proximity-gap statements with non-exact constants; the exact dimension-one count at t = n/2 is not stated there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#483 (credited, pyggie): Reed-Solomon lines at best distance d: close-seed counts in every dimension.",
+      "relationship": "Its body leaves the band k + 2t + d >= n + 2 open; for k = 1, n = 2a, t = a that band is exactly d >= 1, the regime here. Its d = 0 case is already covered there (<= 1 + floor(n/t) = 3 <= a + 2)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#358 (credited, Mojtabaa09): sharp unique-decoding correlated agreement, lines exactly n at every radius.",
+      "relationship": "Needs k + 2e <= n (unique decoding); here k + 2t = n + 1, one step outside its hypothesis."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement seed counts for Reed-Solomon pencils beyond unique decoding, dimension one",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 1,737 pq-theory PR titles and the 985 evidence verdicts for dimension-one, repetition, constant-code and beyond-unique-decoding correlated agreement; only #98 (unique decoding) treats RS(D,1). The value a + 2 at n = 2a was first found by simulated annealing over F_13 (n <= 12) and confirmed by an exact clique search over the combinatorial relaxation for a <= 5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs1-ca-one-step-past-unique-decoding.json",
+    "reproduce": "Run pnp check research/submissions/rs1-ca-one-step-past-unique-decoding.json --lean. Locally: verify_open (pnp.fun 01535ba8, policy 92c7cb7f) passes all 6 checkers in about 25 s, production_verified true, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the t = n/2 value by search, proved the largest-class case analysis and the explicit extremal pencil, and formalized everything in Lean 4.36.0 with Mathlib only. Prepared with AI agent assistance."
+  },
+  "limitations": "Only the first radius beyond unique decoding is settled: the bound a + 2 is proved for n <= 2a and is exact at n = 2a (for n = 2a - 1 the exact value a + 1 is #98's). For larger n the exhaustive search suggests the plateau n - a + 2 persists exactly up to n = 3a - 3 and fails at n = 3a - 2 (two classes of size a - 1 give 2a + 2 seeds); that wider frontier is not proved here. Attainment needs |F| >= a + 2, which any count of a + 2 distinct seeds requires. The a = 2 exception is shown by one explicit F_13 pencil, not classified. Dimension one only; no statement about RS(D,k), k >= 2."
+}

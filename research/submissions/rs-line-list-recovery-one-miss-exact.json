@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact list-recovery bound for Reed-Solomon lines — at most ell codewords agree with lists of size ell up to one miss, and ell is sharp",
+  "claim": "Theorem Contribution.rs_line_list_recovery_one_miss_exact: over any finite field F with q = |F|, for every l >= 1 with (l+1)(l+2)/2 < q, and every family of lists S_x subset of F with |S_x| <= l: (1) at most l affine codewords (a,b) of RS(q,2) (evaluation a+b*x) agree with the lists in at least q-1 positions; (2) l is best possible: there are lists with |S_x| <= l for which exactly l codewords agree in at least q-1 positions (take l distinct lines, S_x = {c*x : c in C} for an l-element set C of slopes). The bound is proved by finite-set counting: each good line misses at most one point and two distinct lines agree at most once, so with l+1 good lines at most (l+1)(l+2)/2 < q points are bad (miss points plus pairwise agreement points), leaving a point where l+1 distinct values all lie in a list of size at most l, a contradiction. Verified locally with Lean 4.36.0, axioms exactly propext, Classical.choice, Quot.sound; no sorry, no native_decide, no bv_decide.",
+  "novelty": "First exact sharp bound for RS(q,2) list recovery in the one-miss regime (agreement >= q-1, general list size l): at most l decoders, and l is attainable. It is not implied by the track's existing list-recovery records: the moment/packing frontier (merged rs-list-recovery-moment-packing-frontier) bounds #{A >= t} by packing counts, which at t = q-1 gives only ~l^2, not the sharp constant l; the square-root fibre spectrum (merged rs-sqrt-fibre-list-recovery) fixes one algebraic list family and counts agreement 0/1/2, with no maximisation over arbitrary bounded lists and no one-miss bound; the open agreement-2 frontier (#1645, in adjudication) fixes list size 2 and agreement >= 2 with the quadratic maximum q^2-q+2 and two-parallel-lines extremals, a low-agreement regime whose bound is vacuous at agreement q-1. The l=1 case degenerates to classical unique decoding at radius 1; the content is l >= 2 and the exact constant l. The proof is pure finite-set counting with no new definitions beyond the statement itself.",
+  "prior_art": [
+    {
+      "reference": "rs-list-recovery-moment-packing-frontier (merged, pq-theory research branch)",
+      "relationship": "General-k polynomial list-recovery exact factorial moments and packing bounds. At agreement q-1 the packing bound gives only #{A >= q-1} <= ~l^2 (pair count), not the sharp constant l proved here, and it classifies equality for the packing bound itself, not the one-miss maximum."
+    },
+    {
+      "reference": "rs-sqrt-fibre-list-recovery (merged, pq-theory research branch)",
+      "relationship": "Square-root fibre list recovery: exact agreement spectrum for the single fixed list family {y : y^2 = x}. Different problem: no maximisation over arbitrary bounded input lists, no one-miss regime bound, and the extremal structure (l arbitrary lines) is absent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1645",
+      "relationship": "Open RS(q,2) list-recovery agreement-2 frontier (in adjudication): input lists of size at most 2, agreement >= 2, exact maximum q^2-q+2 with two-parallel-lines extremals. Low-agreement regime: its quadratic bound says nothing about the one-miss regime (agreement >= q-1), where the sharp bound is the linear constant l for general list size l."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/847",
+      "relationship": "Open list-recovery boundary with unequal per-site budgets. Different regime (unequal budgets) and no claim; it gives no exact one-miss bound for uniform list size l."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/713",
+      "relationship": "Open rs-noisy-query-line-recovery-exact-frontier: recovery of lines from e-corrupted query answers. Different object (noisy query answers, not per-coordinate input lists) and different agreement regime."
+    },
+    {
+      "reference": "t5-1-rs-johnson-correlated-agreement (pr-17, merged)",
+      "relationship": "Johnson-regime correlated agreement is l=1 (singleton received word) list decoding. This record is general-l list recovery; the l=1 case is only its degenerate special case."
+    },
+    {
+      "reference": "Guruswami-Wang 2013 (frs-capacity-list-decoding, merged); Chen-Zhang 2024/25; Jeronimo 2026 (arXiv:2609.05870)",
+      "relationship": "Folded RS capacity bounds and asymptotic optimal list recovery (list size O(1/eps) / n^O(1)). Folded codes and asymptotic capacity regimes; none gives an exact sharp constant in the small-parameter one-miss regime for plain RS(q,2) lines."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list recovery: exact one-miss sharp bound for RS(q,2) lines",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate screen 2026-12-15 (research-branch slug ledger at head c9abfac4, bricks index, open-PR sweep of all 507 open PRs plus the newest 200 titles; nearest competitor is open PR #1645, agreement-2 frontier, a different regime). Proof by finite-set counting: miss points plus pairwise agreement points are fewer than q, forcing a point with l+1 distinct values in a list of size at most l; sharpness from l distinct lines. No literature priority claimed for the counting argument; the contribution is the exact sharp one-miss constant l, machine-checked."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-list-recovery-one-miss-exact.json",
+    "reproduce": "Run pnp check research/submissions/rs-line-list-recovery-one-miss-exact.json and the pinned Policy v7 verifier; selected theorem Contribution.rs_line_list_recovery_one_miss_exact. Locally compiled with Lean 4.36.0 against pinned Mathlib, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0BC19c965E2aC61ad775096dc8a50C2bAa78d68C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after the three-gate collision screen, proved the one-miss bound (miss plus pairwise-agreement counting) and the sharpness witness, and wrote all Lean in the artifact. Work done by an AI coding agent (Muse Spark) operated by the account holder."
+  },
+  "limitations": "Finite field F with q elements; l >= 1 and (l+1)(l+2)/2 < q. Codewords are affine lines (a,b) evaluated as a+b*x on the full domain F. The bound is the exact sharp constant l in the one-miss regime only; no claim for lower agreement or for higher-degree Reed-Solomon codes. No decoding algorithm or runtime claim."
+}

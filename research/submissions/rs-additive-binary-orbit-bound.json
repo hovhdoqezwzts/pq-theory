@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: A multilevel list bound and exact translation orbits for binary square-root words",
+  "claim": "Let F be any finite field of characteristic two. Let D be an additive subspace of size Q=2^N, N>=2, not necessarily a subfield. Put K=Q/2 and let A+B=K. For nonnegative integers A,B,d,t assume Q/4 <= d, 3d <= 2A, 2B^3 <= K^2 and 2B^2 < K*2^t. For a polynomial P write S(P)={x in D : P(x)^2=x}, a(P)=|S(P)|. Let L be ALL polynomials of degree at most d with at least A agreements with the unique square-root word. Write M=2^floor(Nt/2), T(P)=P'-P'(0), and w=|T(L)|.\n\nPrimeList.binary_orbit_bound gives |L| <= Q(M+1)-2, w <= M, and the identity\nsum_{P in L} 4(K-a(P))^2 + Q^2 = w Q^2.\nEach a(P)=2 deg(P) <= K. Exactly 2(Q-1) candidates have score K. For every lower-scoring candidate the deficit j=K-a(P) is a positive power of two. There are 4j^2/Q translations in D preserving S(P). Each remaining translate intersects S(P) in exactly Q/4-j points. The fibre of T through this candidate has Q^2/(4j^2) members. It consists exactly of the degree-bounded words whose evaluations on D have the form P(x+y)-sqrt(y) for some y in D.\n\nFor B>0 the target lies strictly beyond Johnson since A^2 < Qd. With t fixed the bound is polynomial in Q, independently of |F|. For example Q=64, d=16, A=24, B=8, t=3 satisfies the cubic condition with equality. The theorem gives at most 32,830 candidates and 512 derivative tags there. It does not assert these bounds are attained.",
+  "novelty": "The main step is a converse for arbitrary degree-bounded RS candidates, simultaneously across all admissible scores. For f=P^2-X, f'=1. A double-root argument against the subspace vanishing polynomial forces the root count to saturate the actual degree. This is needed before using fixed-weight ideas, because the nominal cap may exceed half the score.\n\nThe first nonzero Hasse order and coefficient recurrences constrain the support to paired binary exponents. The proof bounds the number of derivative tags by spanning functions of their coefficients with Frobenius iterates. A paired index v uses only N-v iterates. Reducing by absolute Frobenius exponent avoids assuming that the opposite coefficient is already in the proposed span.\n\nFor equal tags the translated intersection constraints force the candidates into one orbit by summing over translations. The period count makes each such class contribute exactly Q^2 to the weighted sum. The top score is counted separately. This links the number of tags to the actual distribution of list sizes over the score levels.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2610.15815",
+      "relationship": "Zhu, Propositions 2.1 and 2.3, connects BCH words to square-root agreement at fixed weight, including additive evaluation sets. Our starting list allows degree greater than half the threshold. We prove saturation for every successful polynomial and control multiple levels in the same list."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/2424",
+      "relationship": "Dao, Kominers, Thaler and Zheng, Section 5, give constructions and lower bounds for binary fields. We bound all candidates in a specified window and identify derivative fibres and their exact sizes. The known constructions and their lower counts are not claimed here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1711.01074",
+      "relationship": "Li, Propositions 2.5 and 2.6, describes primitive BCH dimensions and quadratic trace representations. We need a count on arbitrary additive subspaces of a possibly much larger field and a classification of polynomial fibres."
+    },
+    {
+      "reference": "https://web.mat.upc.edu/simeon.michael.ball/direction.pdf",
+      "relationship": "Blokhuis et al., Lemma 3.2, use lacunary polynomial identities and Hasse derivatives over a full field. Here the annihilator is that of the specified additive subspace. The support argument uses recurrences through powers of two."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2611.22622",
+      "relationship": "Santonastaso gives bounds on additive alternating codes. Related dimension exponents are known once an appropriate rank condition is established. We count directly from coefficients and derive the RS score and orbit identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1143",
+      "relationship": "Square-root fibre list recovery also uses P^2-X. Its root bound and low-degree spectra do not give the degree saturation, paired coefficient count or exact orbits here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1353",
+      "relationship": "Periodic centres admit a translation action. The square-root centre instead changes by sqrt(y). We characterize each lower-score fibre of the normalized derivative by the compensated action of the whole subspace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1804",
+      "relationship": "The characteristic-two linearized proximity result studies a Frobenius line with full-field evaluation. This theorem treats all degree-bounded approximants to a single word on arbitrary additive subspaces."
+    }
+  ],
+  "research_direction": "Summit T5.2 — Reed-Solomon list size beyond Johnson for binary square-root words.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The contributor's unpublished investigations of characteristic-two RS lists led from fixed-weight examples and two-level windows to a multilevel converse. The formal proof is self-contained over Mathlib. The work on projective residues in PR #1619 uses different hypotheses and no proof from that PR is imported. Public literature and pq-theory submissions were screened for binary square-root lists, BCH correspondences, additive subspaces, translation orbits and related counting methods. We found no matching combined statement in that material. The search is incomplete."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-additive-binary-orbit-bound.json",
+    "reproduce": "Use the client, verifier and Policy v7 environment pinned by pq-theory. Run pnp check research/submissions/rs-additive-binary-orbit-bound.json --lean. Inspect the exported PrimeList.binary_orbit_bound, where N=m+2 and n=Q/4."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) supplied the research direction, prior mathematical context and instructions for the investigation. OpenAI Codex developed and checked the arguments, carried out finite tests, formalized the theorem in Lean, searched related work and drafted the submission. Mathlib provides the underlying polynomial, finite field and linear algebra machinery."
+  },
+  "limitations": "The theorem fixes the square-root centre, an additive evaluation set in characteristic two and the displayed degree and deficit window. It gives a uniform upper bound and a weighted identity, not an exact count for each score in every subspace. The exponent can grow with t. No unrestricted RS list bound, decoder, general proximity gap or concrete protocol security claim is made."
+}

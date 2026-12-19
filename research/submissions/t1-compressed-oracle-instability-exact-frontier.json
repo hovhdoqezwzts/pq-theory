@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: compressed-oracle instability exact frontier - attained k/|Y|, stabilises at |X| sharp (formal)",
+  "claim": "Stated over the pinned VCVio declaration Quantum.Database.instability (VCVio de1c84d6, Definition 5.3 of ePrint 2025/2166: the largest probability that one fresh compressed-oracle answer moves a database with fewer than t filled cells out of its label class, the quantity controlling the truncated compressed-oracle commutator bound behind the T1.1 QROM collision rung), for every finite query type X, finite answer type Y with uniform answers, every labelling pi of databases and every query bound t. Contribution.t1_compressed_oracle_instability_exact_frontier proves: (1) instability pi t <= k/|Y| if and only if every admissible fresh extension (size < t, empty queried cell) changes the label for at most k answers; (2) instability = 0 iff no admissible fresh extension ever changes the label; (3) for nonempty Y, instability = 1 iff some admissible fresh extension changes the label for every answer; (4) attained quantization: some k <= |Y| with instability exactly k/|Y|, every admissible flip count at most k, and an admissible extension attaining k unless k = 0; (5) stabilisation: instability pi t' = instability pi |X| for every t' >= |X|; (6) sharpness: the totality labelling (every cell filled) has instability 0 at every t < |X| and jumps to 1 at t = |X| (nonempty X, Y), so the stabilisation point cannot be lowered. This is the complete finite frontier of the instability quantity consumed by the T1.4 reusable compressed-oracle library / commutator-bound argument: exactly when it vanishes, when it is maximal, that it is always an attained multiple of 1/|Y|, and that raising the query bound past |X| never worsens it.",
+  "novelty": "New structural axis: the exact frontier of the pinned instability quantity itself for arbitrary labellings, rather than the instability value of one specific event (collision, multicollision, distinct-values, recorded-target). The frontier is two-sided: threshold, zero and one are each iff characterisations over admissible extensions; the value is proved to be an attained multiple of 1/|Y| with an attaining database (the supremum in Definition 5.3 is a maximum in the finite uniform case, which the pinned library does not state); stabilisation at t = |X| with a sharp 0-to-1 totality jump shows the query-bound dependence is exactly capped. Searches found no credited slug, bricks card or PR title on quantization/attainment/stabilisation of Database.instability; closest cards compute instability for specific labellings or bound recording events and do not determine this frontier.",
+  "prior_art": [
+    {
+      "reference": "Credited md-adaptive-reachable-instability and sharp-adaptive-multicollision-instability: instability/recording bounds for specific Merkle-Damgard and multicollision events.",
+      "relationship": "Event-specific values and adaptive recording bounds. Here the labelling is arbitrary and the result is the exact threshold/zero/one/quantization/stabilisation frontier of the pinned instability quantity itself, which event values do not determine."
+    },
+    {
+      "reference": "Closed (cap-close, unjudged) PR #1417 distinct-values instability exactly (|Y|-k+1)/|Y| and PR #1409 k-of-s recorded-target instability exactly 1/|Y|.",
+      "relationship": "Exact values for two specific labellings. This submission proves the labelling-independent frontier (attained k/|Y| quantization, threshold iff, stabilisation at |X| sharp, pair composition) over the pinned Quantum.Database.instability declaration."
+    },
+    {
+      "reference": "Open PR #1648 flip-set dichotomy of the compressed-oracle collision event; closed PR #1416 truncated compressed-oracle dimension saturating at t = |X|.",
+      "relationship": "#1648 classifies flip sets of the collision labelling only; #1416 is a dimension count of the truncated register. Neither characterises instability thresholds, attainment, or its stabilisation/sharp jump."
+    },
+    {
+      "reference": "Pinned VCVio Quantum.Database.instability_eq_iSup, instability_le_one, instability_mono, instability_const (VCVio de1c84d6).",
+      "relationship": "Upstream gives the iSup spelling, the bound 1, monotonicity in t and constant-labelling zero. It does not state the threshold iff, zero/one criteria, attained quantization, stabilisation at |X| or its sharpness proved here."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact frontier of Definition 5.3 instability feeding the commutator bound.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 428 credited research-branch submission slugs, 1757 open+closed PR titles, and the bricks index (71 pq-theory bricks; instability query/symbol 0 matches) for instability, quantization, attainment, stabilisation and database terms: only event-specific instability cards (md-adaptive-reachable, sharp-adaptive-multicollision credited; distinct-values #1417 and recorded-target #1409 cap-closed unjudged; collision flip-set #1648 open), none on the labelling-independent frontier. Proved from the pinned instability_eq_iSup spelling via the threshold characterisation, a least-k quantization argument, empty-cell size bounds for stabilisation, and the totality labelling for sharpness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-compressed-oracle-instability-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.Instability] (pinned VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, byte-identical local checkout; target module built with lake build, 6254 jobs): timeout 180 lake env lean --trust=0 on the artifact source with that import exits 0 (11s warm); #print axioms Contribution.t1_compressed_oracle_instability_exact_frontier gives [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact instability frontier over the pinned Quantum.Database.instability declaration (threshold/zero/one iffs, attained quantization, stabilisation at |X| with sharp totality jump), and wrote the complete Lean proof with local kernel verification."
+  },
+  "limitations": "Finite query/answer types and uniform answers (the pinned instability_eq_iSup regime); nonuniform answer measures and infinite domains are outside the statement, where the supremum need not be attained or quantized. The result characterises the instability quantity itself; it does not reprove the commutator bound or the T1.1 collision bound that consume it, and specific-event instability values remain separate computations."
+}

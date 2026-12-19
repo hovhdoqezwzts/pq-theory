@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: truncated compressed-oracle dimension is exactly |X||Y| sum_{k<=t} C(|X|,k)|Y|^k, saturating at t=|X|",
+  "claim": "Establishes the exact dimension of the truncated compressed-oracle space for Summit T1.4 reusable compressed-oracle library theorems over pinned VCVio@de1c84d6, with root theorem SizeProjectorTrace.result stated directly over the upstream declarations Quantum.sizeProjector and Quantum.Database.size: the trace of the size projector at budget t is exactly |X| * |Y| * sum_{k <= t} C(|X|, k) * |Y|^k, the query-register factor times the number of databases with at most t nonempty cells. At t = 0 it is exactly |X| * |Y|; once t >= |X| it saturates at the full dimension |X| * |Y| * (|Y| + 1)^|X|, reached for nonempty X and Y exactly when t >= |X|; and for a byte-valued oracle at t = 1 it is 256 * |X| * (1 + 256 * |X|). Consequence: this is the exact register dimension any exact simulation of the t-truncated compressed oracle behind the T1.1/T1.2/T1.3 bounds must provision, with sharp saturation beyond which truncation buys nothing.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Compressed.Truncation (pinned de1c84d6) defines Quantum.sizeProjector and the truncated oracle/runtime and proves Hermiticity, idempotence, contraction and law-preservation, but never its trace or dimension. Credited T1 papers use the truncated oracle for commutator and event bounds without recording the kept-space dimension. This paper computes it exactly as |X||Y| sum_{k<=t} C(|X|,k)|Y|^k for every budget, with the t = 0 value, the saturation cliff at t = |X| (full dimension reached iff t >= |X|), and the byte-oracle one-query value, as a reusable T1.4 library theorem directly over Quantum.sizeProjector.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio.Quantum.Oracle.Compressed.Truncation: Quantum.sizeProjector, Quantum.truncatedOracle, Quantum.Database.size",
+      "relationship": "Upstream size projector and truncated compressed oracle; dimension/trace not computed upstream. Here: exact trace formula, saturation cliff, and byte value."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited compressed-oracle commutator/event bounds over the truncated oracle",
+      "relationship": "Adversary-mass bounds using truncation. Here: the exact dimension of the space truncation keeps, the simulation resource those bounds presuppose; no credited bound implies the dimension formula."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact dimension of the truncated space over Quantum.sizeProjector",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Compressed Oracle Truncation)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned Quantum.sizeProjector / Quantum.Database.size definitions whose trace is computed exactly.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "Compressed-oracle / QROM framework behind the Summit T1 ladder whose exact base quantities are computed here.",
+        "priority_evidence": "ePrint 2025/2166, cited by the pinned upstream module."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-15/16: live GitHub PR search (open+closed+merged) for sizeProjector and truncated compressed-oracle dimension returned only this contribution; credited pq-theory corpus screened for truncated-oracle commutator/event bounds, none computes the sizeProjector trace or dimension. Limits: search covers the pq-theory track corpus and pinned VCVio module, not all external literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-size-projector-dimension-exact.json",
+    "reproduce": "Run pnp check research/submissions/t14-size-projector-dimension-exact.json --lean under Policy v7. Select SizeProjectorTrace.result; conjuncts are the exact trace formula, the t = 0 value, saturation at t >= |X|, the iff characterization of the full dimension, and the |Y| = 256, t = 1 value."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: counting databases by support size (choose occupied addresses times values), partial binomial sum by budget induction, trace of the diagonal size projector, and the saturation/iff/byte-value conjuncts, packaged as SizeProjectorTrace.result over Quantum.sizeProjector."
+  },
+  "limitations": "Dimension of the kept space only, including the query-register factor; not a commutator or adversary bound, and nothing about mass a particular adversary puts on large databases."
+}

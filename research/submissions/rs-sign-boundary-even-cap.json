@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Unknown signs at the Reed–Solomon boundary, every degree: at most six decoders on 2d sites, exactly six at every even degree (formal)",
+  "claim": "Theorem SignCap.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Setting of credited #1384: write d = k-1 >= 1, let D be a set of exactly 2d points of any field F, w a centre with w(x) != 0 on D, and call a polynomial p of degree at most d a match if p(x) = w(x) or p(x) = -w(x) at every x in D. Two matches are sign-equivalent if q = p or q = -p.\n1. Class cap. Every family of pairwise sign-inequivalent matches has at most 3 members, for every d >= 1 and every field (no characteristic hypothesis).\n2. List cap. Every finite set of matches has at most 6 members (fibres of q -> {q,-q} have size at most 2).\n3. Attainment at every even degree. For every h >= 1 there are D in C with |D| = 4h = 2d, a centre w nonzero on D, and three pairwise sign-inequivalent matches of degree at most 2h; with their negatives this is a list of exactly 6.\nTogether with #1384 (at most 4 for odd d, attained) this gives the exact maximum list size at the boundary 2d for every degree: 4 for odd d and 6 for even d.\nProof of 1. Take four inequivalent matches p0..p3 and let Z be the nodal polynomial of D (monic, degree 2d, separable). p_i^2 - p0^2 has degree at most 2d and vanishes on D, so p_i^2 = p0^2 + c_i Z with scalars c_i, pairwise distinct because p_i^2 = p_j^2 forces p_i = +-p_j. Put W = (p0^2)'Z - p0^2 Z'. Differentiating p_i^2 = p0^2 + c_i Z gives W = p_i (2 p_i' Z - p_i Z') for every i, so every p_i divides W. A common factor g of p_i, p_j satisfies g^2 | (c_i - c_j) Z, so g is a unit because Z is squarefree: the p_i are pairwise coprime and p0 p1 p2 p3 | W. W != 0: otherwise Z | p0 Z' and gcd(Z, Z') = 1 give Z | p0, impossible since deg p0 <= d < 2d. Comparing x^{2d} coefficients, at most one p_i has degree below d. Hence sum deg p_i >= 3d + min deg p_i, while deg W <= 2 deg p_i + 2d - 1 for each i: contradiction.\nProof of 3. On {1,2,3,4} the centre 4x-10 has the three inequivalent degree-2 matches 4x-10, -4x^2+20x-22 and -2x^2+10x-14. Pull back along x -> x^h: D is the set of h-th roots of 1,2,3,4 (4h distinct points in C), the centre is 4x^h - 10 and the matches are p(x^h) (Polynomial.expand), which stay inequivalent because expand is injective.",
+  "novelty": "New argument: Wronskian divisibility on the pencil of squares. Every match satisfies p^2 = p0^2 + c Z_D, so the single polynomial W = (p0^2)' Z_D - p0^2 Z_D' is divisible by every match, the matches of distinct classes are pairwise coprime because Z_D is squarefree, and the degree of W cannot accommodate four classes. This closes the gap named in the limitations of credited #1384 (rs-sign-boundary-parity): 'No bound is claimed ... for the general maximum at even d'. #1384's triple-intersection parity law gives 4 for odd d but no bound at all for even d, where three classes really occur; here the even-d maximum is determined exactly (6) and shown attained at every even degree by a pullback family, which #1384 does not have (it gives one F7 instance at d = 2). The argument is different from #1384's counting: it uses the polynomial structure (derivatives, coprimality, degrees) rather than sign-pattern intersections, and for odd d it gives only the weaker bound 3, so #1384's odd-degree theorem is not re-proved. No dependencies and no credited proof body is reused.",
+  "limitations": "All matches agree in absolute value with w on the same 2d positions (the #1384 setting); varying agreement supports and other agreement thresholds are not treated. The centre must be nonzero on D (if w vanishes somewhere the list is trivially smaller, not formalized). Attainment is proved over C for every even degree; over a given finite field attainment at a given even d is not claimed (a computer search finds it at d = 4 over GF(11), not formalized). The four-squares-in-a-pencil obstruction is related to the classical fact that four squares in a pencil define a genus-one curve; the contribution is the elementary characteristic-free proof in this setting, its application to the sign-ambiguity list, and the matching construction. No proximity-gap or correlated-agreement statement is claimed.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/rs-sign-boundary-parity.json (credited #1384, https://github.com/MuncleUscles/pq-theory/pull/1384)",
+      "relationship": "Introduces the unknown-sign list at 2d sites, proves at most 4 matches for odd d by a triple-intersection parity law, and exhibits three classes at d = 2 over F7; its limitations leave the general maximum at even d open. This record settles it (6, attained at every even d) with a Wronskian divisibility argument; for odd d the bound here (3 classes) is weaker than #1384's and #1384's theorem is not restated. Not used as a dependency."
+    },
+    {
+      "reference": "R. C. Mason, Diophantine Equations over Function Fields, LMS Lecture Note Series 96, 1984; W. W. Stothers, Polynomial identities and Hauptmoduln, Quart. J. Math. 32 (1981).",
+      "relationship": "The Wronskian/derivative degree counting used here is in the spirit of the Mason-Stothers abc theorem for polynomials; this record does not use that theorem but a direct divisibility count tailored to the pencil p^2 = p0^2 + c Z_D with squarefree Z_D."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact Reed-Solomon list sizes under per-position sign uncertainty at the 2(k-1) boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read #1384's limitations, computed the maximum number of sign classes by exhaustive search (3 at d = 4 over GF(11), GF(13), GF(17), GF(19) and d = 6 over GF(13)), reduced classes to squares in the pencil p0^2 + c Z_D, found the Wronskian divisibility proof and the pullback construction, and proved all parts in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sign-boundary-even-cap.json",
+    "reproduce": "Run pnp check research/submissions/rs-sign-boundary-even-cap.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier (Policy v7 image ba418ed1). Selected theorem: SignCap.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Chose the even-degree gap named by #1384, found the pencil-of-squares reduction, the Wronskian divisibility bound and the pullback construction, and proved them in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib foldingMcaError exact frontier: zero rounds and vacuous threshold vanish, antitone in A, positive weight in the CWYZ26 regime",
+  "claim": "For the pinned ArkLib ReedSolomon.foldingMcaError at ArkLib@08dd9464, with no extra hypotheses beyond the field, domain embedding and finiteness in the signature: (1) zero folding rounds give error exactly 0 for every degree bound d and agreement threshold A; (2) if the block length n is below A + r then the error is exactly 0, since no agreement set of size A + r exists; (3) the error is antitone in the agreement threshold A; (4) in the regime 1 <= r, A + r <= n and d + r + 1 < n, the error is at least ENNReal.ofReal (1 / |F| ^ (3 * r)), the uniform weight of the all-zero challenge, witnessed by received words whose zeroth row is x ^ (d + 1) and whose remaining rows vanish.",
+  "novelty": "ReedSolomon.foldingMcaError is the CWYZ26 folding error of the enrolled Wave 2 milestone cwyz26-folding-mca-bound. Upstream ArkLib@08dd9464 proves only that it is at most the bad-round error, at most 1, and at most r times a round error. No upstream or credited result states where it vanishes exactly or that it is positive in the milestone regime. This result closes the exact frontier: the zero-round and vacuous-threshold regimes are exactly zero, the threshold dependence is antitone, and below the d + r + 1 < n frontier the all-zero challenge is genuinely exceptional, so the error carries at least one uniform challenge weight and the milestone bound is not vacuous for trivial reasons.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean (foldingMcaError, le_foldingMcaError, foldingMcaError_le_one, foldingMcaError_le_mul)",
+      "relationship": "Pinned definition under study and its upstream one-way bounds. This result adds the exact vanishing regimes, threshold antitonicity and the positive lower frontier, none of which upstream states."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory Wave 2 milestone cwyz26-folding-mca-bound (ReedSolomon.foldingMcaError_le, bonus 1800)",
+      "relationship": "The enrolled summit bound in the Johnson regime. This result does not prove that bound; it characterizes the exact boundary of the same error function outside and at the edge of that regime, including positivity where the bound must do real work."
+    },
+    {
+      "reference": "CWYZ26 affine combiners for Reed-Solomon proximity gaps, Theorem 5.2 as formalized in ArkLib AffineCombiner.Folding",
+      "relationship": "Source of the folding construction and the r-round union bound. The exact zero and positive frontiers of the formalized error are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon folding MCA error exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-18: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning foldingMcaError; code search in that repository found the name only in README.md, AGENTS.md and .open-math/open-policy.json (the Wave 2 milestone enrollment); among 495 research submission slugs none contains folding-mca or subspace, and the fold slugs are FRI/coset-folding results about different functions. Read the pinned ArkLib AffineCombiner.Folding definition and its upstream bounds to identify the exact vanishing and positivity regimes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-folding-mca-error-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-folding-mca-error-frontier-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 (with CompPoly@ab99722d and VCVio@27feb655 transitive modules compiled from the pinned sources): compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the CWYZ26 folding error from the Wave 2 T5 milestones after collision checks, stated its exact vanishing, antitonicity and positive-weight frontier over the pinned ArkLib definition with zero self-defined helpers in the statement, and proved it in Lean 4.36.0."
+  },
+  "limitations": "The positivity frontier is proved for d + r + 1 < n; the boundary strip d + r + 1 >= n with r >= 1 and A + r <= n is not classified, and no exact value of the error inside the positive regime is claimed. The result is about the formalized worst-case error only and does not prove the CWYZ26 milestone bound."
+}

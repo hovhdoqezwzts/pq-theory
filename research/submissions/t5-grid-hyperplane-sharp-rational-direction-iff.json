@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "contributions": "Statement design, Lean proof, dedup search and local transcription compile check, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xBD2e00286459F841Fb2e3989B7cca970f184B939"
+  },
+  "claim": "Over pinned ArkLib@08dd9464 (ReedMuller.gridPoint; upstream card_grid_inter_hyperplane_le bounds the grid points of K0^k inside F^k on a hyperplane a dot x = b, a nonzero, by q0^(k-1) with q0 = |K0|), Contribution.result classifies equality exactly: the count equals q0^(k-1) if and only if there are a nonzero scalar c in F, a nonzero K0-rational direction a0 and t in K0 with a_i = c * algebraMap (a0_i) for all i and b = c * algebraMap t. Necessity: the grid form is K0-linear, a maximal fiber forces its kernel to have K0-dimension k-1, so its range is one-dimensional over K0 and every a_i and b lie in a single K0-line. Sufficiency: the fiber is then the fiber of the nonzero K0-valued form a0 dot z over t, of size q0^(k-1). So an irrational direction or offset makes the CWYZ26 grid hyperplane bound strict.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-grid-hyperplane-sharp-rational-direction-iff.json",
+    "kind": "formal",
+    "reproduce": "Compile artifact source with Lean 4.36.0 against pinned ArkLib@08dd9464 and imports; check #print axioms Contribution.result. Local Mathlib transcription (gridPoint/gridPoint_apply copied verbatim from pinned Grid.lean, same proof body) compiled --trust=0 exit 0 with axioms propext/Classical.choice/Quot.sound; bundle itself not compiled locally (no ArkLib oleans), preflight/isolated check is the gate."
+  },
+  "kind": "lemma",
+  "limitations": "Classifies equality in the pinned grid hyperplane bound for a single affine form over a subfield grid; does not improve the bound itself (upstream), and does not treat higher-degree grid zeros or the affine-combiner MCA error bounds built on it.",
+  "novelty": "New equality classification for the pinned ArkLib ReedMuller grid hyperplane bound (card_grid_inter_hyperplane_le, the CWYZ26 Lemma A.1 grid estimate): upstream proves only the upper bound q0^(k-1) and the vanishing consequences; no upstream or pq-theory result states when equality holds. The exact obstruction is rationality: equality forces the direction a and offset b onto a single K0-line in F (range of the K0-linear grid form is one-dimensional), so any direction with two K0-independent coordinates, or an offset off that line, makes the bound strict even though the hyperplane is nonempty over F. Distinct from open #2164 affine/scalar MCA errors (exceptional candidates for received pairs, quantization of MCA error) and from closed #550 affine product-grid RS threshold (seed fibres for RS codewords): here the object is the subfield grid K0^k itself and a single hyperplane, arbitrary k and finite subfield extension. Not RS encode classification, not a census/readout: a single two-way exact frontier iff.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedMuller/Grid.lean",
+      "relationship": "Pinned upstream: ReedMuller.gridPoint/gridPoint_apply and card_grid_inter_hyperplane_le (at most q0^(k-1) grid points on a hyperplane). This submission proves the exact equality iff for that bound, which upstream does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2164",
+      "relationship": "Open affine/scalar MCA error exact frontier over ReedSolomon.affineMcaError/scalarMcaError: exceptional received pairs and error quantization. Different object (MCA error for RS combiners vs subfield grid hyperplane fiber) and different conclusion (rationality classification of equality)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/550",
+      "relationship": "Closed affine product-grid threshold for RS seed fibres. Different object (product of coefficient sets for affine RS families vs the subfield grid K0^k) and conclusion."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedMuller/Grid.lean",
+        "relationship": "Pinned ReedMuller.gridPoint and card_grid_inter_hyperplane_le bound whose equality case is classified.",
+        "title": "ArkLib ReedMuller Grid (pinned)",
+        "priority_evidence": "Pinned in pq-theory Policy v7 libraries (ArkLib 08dd9464aa25b80202f3877103676d59f24aa013); gridPoint/gridPoint_apply/card_grid_inter_hyperplane_le declarations read at pinned commit 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-19 GitHub search: gridPoint 0, card_grid_inter_hyperplane 0, gridValues 0, CWYZ 0, ReedMuller 0, open Reed-Muller 0; nearest open #2164 affine MCA and closed #550 product-grid distinguished in novelty."
+  },
+  "research_direction": "Summit T5 proximity gaps: exact equality frontier for the pinned ArkLib subfield-grid hyperplane bound (CWYZ26 affine combiner grid estimate).",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib grid hyperplane bound q0^(k-1) sharp iff direction and offset are K0-rational up to a scalar"
+}

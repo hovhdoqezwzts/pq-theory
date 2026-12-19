@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1: Johnson-regime correlated agreement for Circle STARK circle codes through (-1,0), as GRS codes with a point at infinity; MDS on every domain",
+  "claim": "Theorem CircleX.circle_codes_through_infinity (Lean 4.36.0, Mathlib, two dependencies: credited PRs #17 and #1277). Summit T5, rung T5.1 (Johnson-regime correlated agreement with explicit constants), for the Circle STARK circle code on domains that contain the point (-1,0), which #1277 excludes: #17's correlated agreement, with its explicit bound, holds there.\n\nSetting (#1277's definitions): F is a finite field with 2 != 0, D any finite set of points of the circle x^2 + y^2 = 1, (-1,0) allowed, n = |D|. Circle-code words are cval a b (x,y) = a(x) + y b(x) with deg a <= m and deg b < m (dimension 2m+1); st(x,y) = y/(1+x).\n1. Point at infinity. The circle-code words on D are exactly the words pw g with deg g <= 2m: (1+x)^m g(st(x,y)) at points with x != -1, and 2^m times the coefficient of t^(2m) in g at (-1,0). So on any domain it is a generalized Reed-Solomon code with the point at infinity (multipliers (1+x)^m, and 2^m there).\n2. MDS. A circle-code word with more than 2m zeros in D vanishes on D.\n3. Correlated agreement (T5.1). Suppose some t0 in F is not st(p) for any p in D other than (-1,0) (the limitations say when none is). Take s, M, l with s <= n, M, l >= 1 and M s^2 > (M+1)(2m+1) n (agreement above the Johnson bound). For words u_0..u_l on D, if more than errorBound(n, 2m+1, s, M, l) seeds z (#17's explicit bound) give a circle-code word agreeing with u_0 + z u_1 + ... + z^l u_l on at least s points of D, then one set T of at least s points of D carries circle-code words agreeing with every u_i on T.\nThe statement names Mathlib constants only: it binds cw, cval, st, pw, the agreement count and the parts dx, dy, ne of #17's bound by let, and follows from circle_codes_defs (the same theorem over the definitions) by definitional equality.",
+  "novelty": "New in this bundle:\n1. The circle code on a domain through (-1,0) as a generalized Reed-Solomon code with a point at infinity, with the value 2^m g_(2m) there (#1277 states \"including it would need the projective (extended) Reed-Solomon code and is not treated\").\n2. MDS on every domain of the circle, (-1,0) and the whole circle included.\n3. A Moebius change of coordinate, 1/(st - t0) and 0 at (-1,0), that turns the code on any domain missing one stereographic value into a plain generalized Reed-Solomon code, and through it the first formal transfer of a credited proximity result to circle codes: #17's Johnson-regime correlated agreement. #1277 states such transfers as a consequence of its identification but proves no proximity statement.\n\nReused, not proved again: #1277's definitions cval and st and its lemmas (basis expansion, pointwise identity, injectivity of st); #17's theorem rs_johnson_correlated_agreement and its bound (both declared dependencies). Later bundles can carry other Reed-Solomon results to circle codes through mob_fwd and mob_bwd.",
+  "limitations": "Part 3 needs one stereographic value missing from the domain: when -1 is not a square, a domain holding every circle point other than (-1,0) (the whole circle of |F|+1 points, or all of it but (-1,0), which #1277 covers as plain Reed-Solomon on all of F) is covered by parts 1 and 2 only. The bound is #17's, inherited unchanged; its hypothesis can hold only when |F| exceeds errorBound, as for small domains in Circle STARK's extension fields. Characteristic 2 is excluded, as in #1277. It does not analyse Circle-FRI folding or the circle FFT, and the underlying identification with Reed-Solomon codes is known mathematics (Circle STARKs paper).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1277",
+      "relationship": "Credited (another account) and a declared dependency: the circle code equals a Reed-Solomon code under stereographic projection on domains avoiding (-1,0), with MDS there. This record covers domains through (-1,0) and carries a proximity bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited (another account) and a declared dependency: Johnson-regime correlated agreement for Reed-Solomon codes over finite fields with an explicit bound. Used unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1065",
+      "relationship": "Closed PR (another account; its claim was stopped at the checker's size limit, unjudged): full-length extended Reed-Solomon codes of length q+1 are MDS. Plain codes with one point at infinity; it does not treat circle codes or proximity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1806",
+      "relationship": "Closed PR (another account; reviewed, not accepted): dimension-three MDS codes over the BLS12-381 scalar field have length at most q+1, attained by a conic. A statement on MDS arcs; it does not treat circle codes of other dimensions, other domains or proximity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1858",
+      "relationship": "Open PR (another account, opened after this record): circle codes in characteristic 2, where the circle is a line and the code collapses to dimension m+1. This record assumes 2 != 0; the two are complementary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1809",
+      "relationship": "Open PR (another account, opened while this record was written): Reed-Solomon folding correlated agreement along rational maps via #17 and #26, with the circle-group doubling in #1277's stereographic coordinate as an instance. It folds Reed-Solomon codes away from the poles; it does not treat the circle code at (-1,0)."
+    },
+    {
+      "reference": "U. Habock, D. Levit, S. Papini, Circle STARKs, IACR ePrint 2024/278",
+      "relationship": "Introduces the circle code and Circle-FRI and observes that circle codes are generalized Reed-Solomon codes."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-1277-054ff587369d-1e4038ee4061",
+      "use": "The statement writes out its cval and st; the proof uses them, and parts 1 to 3 use its pa, pb, pg, bernstein, pb_exists, key, pa_deg, pb_deg, pg_deg, pg_exists and st_inj.",
+      "importance": "Supplies the circle code, the stereographic coordinate and the identification at finite points."
+    },
+    {
+      "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+      "use": "The statement writes out its errorBound; part 3 applies its rs_johnson_correlated_agreement, with its curveEval, to the plain generalized Reed-Solomon form of the circle code.",
+      "importance": "Supplies the correlated-agreement theorem and its explicit bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof, the Lean formalization and the numerical checks."
+  },
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement), rung T5.1, carried to Circle STARK circle codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/278",
+        "title": "Circle STARKs",
+        "authors": [
+          "Ulrich Habock",
+          "David Levit",
+          "Shahar Papini"
+        ],
+        "relationship": "Source of the circle code and of its identification with generalized Reed-Solomon codes; this record proves the case through (-1,0) and the transfer of a proximity bound formally.",
+        "priority_evidence": "IACR ePrint 2024/278 (2024)."
+      }
+    ],
+    "discovery_basis": "Searched the titles, claims and limitations of the credited records and the titles and texts of all PRs up to #1806 of this track for circle code, Circle STARK, Circle-FRI, stereographic, point at infinity, projective or doubly-extended Reed-Solomon: only #1277, the closed #653 (Circle-FRI folding), #1065 and #1806 (MDS arcs, both closed since) are near. The value at infinity, the Moebius form and the MDS bound were checked numerically over F_7 to F_31 before the Lean proof. Re-checked on 2026-12-18 up to #2146: the new neighbours are the open #1858 (characteristic 2) and #2104 (doubly-extended Reed-Solomon codes of dimension three), neither on circle codes through (-1,0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circle-codes-through-minus-one-johnson-correlated-agreement.json",
+    "reproduce": "pnp check research/submissions/circle-codes-through-minus-one-johnson-correlated-agreement.json --lean"
+  }
+}

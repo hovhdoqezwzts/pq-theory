@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.4: one RS line of length q-1, redundancy 4: all q seeds bad at agreement n-3, exactly (q-1)/2 at n-2, both extremal, straddling Johnson",
+  "research_direction": "T5.4 finite counterexample certificates across the Johnson radius",
+  "claim": "JohnsonJump.johnson_jump_exact (syndrome model): for a finite field K of odd order with n = q-1 >= 10 (D = K*), k = n-4, rows represented by their four parity-check syndromes: (1) (n-3)^2 < n(k-1) < (n-2)^2, so agreement n-3 lies below and n-2 above the Johnson value; (2) the line U + tV with U = (0,0,1,0), V = (1,0,0,0) has no joint fit at n-3 (no common three-site correction); (3) every one of the q seeds is correctable on three sites (agreement n-3), the absolute maximum; (4) exactly (q-1)/2 seeds are correctable on two sites (agreement n-2); (5) for every line A + tB the number of seeds at agreement n-3 is at most q, and if A, B have no joint fit at n-3 then the number of seeds at agreement n-2 is at most (q-1)/2. Hence the exact bad-seed count drops from q to (q-1)/2 as the agreement crosses the Johnson radius.",
+  "novelty": "One explicit line attains both extremes at once: all seeds just below Johnson and the maximal (q-1)/2 just above it, among lines without joint fit at n-3. #742 counts seeds on an arithmetic progression at one agreement level; #735 a square-lift family; #733 generic curve maxima; #723 a radius-two interleaved threshold. None exhibits an exact jump across the Johnson radius with both counts extremal.",
+  "limitations": "Stated in the syndrome model (four parity checks on D = K*); the identification with evaluation RS words u = x^(n-3)/n, v = x^(n-1)/n is standard (power sums) and explained outside Lean. The second maximum assumes the competing line has no joint fit at n-3. Odd q only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/742",
+      "relationship": "Exact seed count on an arithmetic progression at one level; here two levels across Johnson."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/735",
+      "relationship": "Square-lift family with all seeds bad."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/733",
+      "relationship": "Curve-batching maximum at one level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+      "relationship": "Radius-two threshold for interleaved GRS in syndrome form."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked whether one line can be extremal both just below and just above Johnson; proved the two- and three-site locator tests and the exact counts in Lean, and screened pq-theory T5 titles through #749."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-johnson-jump-q-to-half-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-johnson-jump-q-to-half-seeds.json --lean"
+  }
+}

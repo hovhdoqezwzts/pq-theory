@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 foundation: VCVio Keccak iota differential exact frontier, rho/pi commutation, theta commutation iff rc = 0",
+  "claim": "For the pinned VCVio declaration VCVio.Algorithms.Keccak.State.iota (VCVio@27feb655b193341c6405d05ec4b0028284b44779, Policy v7 library), with zero hypotheses and an arbitrary UInt64 round constant rc: iota rc after iota rc' equals iota (rc xor rc'); iota rc A = A iff rc = 0; iota rc A = iota rc' A iff rc = rc'; iota rc commutes exactly with the rho and pi step mappings (State.rho and State.pi) for every rc, because lane (0,0) is the sole lane iota touches and rho/pi fix that lane position; iota rc commutes with State.theta iff rc = 0, so theta is the first step mapping that detects the round constant; for every round r < 24, iota with the pinned roundConstants[r] has no fixed state. This is the exact differential/affine classification of the iota step mapping on Summit T2 (Keccak differential analysis) over the policy-pinned library: iota contributes differential probability one, never creates, destroys, or moves a difference, and its constant can be pushed through rho/pi but not theta.",
+  "novelty": "Closest credited brick t2-keccak-iota-rc-separation (#636) proves differential transparency and the round-constant repeat/separation spectrum for a transcribed iota with the 24 fixed constants; it states no arbitrary-constant algebra and no commutation law. Open #2194 states the arbitrary-constant frontier over EthLib iotaWith, which is not a Policy v7 library for pq-theory (libraries are ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly plus Mathlib), so this is the baseline-only revision over the pinned VCVio State.iota, in the same pattern as #2223/#2224. New beyond both: exact commutation of iota rc with State.rho and State.pi for every rc, and the dichotomy that iota rc commutes with State.theta iff rc = 0. No credited slug, brick, or open/merged PR states State.iota, iota-rho/pi commutation, or theta-iota commutation iff (searches 2026-12-19: credited submissions 508, iota only t2-keccak-iota-rc-separation, vcvio zero slugs; live bricks pq-theory 504, iota one hit #636, State.iota zero, iota commutes zero; GitHub State.iota zero hits, theta+iota+commute only #1313/#394/#620 neighbours).",
+  "prior_art": [
+    {
+      "reference": "pq-theory #636 / credited t2-keccak-iota-rc-separation, Keccak iota differentially transparent, round constants repeat exactly twice, separation spectrum",
+      "relationship": "Closest credited: transcribed fixed-constant iota, differential transparency and RC repeat/separation spectrum. This work classifies the pinned VCVio State.iota for an arbitrary constant and adds rho/pi commutation plus theta commutation iff rc = 0; no RC spectrum is restated."
+    },
+    {
+      "reference": "pq-theory #2194 EthLib Keccak iota differential exact frontier (closed by us before verdict: EthLib is not in the Policy v7 library list)",
+      "relationship": "Same arbitrary-constant algebra over EthLib iotaWith, but EthLib is not in the pq-theory Policy v7 library list, so that import cannot verify on this track. This is the baseline-only VCVio revision, additionally proving rho/pi commutation and the theta dichotomy, which #2194 does not state."
+    },
+    {
+      "reference": "pq-theory #2127 Keccak chi-iota commutator defect frontier, defect on lanes 3 and 4 only (open)",
+      "relationship": "Chi-iota commutator defect; this work proves the complementary exact commutation with rho/pi and non-commutation with theta unless rc = 0, and does not state the chi defect."
+    },
+    {
+      "reference": "pq-theory #1313 exact Keccak RX-differential frontier through theta/rho/pi/chi/iota",
+      "relationship": "RX pairs through the full step mappings; no standalone arbitrary-constant iota algebra or rho/pi/theta commutation classification over the pinned declaration."
+    },
+    {
+      "reference": "FIPS 202 section 3.2.5, iota step mapping; sections 3.2.1-3.2.3 theta/rho/pi",
+      "relationship": "Normative source for the step mappings VCVio State.iota/rho/pi/theta implement; the formal exact frontier over the pinned declarations is the contribution."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail analysis: exact step-mapping differential and commutation laws over Policy v7 pinned VCVio declarations.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the iota/theta/rho/pi step mappings that VCVio State implements.",
+        "priority_evidence": "Published standard; VCVio Keccak Lanes module cites FIPS 202 sections 3.1-3.4."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Keccak/Lanes.lean",
+        "title": "VCVio Keccak Lanes",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations State.iota, State.rho, State.pi, State.theta and roundConstants classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-19: credited research-branch submissions 508 fresh, iota only t2-keccak-iota-rc-separation, vcvio/round-constant zero slugs; live bricks.json pq-theory 504 entries, iota one hit (#636), State.iota zero, iota commutes zero; GitHub search pq-theory State.iota zero hits, vcvio-keccak-iota zero, theta+iota+commute only #1313/#394/#620, iota+commutes+pi/rho only #1313/#620, chi-iota commutator #2127 distinguished. Theorem name vcvio_keccak_iota_differential_exact_frontier zero hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-keccak-iota-differential-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio VCVio/Algorithms/Keccak/Lanes.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice, Quot.sound); run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio State.iota/rho/pi/theta, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only the iota step mapping and its commutation with rho/pi/theta in isolation; it does not bound full 6-round differential trail weight (T2 summit), does not state the chi-iota commutator defect (#2127), and does not restate the credited round-constant separation spectrum (#636). The arbitrary-constant algebra overlaps the EthLib version #2194 (closed by us before verdict as non-verifiable on this track) by design as its Policy v7 baseline revision; merit rests on the pinned-library anchoring plus the new rho/pi commutation and theta dichotomy."
+}

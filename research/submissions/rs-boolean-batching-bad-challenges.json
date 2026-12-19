@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Boolean subset-sum batching of RS words with bad challenges: N good of 2^m give joint radius Nt/(N-2^(m-1)); threshold 1/2 exact; attained in char 2",
+  "claim": "Selected theorem BoolBatch.result. Setting: F a field, D a finite subset of F (n = |D|), the Reed-Solomon code of polynomials of degree < k evaluated on D, and words u_0, ..., u_m : F -> F. A Boolean challenge is a subset S of {0, ..., m-1}; comb u S = u_0 + sum_{i in S} u_{i+1}. Close D k t w says some polynomial of degree < k differs from w on at most t points of D. Joint D k m J u says there are polynomials c_0, ..., c_m of degree < k such that the set of points of D where some u_i differs from c_i has at most J elements (correlated agreement at radius J). The selected theorem is written with comb, Close and Joint unfolded, so its statement mentions only Mathlib declarations. The theorem is the conjunction of three statements. (1) Upper bound, every field. Let G be a set of challenges with N = |G| > 2^(m-1) (stated as 2^m < 2N), and let 2(m+1)t + k <= n. If comb u S is t-close for every S in G, then Joint D k m J u holds for some J with J (2N - 2^m) <= 2 N t, that is J <= N t / (N - 2^(m-1)). (2) The threshold 1/2 is exact, every field. For every m >= 1 and every J with 2J + k <= n there are a set G of exactly half of the challenges (2|G| = 2^m) and words u such that comb u S is a codeword (Close with t = 0) for every S in G, while Joint D k m J' u fails for every J' < J. (3) The radius is attained, characteristic 2. Let F have characteristic 2, m >= 2, s >= 0, t = (2^(m-1) - 1) s and 2(m+1)t + k <= n. There are a set G of all challenges but one (|G| + 1 = 2^m) and words u such that comb u S is t-close for every S in G, while Joint D k m J' u fails for every J' < (2^m - 1) s. With N = 2^m - 1 the bound of (1) is exactly (2^m - 1) s, so (1) cannot be improved there. Example (m = 2, characteristic 2): if three of the four combinations u_0, u_0+u_1, u_0+u_2, u_0+u_1+u_2 are s-close, the three words are jointly 3s-close, and 3s cannot be lowered; if all four are s-close the joint radius is 2s (#1970); if only two are, there is no bound.",
+  "novelty": "New in this repository: a proximity gap for Boolean (subset-sum) batching of Reed-Solomon words that tolerates bad challenges, with the exact threshold. Open PR #1970 (not ours, unjudged when this was written) treats the case where all 2^m subset sums are t-close and proves joint radius 2t under distance > 4t; its limitations say verbatim that no bound is given for the fraction of bad challenges when only most combinations are close. Open PR #1986 (not ours) keeps all challenges good. This record answers the bad-challenge question: (1) if N > 2^(m-1) of the 2^m Boolean challenges are good, the joint radius is at most N t / (N - 2^(m-1)), i.e. t * rho / (rho - 1/2) for a good fraction rho; at N = 2^m this is the 2t of #1970; (2) the threshold 1/2 is exact in every field: with exactly half of the challenges good, even at distance 0, nothing follows; (3) the radius is exact in characteristic 2 when one challenge is bad, for every m >= 2: the extremal words put one column type on each of the 2^m - 1 affine hyperplanes of F_2^m that miss the bad challenge. Proof ingredients that are new here: with bad challenges the decoded codewords are known only on a subset of the cube that need not be connected, so the edge-by-edge induction of #1970 is not available; a pigeonhole on the coordinate flip gives one good edge in each direction, and the codewords are shown affine on the good set by one comparison through those m edges (this is where distance > 2(m+1)t is used). The count is then a double count against the flip lemma (a nonzero affine function vanishes on at most half of the cube). The credited correlated-agreement records for field challenges (#26, #358, #388) and for tensor batching (#143) keep the radius; the credited restricted-challenge records #753 and #754 restrict a line's seed to a subgroup. None has challenges in {0,1}^m. Checked 2026-12-17 against all pq-theory PR titles and the bodies of #1970 and #1986.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970",
+      "relationship": "Open, not ours, unjudged when this was written. Boolean subset-sum batching of any linear code with all 2^m combinations t-close: joint radius 2t under minimum distance > 4t, sharp. Its limitations leave open the case where only a fraction of the challenges is good. Statement (1) here at N = 2^m gives the same 2t (under the stronger distance hypothesis 2(m+1)t + k <= n); statements (1) for N < 2^m, (2) and (3) are not in #1970. The flip lemma (a nonzero affine function vanishes on at most half of the cube) is the same counting fact; it is reproved here. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1986",
+      "relationship": "Open, not ours, unjudged when this was written. Binary linear codes, all challenges good: joint radius (m+1)t with no distance hypothesis, attained by an explicit binary code of distance 3t. It studies the distance hypothesis of #1970, not bad challenges. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Credited (not ours). Exact unique-decoding correlated agreement for Reed-Solomon curves and affine spaces with challenges from the field: more than l*n close seeds force a joint fit at the same radius. With field challenges the radius is kept and the bad set has size about n; with Boolean challenges the bad fraction can reach 1/2 and the radius grows by rho/(rho - 1/2). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited (not ours). Unique-decoding correlated agreement for Reed-Solomon curves and r-dimensional affine spaces, field challenges. Same remark as for #388. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited (not ours). Exact threshold |S|^m - (|S|-t-1)^m for tensor (multilinear) batching of 2^m Reed-Solomon words with challenges in S^m, |S| > t + 1. The Boolean cube would be S = {0,1}, which that threshold excludes for t >= 1; the batching here is affine (m + 1 words), not multilinear. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/753",
+      "relationship": "Credited (not ours). Reed-Solomon line batching with the seed restricted to a subgroup H of L*: at most min(gcd(|H|,|K|-1), C(k+3,2)) bad seeds at n = k + 3. Another restricted challenge set, for a single line; no relation between the proofs. Not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon correlated agreement with restricted challenge sets): Boolean subset-sum batching with a fraction of bad challenges",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Found while screening the 2,128 pq-theory PRs and the judge reports of 16-17 December for gaps declared in other records: open PR #1970 states that it gives no bound when only most Boolean challenges are good. The bound N t / (N - 2^(m-1)) came from the double count; before formalizing, a small linear program over the zero patterns of affine functions on the cube (m = 2, 3, 4; prime fields F_2, F_3, F_5, F_7, F_11; one and two bad challenges) was run to see where the bound is attained: it is attained over F_2 in all cases tried, and at m = 2 with one bad challenge over every prime field tried; with one bad challenge it is not attained over the odd prime fields at m = 3 and m = 4 (11t/5 against 7t/3 at m = 3). Only the characteristic-2, one-bad-challenge family is proved here. No literature search beyond the repository was done; proximity gaps for subset-sum (0/1) combinations of codewords are a known theme in the interactive-oracle-proof literature and an equivalent statement may exist there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-boolean-batching-bad-challenges.json",
+    "reproduce": "pnp check research/submissions/rs-boolean-batching-bad-challenges.json --lean with the track-pinned tools (Policy v7). Selected theorem BoolBatch.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace BoolBatch; no recursive definitions. The selected statement references no bundle-defined declaration."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The statement and the Lean development: the coordinate flip and the flip lemma (fl, flip), the good-edge pigeonhole (edge), affinity of the decoded codewords on a possibly disconnected good set and the double count (upper), the half-cube counterexample (half), and the characteristic-2 extremal family indexed by nonempty subsets of the directions (exact_two). The question was left open in PR #1970 by its author. Work done by AI coding agents (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The proof uses only the minimum distance of the code: statement (1) holds for every linear code with distance > 2(m+1)t, and nothing specific to Reed-Solomon codes (no list decoding, no field-size effect) enters. The distance hypothesis 2(m+1)t + k <= n grows with m and is not optimized; #1970 needs only distance > 4t when all challenges are good, and whether a hypothesis independent of m suffices with bad challenges is not settled. All radii are inside unique decoding. Exactness of the radius is proved only in characteristic 2, only for one bad challenge (N = 2^m - 1), and only for t a multiple of 2^(m-1) - 1. For other N the exact value is not determined. In odd characteristic the bound of (1) is not always attained: the linear program mentioned in the provenance gives 11t/5 against 7t/3 at m = 3, N = 7 over F_3, F_5, F_7 and F_11; that computation covers prime fields only and is not part of the formal artifact. Statement (2) shows that no bound holds at N = 2^(m-1) for one particular half of the cube (the challenges avoiding one direction), not for every half. The statement is a deterministic count over a given set of good challenges; no soundness error of a sampled protocol and no distribution over challenges is formalized. Words are functions F -> F and only their values on D matter. This is not an enrolled milestone of the track."
+}

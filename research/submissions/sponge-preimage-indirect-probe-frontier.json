@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: indirect probes never help one-block sponge preimage search (closing #1073's direct-probe limitation): strictly worse iff q <= min(R,C), tie otherwise",
+  "claim": "Theorem IP.result (Lean 4.36.0, imports Mathlib.Tactic and Mathlib.Data.Nat.Factorial.Basic, no dependencies), in the model of credited #1073: uniform random permutation on R*C rate x capacity states, R one-block message inputs (m,0), C target outputs (t,y), final guess counted as a probe, R,C >= 2. A state is (N,M,T): N unrevealed inputs/outputs of the residual uniform bijection, M unprobed message inputs, T unprobed target outputs. V ind q N M T is the optimal number of successful outcome sequences (success probability times N.descFactorial q) over all adaptive strategies with q probes; ind = false allows only direct probes (forward on a message input, inverse on a target output), ind = true also allows indirect probes: forward on a non-message input (x,c), c != 0, which lands on a target output with conditional probability T/N (that output is then dead), and inverse on a non-target output (u,y), u != t. XF q n M T and XI q n M T are the values (budget q+1, n+1 unrevealed states) of opening with an indirect forward resp. inverse probe and then playing optimally. The theorem statement uses core and Mathlib declarations only (Wave 2 rule): it binds V by equality to this Bellman recursion written with Nat.rec/Nat.casesOn (proved equal to IP.V, lemma V_eq_VRec) and writes XF and XI out in terms of V; result_core states the same result with the named definitions. For all R,C >= 2: (1) for every budget q, V true q (R*C) R C = V false q (R*C) R C: indirect probes never raise the optimal preimage success; (2) if q+1 <= min(R,C), opening with an indirect probe (either direction) is strictly worse than the best direct strategy with the same budget q+1; (3) if q >= min(R,C), both indirect openings tie exactly with the direct optimum. So with budget Q, any use of an indirect probe costs success iff Q <= min(R,C). A side lemma info_witness shows indirect probes are informative (R=C=2, budget 2: indirect then optimal succeeds with 2/3 > 1/2 of one direct probe, < 5/6 of two).",
+  "novelty": "New argument: hazard domination plus exact exhaustion for adaptive strategies that may mix all four probe kinds. Hazard: in any state with M,T <= h, every probe of any kind hits a message-to-target edge with conditional probability at most h/(unrevealed), and an indirect probe with probability 0, so failure is at least fall(N-h,q)/fall(N,q), met only by never probing indirectly; with h = max(R,C) and q <= min(R,C) this makes every indirect opening strictly lose. Exhaustion: no strategy beats the no-preimage probability fall(N-T,M)/fall(N,M), and the indirect outcome satisfies the total-probability identity T*fall(N-T,M)+(N-T)*fall(N-T-1,M) = (N-M)*fall(N-T,M), so an indirect opening followed by exhausting the smaller side attains it, giving the ties for q >= min(R,C). This closes the limitation of credited #1073 (t2-sponge-preimage-probe-exact-frontier) that 'indirect probes on non-message inputs or non-target outputs ... are not claimed'. #1073 optimises over direct (a,b) splits only, where every failure path is fixed by its split; with indirect probes outcomes branch and that argument does not apply. Not a re-proof of #1073: its optimal-split theorem and formula are not stated; the comparison is against the Bellman direct optimum V false. Searched GitHub PRs (all states) for 'indirect probe', 'preimage probe', 'sponge preimage': none on this question.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1073",
+      "relationship": "Credited one-block sponge preimage probe frontier: optimal split of direct forward/inverse probes. Its limitations exclude indirect probes on non-message inputs or non-target outputs; this record decides exactly when such probes cost success (never help; strict loss iff q <= min(R,C)), with a new hazard/exhaustion argument over adaptive mixed strategies. Same model and notation; not used as a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1139",
+      "relationship": "Credited two-block capacity-matching preimage frontier in a distinct-capacity model. Different attack (multi-block meet in the middle); here one-block messages with the full four-kind probe set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/592",
+      "relationship": "Credited two-call duplex distinguisher with one targeted inverse query. Distinguishing advantage with a single inverse query; here preimage search where inverse and forward probes may target non-message and non-target states."
+    }
+  ],
+  "research_direction": "T2.5 sponge security: exact classical preimage frontier when the adversary may probe any permutation state",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Asking whether #1073's excluded indirect probes can help: an exact Bellman computation over (N,M,T) for 2 <= R,C <= 6 showed they never do, tie only once the smaller side can be exhausted, and still carry information (they beat skipping the probe in the non-preferred direction), which pointed to hazard domination plus the no-preimage identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-preimage-indirect-probe-frontier.json",
+    "reproduce": "Run pnp check research/submissions/sponge-preimage-indirect-probe-frontier.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: IP.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the frontier by exact computation, the hazard-domination and exhaustion arguments, and proved hazard, chain, p0_upper, p0_lower, xf_lower, xi_lower, regime_small, regime_large and IP.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "One-block messages, classical adaptive probes, uniform random permutation; nothing is claimed for Keccak-f[1600]. Values are exact counts of successful outcome sequences (probability times falling factorial) in the sequential conditional law of #1073, not a measure-theoretic construction. Strictness and ties are stated for an indirect opening probe at the sponge start state; indirect probes placed later are covered by part (1) (never help) but their exact strict/tie boundary at later states is not stated. The exact information value of an indirect probe (observed: worthless in the preferred direction when R != C, strictly positive otherwise for 2 <= q <= min(R,C)) is shown only by the single witness info_witness, not proved in general. Multi-block messages, keyed sponges and quantum queries are not covered."
+}

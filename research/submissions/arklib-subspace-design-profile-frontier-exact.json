@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib IsSubspaceDesign exact profile frontier: tau 0 free, antitone in code, constant profile 1 universal and pointwise optimal",
+  "claim": "For the pinned ArkLib CodingTheory.IsSubspaceDesign at ArkLib@08dd9464, with no extra hypotheses: (1) the zero code is a tau-subspace design for every profile tau; (2) the value tau 0 is unconstrained, since replacing it by any real number preserves the design property for every code; (3) the property is antitone in the code; (4) the constant profile 1 is a design profile for every code over every field, block length and alphabet exponent; (5) it is pointwise optimal among universal profiles: any profile that is a design profile for every code over Q at every block length satisfies 1 <= tau r for every r >= 1, witnessed by lines spanned by a word supported at a single block.",
+  "novelty": "CodingTheory.IsSubspaceDesign is the GG25 design predicate of the enrolled Wave 2 milestone gg25-subspace-design-curve-mca, and the frs/um tau profiles feed the LXYYZ26 milestones. Upstream ArkLib@08dd9464 proves monotonicity in tau, nonnegativity of the profile for nonzero codes, a rate lower bound, and the folded Reed-Solomon and multiplicity design profiles. No upstream or credited result states the exact boundary of the predicate itself: that tau 0 is free, that the zero code imposes nothing, or that the constant profile 1 used outside the 1 <= r <= s window is the pointwise optimal universal profile. This result closes that frontier, so the else-branch value 1 in the pinned frs/um profiles is certified sharp rather than a bookkeeping convention.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/SubspaceDesign.lean (IsSubspaceDesign, IsSubspaceDesign.mono_tau, IsSubspaceDesign.profile_nonneg, subspaceDesign_tau_lower, isSubspaceDesign_frsCode_sub_one, isSubspaceDesign_umCode_sub_one)",
+      "relationship": "Pinned definition under study and its upstream profile bounds and code-family profiles. This result adds the tau 0 freedom, zero-code triviality, code antitonicity and universal optimality of the constant profile 1, none of which upstream states."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory Wave 2 milestones gg25-subspace-design-curve-mca, lxyyz26-frs-curve-mca, lxyyz26-um-curve-mca",
+      "relationship": "The enrolled summit bounds consuming this predicate and its frs/um profiles. This result does not prove those bounds; it characterizes the exact boundary of the design predicate they quantify over."
+    },
+    {
+      "reference": "GG25 optimal proximity gaps for subspace-design codes; CZ25 Definition B.2 sharp profile as formalized in ArkLib SubspaceDesign",
+      "relationship": "Source of the design definition and the sharp (k-1)-level profile. The universal optimality of the constant profile 1 and the tau 0 freedom are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 subspace-design profile exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-18: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning IsSubspaceDesign, frsCode or umCode; code search found IsSubspaceDesign only in README.md and AGENTS.md (the Wave 2 milestone enrollment); among 495 research submission slugs none contains subspace, and the two subspace-design PR hits (#1269 Wronskian ramification, #514 RS line lists) concern different statements. Read the pinned ArkLib SubspaceDesign definition, its profile lemmas and the frs/um profile statements to identify the exact frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-subspace-design-profile-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-subspace-design-profile-frontier-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 (with CompPoly@ab99722d and VCVio@27feb655 transitive modules compiled from the pinned sources): compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the GG25 subspace-design predicate from the Wave 2 T5 milestones after collision checks, stated its exact profile frontier over the pinned ArkLib definition with zero self-defined helpers in the statement, and proved it in Lean 4.36.0."
+  },
+  "limitations": "The optimality statement is for profiles universal over all block lengths and codes over Q; for a fixed block length n the sharp constant is below 1 and is not classified here. The result characterizes the design predicate only and does not prove the GG25 or LXYYZ26 curve MCA bounds."
+}

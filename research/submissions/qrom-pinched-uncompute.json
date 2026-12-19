@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp empty-cell return probability after a b-label observation of a fresh compressed phase query",
+  "claim": "Let the finite additive answer group Y have size N=bk and let χ be a nontrivial character. From the empty cell apply the upstream phaseCell unitary U, pinch its pure output density matrix by an arbitrary b-label function on Option Y, then undo U. The least possible empty-cell return probability is 1/b. In integer units of 1/N², a readout with return numerator ≤ B exists iff bk² ≤ B. The proof gives the exact numerator sum_i n_i² where n_i counts occupied answers with label i. The empty label is unrestricted.",
+  "novelty": "The readout discards coherence between labels while retaining all interference within a label. Expanding the actual pinching map and undo operation eliminates the character phases, so fiber sizes completely determine the disturbance. A discrete sum-of-squares bound and a balanced labeling via Y ≃ Fin b × Fin k match at every divisible alphabet size. The minimum quantifies the largest disruption that this coarse recording step can cause.",
+  "prior_art": [
+    {
+      "reference": "VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, VCVio.Quantum.Oracle.Compressed.Phase",
+      "relationship": "The selected theorem uses Quantum.phaseCell directly. The fresh column of the pinned phase oracle supplies a flat weight on occupied answers and zero on the empty cell."
+    },
+    {
+      "reference": "pq-theory #738 and #795",
+      "relationship": "Bound commutators and binary recording transitions. The protocol here inserts a many-label observation and exactly uncomputes the query before testing the empty cell."
+    },
+    {
+      "reference": "pq-theory #745",
+      "relationship": "Computes overlap under independent refresh of the oracle. This result optimizes the return after a projective readout of a compressed cell."
+    },
+    {
+      "reference": "QuantumFoundations 5ecbeec205ce3e9e4a5b7cb900c181884856ba19, QuantumFoundations.MatrixMap.Pinching",
+      "relationship": "Matrix.pinch implements the nonselective readout on the density matrix in the root theorem."
+    }
+  ],
+  "research_direction": "Summit T1.4 measurement disturbance of one fresh phase cell in the compressed quantum random oracle",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Provides the compressed-oracle setting in which observing a record can disturb coherent evolution. This calculation uses the pinned phase and pinching matrices.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived the exact fiber-square formula for the query, observation and inverse sequence and attained its minimum by a balanced readout. Screened pq-theory on 2026-12-15 against 376 credited records, 800 open PR titles and available descriptions, and selected neighboring submission patches. The proposed contribution is the exact model and result within this search. Different terminology, unpublished work, sparse PR descriptions and later changes limit the priority check. No global priority claim or credited proof import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-pinched-uncompute.json",
+    "reproduce": "Run pnp check research/submissions/qrom-pinched-uncompute.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 --trust=0 on the assembled bundle, #print axioms readoutBudget and the v7 export audit at 1e33833283e021d5b97343f26c08482843436ad5. Canonical formal_statement including local definitions measured 6591 UTF-8 bytes. Reachable axioms were propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Derived the exact fiber-square formula for the query, observation and inverse sequence and attained its minimum by a balanced readout. Wrote the Lean proof, checked finite instances independently, and audited the assembled artifact locally. AI-assisted with Codex.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    }
+  },
+  "limitations": "The observable is the probability of returning to the empty cell under exact inversion after nonselective pinching. The input is fresh and the Fourier label is fixed and nontrivial. No arbitrary input, joint multi-cell measurement, unequal division or adversarial query bound is claimed."
+}

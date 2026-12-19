@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: every centre f(T(x)), T a linear map onto a subfield, vs Reed-Solomon lines: exact descent of spectrum, census and lists to the subfield (formal)",
+  "claim": "Theorem TraceDescent.result (Lean 4.36.0, Mathlib, no dependencies), Summit T5.2. K and F are finite fields, q = |F|, r = |K|, N = q/r. T : F -> K is additive and onto with T(e(c) x) = c T(x) for a map e : K -> F: a nonzero K-linear functional, such as x -> Tr_{F/K}(θx). f : K -> K is ANY function, and the received word is w(x) = e(f(T(x))). The code is Reed-Solomon of dimension two on all of F: the lines (m, b) in F×F, each counted once; a(m,b) = #{x in F : w(x) = m x + b}; nonconstant means m != 0, over K likewise for f. These counts are defined inside the statement, over Mathlib only.\n\n0. Bookkeeping: r N = q.\n1. a(0,b) = N · #{c in K : e(f(c)) = b}.\n2. Exact descent: for m != 0, a(m,b) = #{c in K : τ f(c) = c + β} with τ = T(1/m), β = T(b/m).\n3. If τ = 0 this is 1. 4. If τ != 0 it is the agreement over K of f with the line of slope 1/τ and intercept β/τ.\n5. For every property P of agreement counts: (nonconstant lines over F with P) = N^2 · (nonconstant lines over K with P, for f) + (N-1)q if P(1).\n6. (constant lines with P) = #{β in K : P(N·|f^-1(β)|)} + (q-r) if P(0).\n7. So for A >= 2 the list at agreement >= A has exactly N^2 L_K(A) + #{β : N·|f^-1(β)| >= A} lines, L_K(A) the nonconstant list of f over K.\n8, 9. f = id (the centre T itself): nonconstant lines: N^2 at agreement r, N^2 r(r-2) + (N-1)q at 1, N^2 (r-1) at 0; constant lines: r at N, q - r at 0.\n10. f(c) = c^2 with 2 != 0 in K: with D(P) = [P(1)] + ((r-1)/2)([P(2)] + [P(0)]), the nonconstant lines with P number N^2 (r-1) D(P) + (N-1)q [P(1)], the constant ones D(t -> P(Nt)) + (q-r)[P(0)].\n\nSo the spectrum, level counts and lists of w over F are fixed exactly by f's over K.",
+  "novelty": "New:\n1. The exact descent (2)-(7) for every f and every nonzero K-linear functional T, for every property P of agreement counts at once.\n2. One law containing the credited trace centres. Parts 8-10 give their censuses as Lean corollaries for every such T; on paper are only that the trace is one (onto, K-linear) and the line-by-line criteria, which follow from parts 1 and 4. #706 (Tr(x) to F_p, q = p^n): parts 8-9 with K = F_p give its counts, p lines at q/p, p^(2n-2) at p, and the 1 and 0 counts; its criterion for agreement p (Tr(1/m) = 1 and Tr(b/m) = 0) follows from part 4 on paper. #1344 (Tr(x)^2 over F_(r^2), odd characteristic): part 10 with N = r gives (r-1)/2 lines at 2r, one at r, r^2(r-1)^2/2 at 2 and 2r^2(r-1) at 1.\n3. Every other f reduces to a count over K; open #2005 and #2006 (Tr_3(x), Tr_3(x)^2 over F_(r^3)) are the cases f = id and f = c^2.\n\nReused: nothing imported; elementary fibre counting. Our open #2034 treats additive words; it meets this result only when f is additive (as for f = id, parts 8-9, whose census #2034's law also gives), and neither uses the other.",
+  "limitations": "Dimension two (lines) on the full field F only, not on subfield or subgroup domains. The centre must factor through one K-valued K-linear functional: Tr(x^2) in odd characteristic and Tr(x^3) outside characteristic 3 in general do not (open #2008, #2009), nor do products of two traces (open #1995); in characteristic p, Tr(x^p) = Tr(x)^p does. The theorem reduces w to f's agreement over K but evaluates that agreement in Lean only for f = id and f = c^2. That every nonzero K-linear functional is x -> Tr(θx), that e is then a field embedding of K into F, and that #706's and #1344's traces are such functionals, are standard facts not formalized. For K = F (N = 1) it is a change of variables; the content is for proper subfields.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/706",
+      "relationship": "Credited #706 (trace-centre-rs2-spectrum, another account): the absolute trace centre against RS(q,2), levels {0,1,p,q/p} with their counts. It is the case K = F_p, T = Tr, f = id of parts 8-9 and part 4; only the fact that Tr is onto and F_p-linear is used from outside Lean."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1344",
+      "relationship": "Credited #1344 (trace-square-centre-rs2-spectrum, another account): Tr(x)^2 over F_(r^2), odd characteristic, spectrum {0,1,2,r,2r} with its census. It is the case F = F_(r^2), K = F_r, T = relative trace, f(c) = c^2 of part 10; for its census only the fact that the relative trace is onto and F_r-linear is used from outside Lean; its line criteria (in its notation a + bX: 2r iff b = 0 and a a nonzero fixed square, r iff a = b = 0) follow from parts 1 and 4 on paper."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2034",
+      "relationship": "Our own open PR #2034 when this record was written: the exact list law of every additive received word against RS(q,2) on additive domains. This record treats w = f(T(x)) for arbitrary f, which is additive only when f is; neither depends on the other."
+    },
+    {
+      "reference": "Lidl and Niederreiter, Finite Fields (Cambridge University Press), chapter 2, traces",
+      "relationship": "Every K-linear map from F to K is x -> Tr_{F/K}(θx) for a unique θ, and the trace is onto. Used only on paper, to identify the credited trace centres as instances. Cited from memory."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact list sizes beyond the Johnson radius for every centre factoring through a subfield functional",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-16 the credited records (claim, novelty, limitations) and the titles and bodies of all pq-theory PRs up to #2035, open and closed, were searched for trace centre, subfield, relative trace, f(Tr, composed with the trace, descent and linear functional. Only single centres were found (#706, #1344 credited; #2005, #2006 open; #1640, #1779, #1890, #1896 closed unjudged). Before the Lean proof, parts 1-7 were checked in plain Python over F_16/F_4, F_16/F_2, F_16/F_16, F_9/F_3, F_27/F_3, F_25/F_5 and F_8/F_2, with T(x) = Tr(θx) for random θ and random f, with no mismatch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs2-subfield-functional-centre-exact-descent.json",
+    "reproduce": "pnp check research/submissions/rs2-subfield-functional-centre-exact-descent.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  }
+}

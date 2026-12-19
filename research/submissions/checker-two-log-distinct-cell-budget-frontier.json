@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 extractable-binding checker two-log distinct-cell budget: exact root sum, Bernoulli cell budget, sharpness",
+  "claim": "Over VCVio@27feb655, CheckerTwoLogDistinctCell.result prices the two-log extractable-binding checker discrepancy for logs L0, L1 over Fin k x X with answer alphabet Y nonempty and any contraction U (||U||<=1) by the exact budget sqrt(1-(1-|Y|^-1)^(2*|loggedCells L0|)) + sqrt(1-(1-|Y|^-1)^(2*|loggedCells L1|)): the discrepancy ||filledCheck L1 * U * filledCheck L0 - partialCheck L1 * U * partialCheck L0|| does not exceed it (stated as the negation of the strict reverse inequality), and the exact budget is at most 2*sqrt((|loggedCells L0|+|loggedCells L1|)/|Y|). The middle budget depends only on the distinct prescribed cells of the two logs, so repeated prescriptions are not charged again, unlike the upstream raw-length two-log bound. The exact bound is sharp: for L1 empty, U=1 and L0 consistent the discrepancy equals sqrt(1-(1-|Y|^-1)^(2*|loggedCells L0|)). No self-defined notions enter the statement.",
+  "novelty": "Upstream VCVio proves the one-log exact distinct-cell distance (filled_partial_distance_sq, filled_partial_distance) but its two-log theorem two_list_distance prices only raw list lengths, 2*sqrt(q/|Y|) for q bounding length L0+length L1, so every repeated prescription is charged again and no exact two-log budget or sharpness case is stated. This result replaces raw length by distinct logged cells on both sides of an arbitrary contraction, keeps the exact square-root sum before the Bernoulli relaxation to 2*sqrt((cells0+cells1)/|Y|) and shows the exact sum is attained for an empty second log, identity contraction and consistent first log. Snapshot credited+open full-text search (401 credited + 685 open) for checker distance / filledCheck / partialCheck / distinct-cell found no same statement, and anonymous GitHub open search for checker distance / filledCheck returned no hits.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Proof/CheckerDistance.lean (filled_partial_distance_sq, filled_partial_distance, filled_partial_distance_le_sqrt, two_list_distance, filled_partial_eq_zero_of_conflict)",
+      "relationship": "Pinned upstream one-log exact distinct-cell distance and raw-length two-log bound priced and sharpened here; upstream charges raw lengths in the two-log setting and states no exact distinct-cell two-log sum or sharpness case."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/Consistency.lean (loggedCells, card_loggedCells_le_length, one_sub_one_sub_pow_le)",
+      "relationship": "Distinct-cell count, its raw-length domination, and the Bernoulli relaxation used to pass from the exact square-root sum to 2*sqrt((cells0+cells1)/|Y|)."
+    }
+  ],
+  "research_direction": "Summit T1: extractable-binding checker finite-query budget, exact distinct-cell two-log discrepancy law around an arbitrary contraction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio checker distance: filled versus partial checkers, exact one-log distance and raw-length two-log bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream checker-distance theorems; this result lifts the one-log exact distinct-cell law through an arbitrary contraction to both logs, relaxes it by Bernoulli to the distinct-cell budget and proves sharpness.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records plus anonymous GitHub open search found no checker-distance or filledCheck statement."
+      }
+    ],
+    "discovery_basis": "The one-log filled-versus-partial distance is exact in distinct cells while the upstream two-log sandwich bound is proved through raw lengths; splitting the sandwich along the two checker differences and pricing each by its exact distinct-cell term removes the repetition charge, and the empty-log identity case shows the exact sum cannot be improved in general."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/checker-two-log-distinct-cell-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/checker-two-log-distinct-cell-budget-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the two-log distinct-cell checker budget over the pinned VCVio filledCheck/partialCheck projectors: exact square-root sum, Bernoulli distinct-cell budget and sharpness."
+  },
+  "limitations": "This prices the checker discrepancy around an arbitrary contraction; it does not reprove extractable binding, improve the one-log exact distance, or claim the Bernoulli 2*sqrt((cells0+cells1)/|Y|) relaxation is tight away from the empty-log sharpness case. The alphabet Y is nonempty and U is a contraction, as upstream; malformed batch logs and reference-register amplification are not treated."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 salted Merkle multi-extractable error frontier: exact offline branch switch at t=2, online and extraction budgets, total error law",
+  "claim": "Over VCVio@27feb655, SaltedMerkleErrorFrontier.result prices the exact error bundle SaltedMerkle.merkleErrors N dmax that SaltedMerkle.isMultiExtractableWith certifies for salted Merkle multi-extraction, for 0<N, query bound t, checked reads qs, openings n, and mass budget wVC with w=min wVC t. For t>=2 the collision branch is quantitatively separated from the generic branch: 96*((7t+5)*t*w/4) <= 19*(24*t*w*(t-1)). Hence the offline field switches exactly at t=2: it is min(1, 8*qs*(dmax+1)/N) for t<=1 (pure checker term) and min(1, ((7t+5)*t*w/2+8*qs*(dmax+1))/N) for t>=2. The online field is exactly min(1, 24*w*(t-1)^2/N). The extract field is exactly ofReal(1-(1-1/N)^(2*n*(2*2^dmax-1))) and is at most min(1, 2*n*(2*2^dmax-1)/N) by Bernoulli. Summing, offline+online+extract is at most min(2, (8*qs*(dmax+1)+2*n*(2*2^dmax-1))/N) for t<=1 and at most min(3, (((7t+5)*t*w/2+8*qs*(dmax+1))+24*w*(t-1)^2+2*n*(2*2^dmax-1))/N) for t>=2, a single explicit total budget in t, w, qs, n, dmax, N with no self-defined notions.",
+  "novelty": "Upstream VCVio proves multi-extractability with the merkleErrors bundle but states no branch classification of its offline minimum, no t<=1 checker-only collapse, no quantitative 96/19 branch separation, and no summed offline+online+extract budget. Credited Merkle work on this ladder prices binding or recorded-prefix extraction in other vocabularies (pr-564 multi-label binding, pr-390 recorded-prefix extraction); none determines the exact t=2 offline switch or the total finite-query error law of the certified salted Merkle bundle. Snapshot credited+open full-text search (401 credited + 685 open) for merkleErrors / merkleOfflineError / isMultiExtractableWith / salted merkle found no same statement; the only salted-Merkle hit is credited pr-390.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Merkle/MultiExtractable.lean (SaltedMerkle.isMultiExtractableWith), Offline.lean (merkleOfflineError, merkleErrors), Online.lean (Quantum.merkleOnlineError), CryptoFoundations/MerkleTree/Salted/Extraction.lean (extractErrorBound)",
+      "relationship": "Pinned upstream multi-extractability theorem and error definitions priced here; upstream keeps the offline minimum unclassified and states no branch switch, checker-only collapse, or summed total budget."
+    },
+    {
+      "reference": "pq-theory credited pr-564 (tagged Merkle multi-label actual-output binding) and pr-390 (adaptive recorded-prefix Merkle extraction and binding)",
+      "relationship": "Nearest credited Merkle neighbours: binding and extraction bounds in compressed-oracle/recorded-prefix vocabulary; neither analyzes the merkleErrors offline minimum, its t=2 branch switch, or the offline+online+extract total."
+    }
+  ],
+  "research_direction": "Summit T1: salted Merkle multi-extractable finite-query error frontier, exact offline branch switch and total budget law",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio salted Merkle multi-extractability: isMultiExtractableWith and merkleErrors",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream error bundle and multi-extractability theorem; this result classifies the offline minimum branch, collapses t<=1, and sums the three error fields with a Bernoulli extraction bound.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records plus anonymous GitHub open search found Merkle binding/extraction neighbours (pr-564, pr-390) but no offline branch-switch or total-budget statement for merkleErrors."
+      }
+    ],
+    "discovery_basis": "The certified offline error is a minimum of a generic instability branch 24*t*w*(t-1) and a collision branch (7*t+5)*t*w/4 whose active side is never determined upstream; comparing them exactly gives a single switch at t=2, a checker-only t<=1 regime, and a closed total budget with online and Bernoulli-priced extraction terms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-multi-extractable-error-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/salted-merkle-multi-extractable-error-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the salted Merkle multi-extractable error frontier over the pinned VCVio merkleErrors bundle: exact offline branch switch at t=2, online and extraction budgets, and the summed total error law."
+  },
+  "limitations": "This prices the certified error bundle exactly; it does not reprove multi-extractability, improve any upstream constant, or claim the bounds are tight for an actual adversary. The extraction term is bounded above by Bernoulli rather than classified by regime, the total budget sums the three fields without the sim/com fields, and w=min wVC t saturation is used as stated without a separate mass-regime classification."
+}

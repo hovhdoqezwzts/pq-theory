@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Rubinfeld-Sudan arithmetic-progression low-degree test for Reed-Solomon over F_p: completeness, distance soundness and optimal query count (formal)",
+  "claim": "Theorem APTest.result (Lean 4.36.0, Mathlib only, no dependencies). The Rubinfeld-Sudan arithmetic-progression low-degree test for Reed-Solomon codes over prime fields, for every prime p and every degree bound d: completeness, robust soundness by self-correction, and optimal query count.\n\nSetting: f : ZMod p -> ZMod p is any word, and the code RS[F_p, d+1] is the set of value tables on all of F_p of polynomials P with natDegree P <= d. The test picks (x, t) in F_p^2 and accepts when the (d+1)-th forward difference of f with step t vanishes at x (Mathlib's fwdDiff), a condition on the d+2 values f(x), f(x+t), ..., f(x+(d+1)t). R is the number of rejected pairs (x, t), so R/p^2 is the rejection probability; dist(f, P) is the number of points where f and P differ.\n\n1. Completeness: every codeword passes every test.\n2. For every codeword P, R <= (d+2) p dist(f, P).\n3. Robust soundness: if 2(d+2)^2 R < p^2, some codeword P has p dist(f, P) <= 2R, that is, relative distance at most twice the rejection probability. A word that passes every test is a codeword.\n4. Optimal query count: for every set S of at most d+1 points, some codeword agrees with f on S. So a test that accepts every codeword and reads at most d+1 values accepts every word; d+2 values is the minimum.\n\nNo hypothesis relates p and d. Parts 2 and 3 bound the distance to RS by the rejection rate from both sides. Summit T5 (Reed-Solomon proximity): the first univariate low-degree test with a distance soundness bound on the track.",
+  "novelty": "New in this bundle:\n1. The first test with distance soundness for univariate Reed-Solomon codes on the track. No credited record has a self-correcting test, or a test that reads a word at points and bounds its distance to RS by the rejection rate. Our credited #1919 bounds, for an agreement test on (k+1)-point local views, the number of views that differ from one message by the inconsistent adjacent pairs. Its limitations exclude a tester that samples points, which is the setting here. Credited #1173 (another account) counts the triples on which a word agrees with a line for RS(F,2), with no distance bound, and its limitations exclude RS(F,k) for k != 2; our #1815 is the bivariate test, and its limitations say it has no randomized tester.\n2. The mechanism: the self-corrected word g (at each x the most frequent value the tests (x, t) predict for f(x), over all t); a collision count over pairs of steps (t1, t2) showing that all but 2(d+1)R/p steps vote for g(x); a count of fewer than p^2 bad pairs showing that g passes every test; and the proof that a word on F_p passing every step-1 test is a codeword.\n3. Reusable lemmas over any finite field: close, votes and passes (self-correction; the last two need 1, ..., d+1 nonzero in the field), rej_le, complete, interp; and poly_of_fwdDiff over F_p.\n\nReused: Mathlib's forward differences and Lagrange interpolation. The mathematics is Rubinfeld and Sudan's; this record formalizes it.",
+  "limitations": "Prime fields only: over F_9, x^3 passes every test at d = 1 but differs from every line in at least 6 points (observed, not in the bundle), and the final step uses that every function on F_p has degree below p. Univariate only: no Reed-Muller, line-point or plane-point test. The threshold 1/(2(d+2)^2) and the factor 2 are not shown optimal. The theorem counts rejected pairs exactly; a tester with repetitions and an error probability is not stated. The literature is cited from memory and was not re-read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Credited PR #1173 (another account): exact collinear-triple mass gap for RS(F,2), the number of triples on which a word agrees with a line. A count for dimension two only, with no bound on the distance to the code; its limitations exclude k != 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1815",
+      "relationship": "Credited PR #1815 (ours): the Polishchuk-Spielman bivariate test and robust tensor Reed-Solomon proximity, from row and column decoders. A bivariate, deterministic statement; it has no univariate test and, as its limitations say, no randomized tester."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1919 and https://github.com/MuncleUscles/pq-theory/pull/1571",
+      "relationship": "Credited #1919 (ours): robust agreement testing for Reed-Solomon local views; it bounds the number of (k+1)-point views that differ from one message by the inconsistent adjacent pairs. Credited #1571 (another account) is its noiseless case. Both test views indexed by sites, not a word read at points; #1919's limitations exclude a tester that samples points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1357",
+      "relationship": "Credited PR #1357 (another account): the Polishchuk-Spielman divisibility lemma, the algebraic core of the bivariate test. Not used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1333",
+      "relationship": "PR #1333 (another account; closed, not credited): finite-difference syndromes of Reed-Solomon codes on the domain 0, 1, 2, ... over the integers, for locating errors. Decoding over the integers, not a test or a soundness bound."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/ForwardDiff.lean#L137",
+      "relationship": "Mathlib's fwdDiff (pinned commit fc4f59e5), fwdDiff_iter_eq_sum_shift and fwdDiff_iter_degree_eq_factorial: the forward differences the statement uses and the step-1 facts the proof applies. Mathlib has no low-degree test."
+    },
+    {
+      "reference": "Rubinfeld and Sudan, 'Robust characterizations of polynomials with applications to program testing', SIAM Journal on Computing 25(2), 1996",
+      "relationship": "Source of the test, of self-correction by plurality, and of the univariate soundness argument formalized here. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5 (Reed-Solomon proximity): low-degree tests for Reed-Solomon codes with distance soundness from the rejection rate",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/S0097539793255151",
+        "title": "Robust characterizations of polynomials with applications to program testing",
+        "authors": [
+          "Ronitt Rubinfeld",
+          "Madhu Sudan"
+        ],
+        "relationship": "States the arithmetic-progression test for univariate polynomials over prime fields and proves its soundness by self-correction. This record formalizes the univariate case for every prime p and degree bound d.",
+        "priority_evidence": "Published in SIAM Journal on Computing 25(2), 1996."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 searched the titles and texts of all 2,260 pq-theory PRs, open and closed, for Rubinfeld, arithmetic progression, self-correction, forward difference, fwdDiff, low-degree test and plurality, and the titles, claims and limitations of all credited records: none states this test or a self-correcting test. No such declaration exists in the pinned Mathlib, ArkLib, VCVio, CompPoly or PolyFun. The statement was checked by brute force on every word for p = 2, 3, 5 and every d before the Lean proof. Limit: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rubinfeld-sudan-ap-low-degree-test-reed-solomon-prime-fields.json",
+    "reproduce": "pnp check research/submissions/rubinfeld-sudan-ap-low-degree-test-reed-solomon-prime-fields.json --lean"
+  }
+}

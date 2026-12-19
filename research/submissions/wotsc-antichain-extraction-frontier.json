@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 WOTS+C antichain extraction frontier: checksum antichain, explicit first-merge collision, two-signature earlier coordinates",
+  "claim": "Over VCVio@27feb655, WotsAntichainFrontier.result gives an exact extraction frontier for antichain (WOTS+C-style) hash-chain payloads on Summit T1 rung T1.5. The checksum accepted set of bounded digit functions with fixed digit sum C is an antichain for every C. A candidate payload reaching every honest chain terminal is exact, first-merging, or canonical at a strictly decreased digit. A first merge yields explicit data: a chain i, a position k below the remaining height, and a value distinct from the honest value at that position whose addressed step collides with the honest step and lands on the next honest value, with every earlier prefix value unequal to the honest value. An all-terminal candidate is forced to the honest terminal values. Against two signed payloads, a candidate that is exact for neither and does not first-merge is canonical at a decreased digit relative to each signed payload. Under equal digit sums, a distinct candidate digit function decreases somewhere, increases somewhere, and has total L1 variation at least 2.",
+  "novelty": "Credited T1.5 work bounds forgery probability in the QROM (for example pr-1045 and pr-32) or extracts multi-chain forgeries (pr-555); open pr-478 studies when a Winternitz checksum encoding is an antichain and open pr-619 counts forgeable encodings after two-signature reuse. None packages the deterministic extraction frontier over the pinned HashChain antichain vocabulary: checksum antichain for every fixed sum, the explicit first-merge step collision with its unequal-prefix invariant and position bound, the all-terminal forcing, simultaneous earlier coordinates against two signed payloads, and the equal-sum two-sided variation bound L1 at least 2, as one statement with no self-defined notions.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HashChain/Antichain.lean (FirstMerge, same_payload_or_first_merge_or_earlier, first_merge_or_before_public_terminal) and Antichain/StrongPayload.lean",
+      "relationship": "Pinned upstream extraction trichotomy and first-merge relation used directly; upstream states no checksum antichain instance, explicit collision unfolding, terminal forcing, two-signature form, or variation bound."
+    },
+    {
+      "reference": "pq-theory credited pr-555 (tagged WOTS+C multi-chain forgery extraction) and pr-1045 (WOTS+C one-time QROM unforgeability bound)",
+      "relationship": "Nearest credited neighbours: probabilistic QROM forgery bounds and extraction; this result is the deterministic antichain extraction frontier with explicit merge data and checksum variation, with no probability claim."
+    },
+    {
+      "reference": "pq-theory open pr-478 (Winternitz checksum incomparability frontier) and open pr-619 (WOTS+C two-signature reuse leakage)",
+      "relationship": "Open neighbours on checksum incomparability thresholds and reuse leakage counts; neither proves the pinned-vocabulary extraction classification, first-merge collision data, or two-signed earlier-coordinate statement."
+    }
+  ],
+  "research_direction": "Summit T1 rung T1.5: WOTS+C antichain hash-chain extraction, checksum accepted sets, first-merge collisions, two-signature earlier coordinates",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio HashChain Antichain: FirstMerge and same_payload_or_first_merge_or_earlier",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions and extraction trichotomy proved about; upstream states no checksum, two-signature, terminal, or variation frontier.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records found QROM WOTS+C bounds (pr-1045, pr-555) and open checksum/reuse neighbours (pr-478, pr-619), but no antichain extraction frontier of this form."
+      }
+    ],
+    "discovery_basis": "Gap between the pinned upstream antichain trichotomy and the checksum/two-signature structure of WOTS+C: explicit merge collision data, terminal forcing, simultaneous earlier coordinates, and equal-sum variation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-antichain-extraction-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-antichain-extraction-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the WOTS+C antichain extraction frontier over the pinned VCVio HashChain antichain vocabulary."
+  },
+  "limitations": "Deterministic structural extraction only: the earlier coordinate carries no secrecy or unpredictability claim, no QROM probability bound is proved, chain steps are arbitrary partial addressed functions, and the checksum variation bound is the exact minimum 2 without a classification of minimizers or a count of forgeable encodings."
+}

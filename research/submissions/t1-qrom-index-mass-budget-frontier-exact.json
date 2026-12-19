@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: coherent-index mass budget frontier, exact refinement, weighted budget bound, zero-port and per-call dichotomy",
+  "claim": "IndexMassBudget.main, Lean 4.36, import VCVio.Quantum.Comp.QueryMass (VCVio@27feb655). For any local signature, oracle spec, runtime R, interpretation I, quantum program x with per-port query budget b (x.IsQueryBound b), positive semidefinite joint operator rho, and complete coherent-index blocks B on every port (sum over k of (B i k)^H * (B i k) = 1, finitely many blocks per port), the total index masses Quantum.QuantumRuntime.indexMass satisfy the exact aggregate frontier: (1) refinement equality, the sum over all blocks c of indexMass c equals the sum over all ports i of Quantum.QuantumRuntime.queryMass i; (2) weighted budget bound, for every weight C on ports, the sum over blocks of C c.1 * indexMass c is at most (sum over ports of C i * b i) * ENNReal.ofReal rho.trace.re; (3) unweighted form, total index mass at most (sum over ports of b i) * ENNReal.ofReal rho.trace.re; (4) zero-port dichotomy, every block on a port with b i = 0 has index mass exactly 0; (5) per-call bound, for every call index j the index masses indexMassAt at call j sum to at most ENNReal.ofReal rho.trace.re. No other hypotheses.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-19) returns 0 PRs for queryMass and 0 for queryWeight; the only indexMass hit is closed #704 (QRPM state-restoration), a different result. Local novelty index: queryMass/indexMass 0 entries. Upstream VCVio proves the per-port bound queryMass_le_of_isQueryBoundAt, the per-port refinement tsum_indexMass_eq_queryMass, the per-call port bound tsum_queryMassAt_le, and (TotalQueryBound) the aggregate bound only for a single total call budget. The aggregate frontier for per-port budgets is missing upstream: exact refinement of total index mass to total query mass, the weighted budget bound with arbitrary port weights C (the form the square-root hybrid argument charges), the zero-budget-port vanishing of every block mass, and the per-call index-mass bound, in one statement over Quantum.QuantumRuntime.indexMass/indexMassAt.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean",
+      "relationship": "Pinned upstream: defines Quantum.QuantumRuntime.queryMass, queryMassAt, indexMass, indexMassAt; proves per-port budget bound queryMass_le_of_isQueryBoundAt, per-port block refinement tsum_indexMass_eq_queryMass / tsum_indexMassAt_eq_queryMassAt, and per-call port bound tsum_queryMassAt_le. Present result is the missing aggregate layer over all ports and blocks: exact total refinement, weighted per-port budget bound, zero-port block vanishing, per-call index bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/TotalQueryBound.lean",
+      "relationship": "Pinned upstream: tsum_queryMass_le_of_isTotalQueryBound bounds total query mass by n * trace for a single total call budget n. Present result uses per-port budgets b and coherent-index blocks: total index mass is charged (sum_i C i * b i) * trace for arbitrary weights C, with exact refinement equality and zero-port dichotomy, which the total-budget bound does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/704",
+      "relationship": "Closed: bidirectional QRPM quantum state-restoration for chained permutation squeezes; mentions indexMass in passing. Present result is the general per-port-budget aggregate index-mass frontier for arbitrary runtimes and programs, not a state-restoration bound."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: query-mass bookkeeping for square-root hybrid bounds, coherent-index total mass under per-port query budgets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-19 before submission: local novelty index queryMass/indexMass 0; GitHub issue search pq-theory queryMass 0, queryWeight 0, indexMass only closed #704 (QRPM state-restoration, different family). Root statement directly quantifies pinned VCVio QuantumRuntime.indexMass/indexMassAt/queryMass (VCVio@27feb655). Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-index-mass-budget-frontier-exact.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-index-mass-budget-frontier-exact.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Comp.QueryMass']) compiles with lean --trust=0 and #print axioms IndexMassBudget.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the aggregate coherent-index mass frontier over Quantum.QuantumRuntime.indexMass/indexMassAt: exact refinement of total index mass to total query mass, weighted budget bound (sum_i C i * b i) * trace for arbitrary port weights, unweighted total bound, exact vanishing of block masses on zero-budget ports, and the per-call index-mass trace bound; swept pq-theory PRs and the local novelty index for queryMass/indexMass prior art."
+  },
+  "limitations": "Aggregate bookkeeping only: the bound is in terms of the syntactic per-port budget b and the input trace, for complete finite block families per port; it does not by itself bound any distinguishing advantage, and equality in the weighted budget bound is not characterized (the refinement equality in clause (1) is exact, the budget inequalities need not be tight for a given program). Programs are over Type-valued leaf families and Type-valued block index types."
+}

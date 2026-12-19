@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: multilinear MCA error exact frontier: vanishes iff t=0, radius<0 or code top, else >= 1-(1-1/|F|)^t (formal)",
+  "claim": "For the pinned ArkLib mcaError (multilinearGenerator F t) MC delta at ArkLib@08dd9464, over any finite field F with a sampler, any finite coordinate type, any F-module alphabet A and any module code MC: (1) the error is exactly 0 if and only if t = 0, or delta < 0, or MC = top; (2) outside those three degenerate regimes (t >= 1, delta >= 0, MC != top) the error is at least (|F|^t - (|F|-1)^t)/|F|^t = 1 - (1 - 1/|F|)^t and at most 1; (3) the weight is attained exactly: for every w not in MC, the signed family U j = (-1)^(sum of the binary digits of j) • w has generated word (prod a, (1 - r a)) • w, so its MCA event is exactly the challenge set {r | exists a, r a = 1}, of probability exactly (|F|^t - (|F|-1)^t)/|F|^t.",
+  "novelty": "multilinearGenerator is the tensor product of t affine lines (squarefree monomial batching) whose MCA error upstream bounds by t times the affine-line error (isMCAGenerator_multilinear) and, for Reed-Solomon codes in the unique-decoding regime, by t*n/|F| (caError_multilinear_le). Upstream states no converse: not that the error is positive for every proper code at every nonnegative radius, nor any exact lower weight. This result closes the exact frontier and shows the t-factor in the tensor bound is sharp in order: the error of every proper module code at delta >= 0 is at least 1 - (1 - 1/|F|)^t, which is t/|F| - O(t^2/|F|^2), attained by an explicit signed witness family whose event is exactly the union of the t coordinate hyperplanes r a = 1. The milestone upper bounds for curve/folding MCA are therefore matched, for the multilinear batching generator, by a non-vacuous exact floor.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/MultilinearBasic.lean (multilinearGenerator), ZeroEvading.lean (multilinearBinaryIndex, multilinearGenerator_eq_prod, isZeroEvadingGenerator_multilinearGenerator), Multilinear.lean (isMCAGenerator_multilinear, caError_multilinear_le)",
+      "relationship": "Pinned definitions under study and upstream one-way upper bounds (t times affine-line error; zero-evasion error t/|F|). This result adds the converse vanishing characterization, the exact positive floor 1-(1-1/|F|)^t for proper codes, and the exact signed witness event, none of which upstream states."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2229 (curve MCA error exact frontier, open), PR #2215 (foldingMcaError exact frontier, open), PR #2164 (affine/scalar MCA error exact frontier, open)",
+      "relationship": "Sibling exact-frontier results for the univariate-powers curve, CWYZ26 folding, and affine/scalar combiner errors. Different generator: the multilinear tensor-of-affine-lines batching generator, whose floor grows with t as 1-(1-1/|F|)^t rather than a single challenge weight."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research submissions rs-tensor-batching-exact-threshold and rs-tensor-interleaved-two-steps-past-exact (merged)",
+      "relationship": "Exact correlated-agreement thresholds for Reed-Solomon tensor batching at specific radii. Different statement: this result is the generator-level mcaError frontier for arbitrary proper module codes at every nonnegative radius, not an RS list/agreement threshold."
+    }
+  ],
+  "research_direction": "Summit T5 multilinear MCA error exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-19: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning multilinearGenerator, 0 for multilinear MCA frontier and 0 for tensor MCA error frontier across open, closed and merged; among 1022 research-branch paths no slug mentions multilinear (tensor slugs are Reed-Solomon tensor-batching thresholds about different statements). Read the pinned ArkLib MultilinearBasic/ZeroEvading/Multilinear definitions and upstream bounds to confirm the converse vanishing and exact floor statements are absent upstream. All 12 enrolled pq-theory milestones were occupied or refuted, and the curve frontier slot is taken by PR #2229, so the multilinear batching frontier was selected as the clean on-ladder T5 target for the second slot."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-multilinear-mca-error-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-multilinear-mca-error-exact-frontier.json --lean. Locally verified with Lean 4.36.0 against ArkLib@08dd9464 and Mathlib@fc4f59e5; standard axioms only (propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Scouted the pq-theory ladder for the second undecided slot (milestones occupied/refuted, curve frontier taken by #2229), selected the multilinear MCA error frontier after four-layer collision checks, stated the vanishing iff, exact floor 1-(1-1/|F|)^t and exact signed witness event over the pinned ArkLib definitions, and proved it in Lean 4.36.0."
+  },
+  "limitations": "The exact value of the error inside the positive regime is not classified; the witness family attains exactly the hyperplane-union weight, but the worst-case error over all families can be larger (upstream upper bound is t times the affine-line error). The result is about the formalized worst-case error for arbitrary module codes and does not prove any Reed-Solomon-specific MCA bound."
+}

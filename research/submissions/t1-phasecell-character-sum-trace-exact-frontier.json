@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: compressed phase-cell character-sum and trace exact frontier, trace N+1 vs 1, readout sums sharp (formal)",
+  "claim": "For a finite abelian response group Y with N=|Y| and the pinned VCVio compressed phase cell phaseCell Y chi (chi an additive character), the exact character-sum spectrum is: trace(phaseCell Y chi) = N+1 for the trivial character and exactly 1 for every nontrivial character; summing over all characters, the empty-empty entry sums to exactly 1; the filled-empty entry at u sums to cellAmp Y*(N-1) if u=0 and to -cellAmp Y if u is nonzero; and the diagonal filled entry at u sums to (N-1)+N^-1 if u=0 and to 1+N^-1 if u is nonzero. All values are attained equalities with 0 extra hypotheses, giving the exact normalisation constants for character-averaged compressed-oracle readout in the QROM phase basis.",
+  "novelty": "Prior compressed-oracle work bounds commutators, pinching constants and single-character readout weights; the character-average of the phase cell itself and its trace dichotomy were not recorded. The u=0 versus u nonzero split is sharp and the constants N-1, -1, 1+N^-1 are exact, not bounds, so any character-averaged extraction or instability argument can cite the closed form instead of re-deriving orthogonality sums entry by entry.",
+  "prior_art": [
+    {
+      "reference": "qrom-pinched-uncompute (credited, PR #1472)",
+      "relationship": "single-character pinched readout weight; here summed over all characters with trace dichotomy"
+    },
+    {
+      "reference": "classical-read-commutator-constant-frontier (credited, PR #1734)",
+      "relationship": "commutator constants for classical reads; no character average or trace of phaseCell"
+    },
+    {
+      "reference": "VCVio Quantum.phaseCell entry lemmas (pinned baseline)",
+      "relationship": "entrywise formulas used as baseline; the summed spectrum is new"
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle QROM phase-cell exact constants",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-19 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t1-phasecell-character-sum-trace-exact-frontier; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib); statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-phasecell-character-sum-trace-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-phasecell-character-sum-trace-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports VCVio.Quantum.Oracle.Compressed.Phase, Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality, Mathlib.Tactic.Ring."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact trace dichotomy and all-character entry sums of the pinned VCVio phaseCell in Lean 4.36.0 with 0 extra hypotheses, and swept credited slugs and open/merged PR titles for prior art before submission."
+  },
+  "limitations": "Exact identities for the one-cell phase matrix only; no multi-query compressed-oracle bound, collision or preimage consequence is claimed. Local verification used a shim replicating the pinned phaseCell entry lemmas (phaseCell_zero/none_none/some_none/some_some, as used by credited PR #1472) because VCVio is not built in the local lake cache; hosted verification imports the pinned VCVio module directly."
+}

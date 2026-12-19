@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: one-cell binary event and two-level potential exact frontier - flip-set classification, flip projector algebra, PSD/order iff (formal)",
+  "claim": "Stated over the pinned VCVio one-cell operators Quantum.binaryFlipSet, Quantum.flipCell and Quantum.cellDiag (VCVio de1c84d6, LocalPotential: the binary event and two-level potential of one compressed-oracle cell behind the T1.4 occupancy-sensitive leak bound), for every nonempty finite answer type Y. Contribution.t1_one_cell_binary_event_exact_frontier proves: (1) a binary event q : Option Y -> Bool is classified exactly by its empty-content value and its flip set: q = q' iff q none = q' none and binaryFlipSet q = binaryFlipSet q', and every finset fl is the flip set of a unique event with q none = false; (2) complementing the event does not change the flip set, |binaryFlipSet q| = 0 iff q is constant, and |binaryFlipSet q| = |Y| iff q flips at every filled content; (3) the event projector labelProjector q true is exactly flipCell (binaryFlipSet q) when q none = false and exactly 1 - flipCell (binaryFlipSet q) when q none = true; (4) flipCell is injective, flipCell fl * flipCell fl' = flipCell (fl cap fl'), flipCell fl = 0 iff fl is empty, flipCell fl + flipCell fl^c = cellDiag 0 1, flipCell fl is positive semidefinite and its trace is exactly |fl|, so the flipped proportion in the leak bound is trace(flipCell (binaryFlipSet q))/|Y|; (5) cellDiag u v is positive semidefinite iff 0 <= u and 0 <= v, cellDiag u' v' - cellDiag u v is positive semidefinite iff u <= u' and v <= v', cellDiag is injective in its two levels, its trace is exactly u + |Y| v, and cellDiag u v * flipCell fl = v * flipCell fl. This is the complete exact frontier of the one-cell event/potential algebra that the leak bound and the collision potential consume.",
+  "novelty": "New structural axis: the exact classification of the pinned one-cell binary event by its flip set and the exact operator algebra of flipCell/cellDiag. Upstream states the leak bound that consumes these operators and one-sided PSD facts; here the event is classified bijectively (empty value + flip set, unique realization, constant/full-flip extremes), the event projector is identified exactly with the flip projector or its complement, flipCell is shown injective with exact product/complement/trace laws, and cellDiag PSD, order, injectivity and trace are all iff/exact. Searches found no credited slug or PR title on binaryFlipSet, flipCell, cellDiag or one-cell binary events.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.binaryFlipSet, flipCell, cellDiag, cellEmpty, binaryCell_commutator_gram, posSemidef_cellDiag, cellDiag_eq (VCVio de1c84d6, LocalPotential).",
+      "relationship": "Upstream defines the operators, proves complement-invariance of the commutator Gram matrix and one-sided PSD of cellDiag for nonnegative levels. It does not state the flip-set classification of binary events, unique realization, the event-projector identification, flipCell injectivity/product/trace, or the PSD/order iff frontier proved here."
+    },
+    {
+      "reference": "Closed PR #1735 exact leak-rate frontier of the occupancy-sensitive compressed-oracle leak bound; closed PR #1648 exact flip-set dichotomy of the collision event; open PR #2018 exact k-fold collision flip population; open PR #2023 multi-target preimage flip population.",
+      "relationship": "Those concern the scalar leak rate and which answers flip a database-level collision/preimage label. This result is the one-cell event/potential operator algebra itself: classification of a single cell's binary event and exact flipCell/cellDiag laws, a different object."
+    },
+    {
+      "reference": "Credited qrom-cell-compression-eigenspace-classification / closed PR #1575 exact eigenspace classification of the one-cell compressed oracle.",
+      "relationship": "That classifies the compression operator cellCompress. Here the objects are the diagonal event projector flipCell (binaryFlipSet q) and the two-level potential cellDiag, not the compression eigenspaces."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact frontier of the one-cell binary event and two-level potential operators.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 484 credited research-branch submission slugs and 484 artifact files and 2071 open+closed PR titles (431 open, 1640 closed) of MuncleUscles/pq-theory for binaryFlipSet, flipCell, cellDiag, binary-event, one-cell, cell-diag, empty-sector, labelProjector, leak-bound and flip-set terms: binaryFlipSet/flipCell/cellDiag/binary-event/cell-diag/empty-sector/labelProjector 0 matches everywhere; one-cell only the cellCompress eigenspace card #1575; flip-set only #1648, distinguished above. A first candidate, the scalar LeakBound rate region, was dropped after finding closed PR #1735 already occupying the leak-rate frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-one-cell-binary-event-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.LocalPotential] (pinned VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, byte-identical local checkout): timeout 180 lean --trust=0 on the artifact source with that import exits 0 with no warnings; #print axioms Contribution.t1_one_cell_binary_event_exact_frontier gives [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search (dropping the LeakBound rate region already occupied by closed PR #1735), proved the exact one-cell binary-event and two-level-potential frontier over the pinned Quantum.binaryFlipSet/flipCell/cellDiag declarations (flip-set classification and unique realization, event-projector identification, flip projector algebra and trace, cellDiag PSD/order iff), and wrote the complete Lean proof with local kernel verification."
+  },
+  "limitations": "The result characterises the diagonal one-cell event/potential operators themselves; it does not reprove the commutator/leak bound, the collision potential calibration, or any T1.1 collision bound that consume them, and it does not improve the leak constants. The nonempty-answer hypothesis is used exactly where the filled level v must be detected."
+}

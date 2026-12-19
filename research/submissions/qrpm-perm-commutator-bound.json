@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Two-sided commutator bound for arbitrary labels of truncated compressed permutation oracles",
+  "claim": "Proves Quantum.perm_commutator_bound_target with c₁ = 512/3 and c₂ = 1. For either port and any database labelling, the squared L2 operator norm of the commutator with the label-controlled unitary is at most (512/3) times the real two-sided instability, even before adding the stated slack. This assumes that each constituent unitary preserves the label blocks and commutes with the truncated query tensored with the auxiliary identity. No monotonicity or finiteness of the label type is required.",
+  "novelty": "The proof bounds one projected compression factor rather than Fourier-transforming the entire query. It assigns different exterior and intermediate labels: at the cutoff all intermediate states in a fixed erased-database block receive the erased label. This removes boundary errors without charging insertions at size t. Below the cutoff, the unused-output cell has squared off-diagonal row mass at most 2/s for s available outputs. The zero-corner inequality bounds the discarded operator by the fraction of label-changing insertions. A contractive two-label mask transports this estimate through the table query; database inversion gives the other port. This proves the arbitrary-label permutation statement, rather than applying the random-function bound to a dependent table.",
+  "prior_art": [
+    {
+      "reference": "Carolan–Majenz, Compressed Permutation Oracles Revisited, arXiv:2609.28469, §3 and Lemma 5.2",
+      "relationship": "Supplies the partial-permutation model and flip construction. The property estimate discussed in VCVio concerns increasing properties, whereas the target permits arbitrary labels."
+    },
+    {
+      "reference": "Chiesa–Di–Hu–Zheng, ePrint 2025/2166, Lemmas 5.9–5.10 and Theorem 5.4",
+      "relationship": "Random-function precedent for controlling the commutator through pinching. The changing set of available outputs requires a separate permutation block estimate."
+    },
+    {
+      "reference": "Don–Fehr–Majenz–Schaffner, Online-Extractability in the Quantum Random-Oracle Model, EUROCRYPT 2022",
+      "relationship": "Provides the online-extraction motivation and compressed-oracle commutator technique, not a two-port permutation instantiation."
+    },
+    {
+      "reference": "Aria Naraghi, https://ethresear.ch/t/26382, §§6, 8",
+      "relationship": "Identifies non-monotone on-the-fly extraction as a motivation for the Q1 estimate. This proof addresses that estimate only."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655/VCVio/Quantum/Oracle — Permutation/{Commutator,Compressed,Database} and Compressed/{Basic,Oracle,CommutatorBound,CommutatorSharp}",
+      "relationship": "The pinned modules supply the target model, cell operators, instability and inversion laws. The random-function proofs inform the block reduction. QuantumFoundations MatrixMap.OpNorm and Pinching provide the corner and controlled-unitary inequalities."
+    },
+    {
+      "reference": "research/submissions/t14-qrpm-trace-commutator-merkle.json",
+      "relationship": "Related trace and measured-prefix analysis; the present result instead concerns VCVio's specific truncated compressed permutation operator and arbitrary commuting families."
+    }
+  ],
+  "research_direction": "Summit T1, Q1: arbitrary-label online extraction estimates in the two-sided compressed permutation model.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2609.28469",
+        "title": "Compressed Permutation Oracles Revisited",
+        "authors": [
+          "Joseph Carolan",
+          "Christian Majenz"
+        ],
+        "relationship": "Source of the compression blocks and inverse port represented in the pinned permutation model.",
+        "priority_evidence": "arXiv:2609.28469, cited by VCVio Permutation.Compressed, §3."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Zihan Hu",
+          "Yuxi Zheng"
+        ],
+        "relationship": "The partition and pinching method for random functions motivates the norm reduction.",
+        "priority_evidence": "IACR ePrint report 2025/2166, Theorem 5.4 and Lemmas 5.9–5.10."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2103.03085",
+        "title": "Online-Extractability in the Quantum Random-Oracle Model",
+        "authors": [
+          "Jelle Don",
+          "Serge Fehr",
+          "Christian Majenz",
+          "Christian Schaffner"
+        ],
+        "relationship": "Earlier compressed random-oracle commutator technique for online extraction.",
+        "priority_evidence": "Published at EUROCRYPT 2022; arXiv:2103.03085."
+      },
+      {
+        "reference": "https://ethresear.ch/t/26382",
+        "title": "Post-quantum soundness analysis for leanVM, §§6 and 8",
+        "authors": [
+          "Aria Naraghi"
+        ],
+        "relationship": "Motivation for extending the estimate to non-monotone permutation database labels.",
+        "priority_evidence": "Public research thread 26382 cited by VCVio Permutation.Commutator for Q1."
+      }
+    ],
+    "discovery_basis": "The target and a Fourier-based outline were supplied by the requester. The direct two-label compression argument was developed against VCVio@27feb655 Permutation.Commutator, Permutation.Compressed, Permutation.Database and the Compressed modules, with QuantumFoundations@5ecbeec2. Checked the repository brief, open PR listing, recent ledger listing and related local submissions. Literature context follows the cited VCVio references; no exhaustive search or claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-perm-commutator-bound.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-perm-commutator-bound.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The requester supplied the exact target, references and proof outline. The AI coding assistant developed the intermediate labelling argument, formalized the mask, cell, cutoff and inversion estimates in Lean, assembled the bundle and ran local checks."
+  },
+  "limitations": "This is a matrix inequality in the pinned idealized compressed permutation model. It does not prove a simulation theorem, a complete online extractor, Merkle binding, state restoration or security of a concrete hash or signature. The constant is not claimed optimal. The commutation and label-preservation hypotheses must be established separately in applications."
+}

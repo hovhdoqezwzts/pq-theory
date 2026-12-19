@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2 milestone cwyz26-folding-mca-bound: CWYZ26 Reed-Solomon folding MCA bound ReedSolomon.foldingMcaError_le (formal)",
+  "claim": "ReedSolomon.foldingMcaError_le is the enrolled Wave 2 milestone statement (statement_hash a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d), proved verbatim against the pinned ArkLib AffineCombiner.Folding module. For a domain of n points in a finite field F, base degree d >= 1, r folding rounds with d + r < n, and slack 0 < eta < 1 - sqrt((d+r)/n) with 4/(d/n) <= n eta^2, the worst-case folding MCA error at agreement threshold ceil((sqrt((d+r)/n) + eta) n) is at most r * (6/(eta |F|) + 2^14 n^2 / ((d/n)^3 eta^10 |F|^2)). The proof applies the pinned union bound ReedSolomon.foldingMcaError_le_mul over the r rounds; round j has output degree d' = d+j+1 <= d+r, so its threshold ceil((sqrt(d'/n)+eta) n) is at most the milestone threshold (anti-threshold monotonicity), the single-round explicit bound ReedSolomon.interleavedEqualDegreeMcaError_le applies with the same eta (all hypotheses are monotone in d'), and the Johnson floor ell_0 = floor(n(A-1-d')/((A-1)^2 - n d')) at A = ceil((sqrt(d'/n)+eta) n) satisfies ell_0 <= 2/eta, turning the single-round (4/eta + ell_0)/|F| term into 6/(eta |F|); the 2^14 term only improves since (d'/n)^3 >= (d/n)^3. The ell_0 <= 2/eta estimate is the new analytic step: with a = A-1 and s = sqrt(d'/n), a - s n >= eta n/2 (using eta n >= 2 from 4/(d'/n) <= n eta^2), so 2(a^2 - n d') = 2(a - s n)(a + s n) >= eta n (a + s n) >= eta n (a - d').",
+  "novelty": "This is the exact enrolled Wave 2 milestone cwyz26-folding-mca-bound (+1800 pts, reserve_bps 3500, statement_hash a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d in the main-branch .open-math/open-policy.json); the milestone was open and unclaimed on the ledger when this proof was built, and no credited artifact proves this statement. Closest pinned neighbours, all distinct by statement: ReedSolomon.foldingMcaError_le_mul (conditional union bound: folding error <= r * epsilon assuming every round's interleaved error is at most epsilon; it has no explicit eta, field-size or 2^14 term and is used here as the assembly step, not reproved); ReedSolomon.interleavedEqualDegreeMcaError_le (single equal-degree round at its own threshold ceil((sqrt(d/n)+eta) n) with the Johnson floor ell_0 left explicit in the bound (4/eta + ell_0)/|F|; the milestone needs r rounds at the raised degree d+r, the ell_0 <= 2/eta estimate, and the monotonicity assembly, none of which it states); ReedSolomon.interleavedEqualDegreeMcaError_anti_threshold (threshold monotonicity only). The competing open PR #2137 targets a different enrolled lemma-C statement, not this statement_hash, and is not relevant to this milestone. No credited bundle is reused (dependencies: []); only pinned baseline declarations are referenced.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+      "relationship": "Pinned baseline module: defines ReedSolomon.foldingMcaError and proves the conditional union bound foldingMcaError_le_mul used as the assembly step. It does not state the explicit eta/|F| bound proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/FoldingRound.lean",
+      "relationship": "Pinned baseline module: single-round explicit bound interleavedEqualDegreeMcaError_le with Johnson floor ell_0 explicit, and anti-threshold monotonicity. The r-round milestone bound and ell_0 <= 2/eta are derived in this submission."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2137",
+      "relationship": "Open competing PR for a different enrolled lemma-C statement; not this milestone's statement_hash and not used here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: CWYZ26 affine-combiner folding MCA bound, Wave 2 enrolled milestone cwyz26-folding-mca-bound.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+        "title": "Folding many received words with shared equal-degree challenges (ArkLib, pinned 08dd9464)",
+        "authors": [
+          "Thomas Coratger"
+        ],
+        "relationship": "Defines foldingMcaError and the conditional r-round union bound; docstring identifies it as Theorem 5.2 of CWYZ26 (Chiesa, Weissenberg, Yogev, Zheng, Affine combiners for Reed-Solomon proximity gaps) with round errors as hypothesis. The explicit bound is derived here.",
+        "priority_evidence": "ArkLib repository at pinned commit 08dd9464aa25b80202f3877103676d59f24aa013, the verifier baseline for this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/AGENTS.md",
+        "title": "pq-theory track AGENTS.md, Wave 2 enrolled milestone signatures",
+        "authors": [
+          "Open Mathematics track maintainers"
+        ],
+        "relationship": "Enrolls cwyz26-folding-mca-bound with the exact signature and statement_hash proved verbatim here.",
+        "priority_evidence": "Main-branch AGENTS.md milestone table and .open-math/open-policy.json (bonus_points 1800, reserve_bps 3500)."
+      }
+    ],
+    "discovery_basis": "Enrolled Wave 2 milestone list on the pq-theory main branch (AGENTS.md exact signatures + .open-math/open-policy.json): cwyz26-folding-mca-bound open and unclaimed on the ledger at build time; the only competing open PR #2137 targets a different lemma-C statement. Pinned ArkLib Folding/FoldingRound modules contain the conditional union bound and the single-round explicit bound but no r-round explicit foldingMcaError_le. No global priority claim over the CWYZ26 literature is made; this is the formalization of the enrolled statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cwyz26-folding-mca-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cwyz26-folding-mca-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "Lean 4.36.0 pinned ArkLib build, --trust=0 compile, axiom audit"
+    },
+    "contributions": "Proof assembly and the new analytic estimate were performed by the contributing agent: per-round degree/threshold monotonicity from d' = d+j+1 <= d+r, Johnson floor bound ell_0 <= 2/eta via a - sqrt(d'/n) n >= eta n/2, and the ENNReal.ofReal r-fold assembly over foldingMcaError_le_mul. No credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "Exact enrolled statement only: the bound is the milestone's r * (6/(eta |F|) + 2^14 n^2/((d/n)^3 eta^10 |F|^2)) at threshold ceil((sqrt((d+r)/n)+eta) n) under 1 <= d, d+r < n, 0 < eta < 1-sqrt((d+r)/n) and 4/(d/n) <= n eta^2. No sharper constant, no list-decoding or proximity-gap consequence beyond the pinned foldingMcaError definition, and no claim about regimes outside these hypotheses (in particular eta n >= 2 is used for ell_0 <= 2/eta) is made. The single-round and union-bound inputs are the pinned ArkLib theorems, not reproved."
+}

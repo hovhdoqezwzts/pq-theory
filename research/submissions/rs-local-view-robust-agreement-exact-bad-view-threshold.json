@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: robust agreement testing for Reed-Solomon local views, exact bad-view threshold (k+1)(n-k-1) with isolating extremal family (formal)",
+  "claim": "Theorem ViewConn.result (Lean 4.36.0, Mathlib, no dependencies; the statement names Mathlib constants only). Robust agreement testing for Reed-Solomon local views, with the exact threshold on the number of exceptional views.\n\nSetting: F is any field with decidable equality, D a finite subset of F with |D| = n, and k >= 1. A site is a (k+1)-element subset of D, and a view assignment gives every site a message views T : Fin k -> F, read as the polynomial of degree below k with those coefficients and evaluated at x as the sum over i of a i * x^i. Two sites are adjacent when they share exactly k points, and their views are consistent when they agree at those k points.\n\n1. Threshold. If every two adjacent views outside B are consistent and B has fewer than (k+1)(n-k-1) sites, then a single message a satisfies views T = a for every site T outside B. The theorem states that message as unique (ExistsUnique). The views outside B are then the local views of one Reed-Solomon codeword, and the list of codewords they certify has exactly one element.\n2. Sharpness, when n >= k+3. The theorem gives a set B of exactly (k+1)(n-k-1) finite sets of points, every one of them a site in the witness the proof builds, together with a view assignment whose adjacent views outside B are all consistent while no single message serves. The witness built in the proof is the set of the sites adjacent to one fixed site T0, counted there as exactly (k+1)(n-k-1): it leaves T0 adjacent to no site outside B, so T0 can carry a message different from every other site's. The bound in (1) is therefore exact.\n3. Quantitative soundness. For an arbitrary view assignment and any set E of ordered adjacent pairs holding at least one of the two orders of every inconsistency, if 2|E| < (k+1)(n-k-1) then some message a and some set S of at most 2|E| sites satisfy views T = a for every site T outside S. Hence for every assignment 2|E| >= min(d, (k+1)(n-k-1)), where d is the number of views that differ from the best single message; no sampling probability is stated.",
+  "novelty": "New in this bundle:\n1. The robust threshold (part 1): local-to-global agreement for (k+1)-local Reed-Solomon views when arbitrarily many views may be corrupted, with the exact bound (k+1)(n-k-1). Credited PR #1571 proves the noiseless case by a walk that swaps one point at a time and needs every intermediate site, so a single corrupted site breaks every chain through it.\n2. Its new step: between two sites outside B at distance d >= 2 there are (k+1)(n-k-1) routes to a site strictly closer, one through each neighbour, each of at most three one-point swaps, with no site on two of them, so fewer than (k+1)(n-k-1) corrupted sites cannot block them all. This is the vertex connectivity of the Johnson graph J(n, k+1) with the neighbourhood of a vertex as the extremal cut, a classical fact proved here by an explicit route family, the pinned Mathlib having neither Johnson graphs nor Menger's theorem nor vertex connectivity.\n3. The matching extremal family (part 2) with the count that one site has exactly (k+1)(n-k-1) neighbours, and the tester soundness (part 3).\n4. Reusable pieces: the algebra of one swap of points in a site, the route of a neighbour with its injectivity, the neighbourhood count and the routing step.\n\nProved again rather than reused: the noiseless case, which is part 1 with B empty and is credited in #1571, and the interpolation step that two messages agreeing at k points are equal. #1571's own definitions are private, so it cannot be declared as a dependency.",
+  "limitations": "Consistency is exact: adjacent views outside B must agree at every shared point, and partial agreement within one view is not treated.\n\nPart 2 needs n >= k+3. At n = k+2 any two sites are adjacent, so deleting the neighbourhood of a site leaves no second site outside B and the bound is not attained there; part 1 holds for every n.\n\nPart 3 counts inconsistent adjacent pairs; it is not a probability statement over a sampling distribution, gives no query complexity, and its factor 2 is not shown optimal.\n\nMessages are coefficient vectors over a field with decidable equality and views are indexed by sites, so a tester sampling points instead of sites is not covered. Nothing is proved for view sizes other than k+1, nor for any list-decoding regime with more than one codeword.\n\nA view is a coefficient vector and hence already a local codeword, and consistency of adjacent views is equality of messages, so part 1 is the vertex connectivity of the Johnson graph J(n, k+1) together with interpolation; arbitrary functions on a site are not covered. That connectivity fact is classical and is cited in the prior art, not claimed as new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1571",
+      "relationship": "Credited PR #1571 (another account): pairwise consistency of (k+1)-local views forces one codeword in the noiseless case, and at view size k the interpolants of x^k are pairwise consistent and pairwise distinct. Its limitations say 'Exact (noiseless) pairwise consistency only; no quantitative agreement-testing soundness for mostly-consistent views'. This record closes that gap with the exact threshold and the matching extremal family, and re-proves the noiseless case as the case B empty because #1571's definitions are private."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1435",
+      "relationship": "PR #1435 (another account; open when this record was written): proximity spot-checking for Reed-Solomon, with a minimax frontier and a sampled-list threshold for one received word. A different model: one word and point queries, no local views on subsets and no pairwise consistency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1791",
+      "relationship": "PR #1791 (another account; closed unmerged): cheater identification for Reed-Solomon and Shamir sharing, with an ambiguity budget and a unique-identification condition. It is about identifying corrupted shares of one word, not about agreement between overlapping local views."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.ejc.2008.07.006",
+      "relationship": "Andries E. Brouwer and Jack H. Koolen, 'The vertex connectivity of a distance-regular graph' (European Journal of Combinatorics 30, 2009), which proves that the vertex connectivity of a connected distance-regular graph equals its valency; the Johnson graph case used here is older and classical. The graph-theoretic fact is not claimed as new. It is cited from memory, since the literature could not be consulted from the working environment, and this bundle proves the case it needs from scratch by an explicit route family."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity): quantitative agreement-testing soundness for local views, with the exact threshold on corrupted views",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-16 the titles and bodies of all 1,896 pq-theory pull requests, open and closed, and the credited records of the track were searched for local view, pairwise consistent, Johnson graph, vertex connectivity, Menger, direct product test, robust test, agreement testing, bad view and local-to-global: only #1571 and its own closed copy #1159 state anything in this model, and neither is quantitative. Before the Lean proof the threshold was checked numerically in plain Python: the vertex connectivity of the Johnson graph J(n, m) was computed by maximum flow between every non-adjacent pair for ten parameter sets up to J(9,3) and equals m(n-m) in each, the minimum cut separating one site from the sites closer to a second site equals the valency at every distance at least two, and the route table of the proof has no collision in eight parameter sets. The graph-theoretic fact that the vertex connectivity of a Johnson graph equals its valency is classical and is cited in the prior art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-local-view-robust-agreement-exact-bad-view-threshold.json",
+    "reproduce": "pnp check research/submissions/rs-local-view-robust-agreement-exact-bad-view-threshold.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  }
+}

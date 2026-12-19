@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact individual and joint Reed–Solomon lists for two-block pencils and their full exceptional-seed image",
+  "claim": "Over any field, split the evaluation domain into disjoint finite blocks A,B. The two received words vanish on A and are evaluations of polynomials u,v of degree below k on B. TwoBlockRS.result classifies every decoder at every agreement threshold t ≥ 2k−1. For seed z let g = u + z v. Decoder h qualifies iff h=0 and |A| plus the number of roots of g in B reaches t, or h=g and |B| plus the number of roots in A reaches t. The joint list has exactly the corresponding test with the pairs (0,0),(u,v) and the COMMON roots. Coincident candidates count as one. For |A|=|B|=m ≥ 2k−2 and v nonvanishing on the domain, no pair agrees jointly on more than m sites, yet the exact set of seeds reaching m+1 agreements is the image of x ↦ −u(x)/v(x) on the entire domain. Thus the obstruction depends on collisions of a rational map. For instance u=X and v=1 with k≥2 give all 2m distinct seeds on every balanced domain, without any multiplicative subgroup requirement. This last example follows by substitution, not a separately encoded theorem.",
+  "novelty": "The scalar candidate restriction follows from the general piecewise-polynomial agreement bound now in the research branch. The extra step is to count common matches of a decoder pair in each block. One block must supply k simultaneous matches, forcing both polynomials onto the same branch. This yields necessary and sufficient tests at each threshold, including unequal block sizes and common zeros. For equal blocks, evaluating the tests at m+1 gives the entire exceptional set as a rational image, with collisions allowed. For k > 2 this threshold is outside unique decoding at length 2m.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/rs-piecewise-polynomial-centre-list-frontier.json",
+      "relationship": "This related record cites the first version of PR #1084. Its general partition bound already implies the two scalar candidates at our threshold. We give both exact acceptance tests, require simultaneous matches on the same sites for the joint pair, and identify the entire passing seed set."
+    },
+    {
+      "reference": "research/submissions/t5-two-piece-rs2-correlated-spectrum.json",
+      "relationship": "Determines the scalar spectrum for switching between two affine words on the full field. We work over arbitrary finite evaluation subsets and dimensions, and classify the joint list and the seed image."
+    },
+    {
+      "reference": "research/submissions/rs-affine-pencil-all-degrees-exact-agreement.json",
+      "relationship": "Compares optimal individual and joint agreement for a family of monomials against affine words. Our input consists of two polynomial pieces, with exact tests for every candidate decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "General sharp unique-decoding seed bound. Here the aim is an exact list and seed-set description under additional structure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/82",
+      "relationship": "Earlier extremal line construction. The present classification applies on arbitrary split domains and permits noninjective seed maps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "General correlated agreement for polynomial batching in the unique-decoding range. No proof from that artifact is imported."
+    }
+  ],
+  "research_direction": "T5 correlated agreement and T5.4 counterexample certificates for two-block affine batching",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the pq-theory research branch, current PR titles and credited records for split domains, line thresholds, rational pencils and joint agreement. Derived the classification by forcing k matches in a single block. This was a targeted search, not an exhaustive literature review."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-block-list-fibres.json",
+    "reproduce": "Run pnp check research/submissions/rs-two-block-list-fibres.json --lean. TwoBlockRS.result uses local let bindings for the scores and polynomial operations. The first change tactic checks definitional equality with the expanded statement of PR #1084."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x254fCbe2e4d172bc4B631D063067f6615dE4C017",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "OpenAI Codex developed the two-block classification, wrote the Lean proof, and prepared this record for the account owner. Sanity checks covered all disjoint block pairs and polynomials of degree below k for k = 1, 2 over the fields of 2, 3 and 5 elements. No third-party proof code was copied."
+  },
+  "limitations": "The rigidity step needs t ≥ 2k−1. The received pair is piecewise polynomial on two fixed blocks, normalized to zero on the first. The exact rational image additionally requires equal blocks and nonvanishing v. This does not settle general list decoding or the T5 summit. The proof uses elementary interpolation and no claim of priority for that technique is made."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: exact power, order and spectrum of the VCVio compressed phase-oracle cell (formal)",
+  "claim": "For every finite abelian group Y and additive character chi : AddChar Y Complex, the pinned VCVio compressed phase-oracle cell Quantum.phaseCell Y chi = S diag(chi) S (S = Quantum.cellCompress Y, empty cell phase 1) is classified exactly: (phaseCell Y chi)^k = S diagonal (fun a => (chi (a.getD 0))^k) S for all k; hence (phaseCell Y chi)^k = 1 iff (chi y)^k = 1 for every y, and phaseCell Y chi = 1 iff chi = 0; and a complex number a is an eigenvalue of phaseCell Y chi iff a = 1 or a = chi y for some y, the extra eigenvalue 1 coming from the empty cell.",
+  "novelty": "Upstream VCVio defines phaseCell, proves the trivial character gives the identity, and computes its entries and its action inside phaseOracle, but does not classify the cell operator itself. Credited compressed-oracle work treats collision/preimage bounds and the eigenspaces of the one-cell compression S itself, not the phase cell S diag(chi) S. The new step is the exact power formula for phaseCell for a general finite abelian group and character, its order and identity frontier read off pointwise from chi, and its eigenvalue set including the empty-cell eigenvalue 1, as a reusable T1.4 compressed-oracle library theorem rather than a parameter variant or readout combination.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase phaseCell, phaseCell_zero, phaseCell_none_none/some_none/none_some/some_some, phaseOracle_apply at de1c84d6",
+      "relationship": "Closest upstream results: definition S diag(chi) S, identity at the trivial character, entry formulas and block action in phaseOracle; no power formula, order frontier or spectrum of phaseCell."
+    },
+    {
+      "reference": "pq-theory credited qrom-cell-compression-eigenspace-classification (this contributor)",
+      "relationship": "Classifies eigenspaces of the compression S = cellCompress alone; it does not treat phaseCell = S diag(chi) S, its powers, order frontier or eigenvalues, which are the subject here."
+    },
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Basic cellCompress_mul_self at de1c84d6",
+      "relationship": "S is an involution, used here as conjugator; upstream does not transfer the diagonal character spectrum through it to phaseCell."
+    },
+    {
+      "reference": "pq-theory credited a1-qrom-collision-bound-capped, a2-qrom-preimage-bound, a3-qrom-second-preimage-bound, a4-wots-c-qrom-unforgeability",
+      "relationship": "T1 summit bounds built on the compressed oracle; none states the spectrum or order of the phase-oracle cell."
+    }
+  ],
+  "research_direction": "T1.4 reusable compressed-oracle library theorems over pinned VCVio: phase-oracle cell classification for QROM arguments",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized over VCVio@de1c84d6 Quantum.phaseCell/cellCompress. Re-scanned 2026-12-16 before submission: exact slug qrom-phase-cell-spectrum-order-classification has no open or merged PR; credited ledger and open titles searched for phaseCell/phase-cell with no competing classification; closest items itemized in prior_art including this contributor's credited cellCompress eigenspace result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-phase-cell-spectrum-order-classification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/qrom-phase-cell-spectrum-order-classification.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA2734255cA835Ab38Ae52894e915ACc118435236",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Conjugation calculus for phaseCell through the one-cell compression involution, exact power formula, order and identity frontier, eigenvalue classification including the empty-cell eigenvalue, Lean proof and local verification by the contributor agent."
+  },
+  "limitations": "One phase-oracle cell only: this classifies Quantum.phaseCell Y chi for a finite abelian group Y and character chi and does not by itself prove a collision, preimage or unforgeability bound, nor the spectrum of the full phaseOracle/truncatedPhaseOracle on the joint register. It is stated over the pinned VCVio definition; a different revision may change the operator."
+}

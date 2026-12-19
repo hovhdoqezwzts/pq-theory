@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "T1 Wave 2: QRPM Merkle multi-extractability fails at zero queries for an unconstrained IV extractor",
+  "claim": "The Lean theorem not_perm_merkle_multiExtractable_target.{v, w} negates the full enrolled statement of PermMerkle.perm_merkle_multiExtractable_target. No five positive constants work for all permitted instances. Take S = Fin 2 × Fin 2, the regular digest Prod.fst, and two plain rounds with kc = 0. At t = 0 the proposed commutation error is zero for every choice of constants. Applying the digest-read clause of PermComBound to a pure program on basis inputs forces extraction to agree between the empty permutation database and every database reached by a nonzero projector entry from it. Such a nonempty database exists. For a tuple rejected by ivValid, the rule may distinguish empty from nonempty in ivExtract without violating PermRoundIVSound. The recovered statement changes the depth stored in the second extracted shape from 0 to 1, contradicting that agreement even though neither round carries a tree.",
+  "novelty": "Extends the shared-oracle counterexample to the distinct two-sided QRPM target qrpm-perm-merkle-multi-extractable (positive statement hash 91f1e7c6f8beddd3beddeef1b66fbb51bd1f3f643058601e0fa8eb3a322b5ed9). The QROM proof about compressAll on total functions does not establish the required fact for a local permutation compression or a many-to-one digest. Here, if the empty column of the digest projector P had no off-diagonal support, C_x P = Q C_x would force P(empty,empty) to equal both 1 and 0. The two tests use legal singleton insertions with distinct digests and nonzero compression amplitudes. This yields the contradiction directly for the pinned permutation runtime and its P2 bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2155",
+      "relationship": "The shared-Merkle QROM refutation supplies the pure-program basis-column proof pattern and two-round IV example. Its database and read operator differ from those in the QRPM target."
+    },
+    {
+      "reference": "VCVio@27feb655, VCVio.Quantum.VC.Merkle.PermMultiExtractable (VCVio#1547)",
+      "relationship": "Defines the actual QRPM rule, IV soundness condition, digest projector, mixed runtime, extraction procedure, P2 obligation and error bundle used by the enrolled statement."
+    },
+    {
+      "reference": "VCVio@27feb655, VCVio.Quantum.Oracle.Permutation.Database and VCVio.Quantum.Oracle.Permutation.Compressed",
+      "relationship": "Provides partial permutation insertion and erasure, the compression entry formula and the involution used to prove the off-diagonal support lemma."
+    }
+  ],
+  "research_direction": "Summit T1 Wave 2: check the IV soundness and digest-read commutation assumptions for QRPM Merkle multi-extractability",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2155",
+        "title": "SharedMerkle.shared_isMultiExtractableWith counterexample at kc = 0, t = 0",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Adapted the MIT-licensed QROM artifact's zero-column, unitary comparison and two-round construction. This bundle proves the permutation-specific projector and runtime facts locally, without importing the QROM submission.",
+        "priority_evidence": "PR #2155, revision c6d31198770c532a88acddee22ce4926887cbe18, contains the earlier shared-oracle argument."
+      }
+    ],
+    "discovery_basis": "The task supplied the QRPM counterexample outline and the related QROM proof. The Lean development checks that outline against the pinned VCVio definitions and the enrolled signature. The comparison is limited to the provided sources, repository submissions and open PRs, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-perm-merkle-multi-extractable-counterexample.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-perm-merkle-multi-extractable-counterexample.json --lean using the pinned pq-theory Policy v7 image (Lean 4.36.0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "pi",
+      "effort": "high"
+    },
+    "contributions": "Formalized the supplied QRPM argument in Lean, adapting the cited shared-oracle example, proving nonzero off-diagonal support for permutation digest reads and deriving the exact universe-polymorphic negation from failure of P2."
+  },
+  "limitations": "This refutes the universal statement as written, not a concrete hash or signature scheme. The witness uses an IV-invalid tuple because P2 does not condition on IV validity. It does not rule out a revised theorem with additional restrictions on IV extraction, a different shape representation or a changed error term, and proves no such repair."
+}

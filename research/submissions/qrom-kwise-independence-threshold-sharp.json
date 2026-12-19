@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 k-wise independence threshold is exact: a q-query parity tester tells a (2q+k-1)-wise uniform family from a random oracle with a k-point event, 1 vs 1/2",
+  "claim": "Selected theorem KWiseSharp.kwise_threshold_exact, stated in the track's QROM vocabulary (QuantumComp2 over qromSpec X Y, IsQueryBound, additiveOracleRuntime, qromEvalDistMap2, LocalSig.instruments) with IsKWiseUniform defined exactly as in the credited record qrom-kwise-independence-indistinguishability. For finite X, a finite additive group Y with a surjective homomorphism phi : Y -> ZMod 2 (every bit-string codomain), and all q, k: (1) for every m < 2q + k <= |X| there are a nonnegative real weighted family D that is m-wise uniform, a q-query program x from the basis state, finite sets pts t of at most k points, and an event pred that reads H only on pts t, such that the D-average of the success probability is exactly 1 while the random-oracle success qromEvalDistMap2 is exactly 1/2; (2) once m >= |X|, every m-wise uniform nonnegative family gives every program and event exactly the random-oracle probability. With the credited theorem (2q + k)-wise uniformity hides the oracle, this shows the threshold 2q + k is exact whenever 2q + k <= |X|. The family is uniform on the oracles with phi(H(e0) + ... + H(e_{2q+k-1})) = 0; the program is a two-branch phase-kickback parity tester that learns phi of the sum of 2q oracle values with certainty, and the event compares that bit with the k unqueried values. Also proved: kwise_threshold_sharp (the (2q+k-1)-wise case, including q = 0), kwise_threshold_instance and side_conditions_satisfiable (all hypotheses discharged for X = Fin(2q+k) with Y = ZMod 2 and with Y = Fin w -> ZMod 2).",
+  "novelty": "The credited record qrom-kwise-independence-indistinguishability proves that (2q + k)-wise uniform families are indistinguishable from a random oracle for q-query programs and k-point events, and its limitations state: no converse (optimality of 2q) is proved. This result supplies that converse in the same model, event class and averaging, with an exact gap (success 1 versus 1/2), so the 2q + k threshold is shown optimal in both q and k, not just up to constants. New ingredients: an exactly (n-1)-wise uniform even-parity family with its counting lemmas, a two-branch phase-kickback parity tester built from the track's isometry and Kraus gates with its exact outcome law, and the domain-cap lemma for m >= |X|. The earlier closed PR 561 treated only the polynomial family at field level and did not claim the quantum converse.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-kwise-independence-indistinguishability.json",
+      "relationship": "Credited upper direction: (2q + k)-wise uniformity hides the oracle from q-query programs and k-point events. Its limitations state no converse is proved; this result proves it. Its IsKWiseUniform definition is copied verbatim and its card_agree counting is reused with credit; its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wots-c-qrom-forgery-tightness.json",
+      "relationship": "Credited T1.5 forger. Its isometry action, query operator, bridge and frame lemmas are copied with credit and generalized to Kraus conjugation for the parity tester."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/076",
+      "relationship": "Zhandry, Secure identity-based encryption in the quantum random oracle model (CRYPTO 2012): source of the 2q-wise independence lemma that the credited record formalizes; this result formalizes its optimality."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9802049",
+      "relationship": "Beals, Buhrman, Cleve, Mosca, de Wolf, Quantum lower bounds by polynomials: parity of N bits needs N/2 quantum queries and is computable with N/2, the folklore source of the 2q-to-q parity idea used by the tester."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS -- exact optimality of the 2q + k threshold in Zhandry's k-wise independence transfer.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-kwise-independence-indistinguishability.json",
+        "title": "Summit T1: a q-query QROM program cannot tell a random oracle from any (2q+k)-wise uniform family",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper direction whose missing converse is proved here; its IsKWiseUniform definition and event class are restated verbatim.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-15."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9802049",
+        "title": "Quantum lower bounds by polynomials",
+        "authors": [
+          "Robert Beals",
+          "Harry Buhrman",
+          "Richard Cleve",
+          "Michele Mosca",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Source of the folklore fact that q quantum queries compute the parity of 2q bits exactly, which the tester formalizes in the track's model.",
+        "priority_evidence": "Published 1998; well known."
+      }
+    ],
+    "discovery_basis": "The credited record's limitations ask whether 2q is optimal. Parity of 2q oracle bits is computable exactly with q queries by phase kickback, and a family that is uniform except for the parity of 2q + k values is (2q + k - 1)-wise uniform. Checking the k remaining values against the learned parity then separates the family from a random oracle with gap 1/2, which gives the converse."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-kwise-independence-threshold-sharp.json",
+    "reproduce": "pnp check research/submissions/qrom-kwise-independence-threshold-sharp.json with the track-pinned tools (Policy v7). No dependencies. Import: VCVio.Quantum.Oracle.Model. Selected theorem KWiseSharp.kwise_threshold_exact; also kwise_threshold_sharp, kwise_threshold_instance and side_conditions_satisfiable. Local Lean 4.36.0 compile against VCVio@27feb655 + Mathlib: exit 0 in about 30 s, axioms propext, Classical.choice, Quot.sound only. Under the Wave 2 policy (noSelfDefsInStatement, baselineOnlyStatement) the selected theorem is stated over pinned-library constants only; the bundle definitions it uses are unfolded in its statement, and it is proved from the _core theorem of the same bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Chose the open converse of the credited k-wise independence record, designed the even-parity family and the two-branch phase-kickback parity tester in the track's gate model, proved the exact (n-1)-wise uniformity and the exact 1 versus 1/2 outcome laws, and formalized the whole result in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Requires a surjective homomorphism Y -> ZMod 2, so it covers even-order codomains such as bit strings; odd-order Y with k >= 1 is not covered. The exact characterization is claimed only when 2q + k <= |X|; the corner |X| < 2q + k with |X| - 1 = m is not settled. The credited upper direction is restated, not imported as a dependency, so the two halves are not combined in one Lean theorem. The parity-from-q-queries idea is folklore; the contribution is its exact formal converse in the track's model."
+}

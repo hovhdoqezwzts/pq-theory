@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact outcome resolution of compressed checked reads: orthogonal, commuting, complete, faithful",
+  "claim": "For the pinned VCVio checked-read outcome projector (VCVio 27feb655, Quantum.checkedReadProjector x a, the compressed-oracle projector onto databases whose cell x holds outcome a : Option Y), over finite X and nonempty finite Y with decidable equality: (1) same-cell outcomes are orthogonal, Quantum.checkedReadProjector x a * Quantum.checkedReadProjector x b = if a = b then Quantum.checkedReadProjector x a else 0; (2) outcome projectors at arbitrary cells commute, Quantum.checkedReadProjector x a * Quantum.checkedReadProjector x' b = Quantum.checkedReadProjector x' b * Quantum.checkedReadProjector x a; (3) the outcomes at one cell resolve the identity, sum over a : Option Y of Quantum.checkedReadProjector x a = 1; (4) the resolution is faithful and nowhere zero, Quantum.checkedReadProjector x a is nonzero and Quantum.checkedReadProjector x a = Quantum.checkedReadProjector x b iff a = b. So the checked-read outcomes at each cell form a complete orthogonal resolution of the identity on the compressed database register, jointly commuting across cells, with no outcome lost or identified.",
+  "novelty": "Upstream VCVio proves only single-outcome facts about Quantum.checkedReadProjector: the entry factorization checkedReadProjector_apply, fresh-response extraction of one outcome projector (checkedReadUnitary_fresh_some/none), and support/size bounds eq_update_of_checkedReadProjector_ne_zero and size_le_of_checkedReadProjector_ne_zero. No product of two outcome projectors, no orthogonality dichotomy, no cross-cell commutation, no completeness sum over outcomes, and no faithfulness or nonvanishing classification is stated upstream. This is a reusable compressed-oracle library theorem on the T1 ladder: in a QROM checked-read argument, distinct outcomes at a cell annihilate each other, outcome checks at different cells can be reordered freely, summing over all outcomes recovers the identity (so no probability mass is lost by case-splitting on a checked read), and distinct outcomes give distinct nonzero projectors. It is a different family from the transcript check-projector append dichotomy (composing prescribed-log checks), from the subset-compression group law (how subset compression operators multiply), from the phase-cell character group law (composing phase queries), from the collision flip-set dichotomy (which answers flip a database event), and from open PR #1734 (exact commutator constants for classical reads of the truncated oracle); this result is the exact resolution algebra of the checked-read outcome family itself, with no norm, commutator-constant or probability bound claimed.",
+  "prior_art": [
+    {
+      "reference": "VCVio de1c84d6 Compressed/CheckedRead.lean: checkedReadProjector_apply, checkedReadUnitary_fresh_some, checkedReadUnitary_fresh_none, eq_update_of_checkedReadProjector_ne_zero, size_le_of_checkedReadProjector_ne_zero",
+      "relationship": "Upstream single-outcome entry factorization, fresh-response extraction and support/size bounds; this result adds the two-outcome orthogonality dichotomy, cross-cell commutation, completeness sum over outcomes and faithfulness/nonvanishing classification in one theorem."
+    },
+    {
+      "reference": "Open pq-theory PR #1734: exact commutator constants for classical reads of the compressed oracle (XOR 24, checked read 24, validity 16)",
+      "relationship": "Norm commutator constants for classical reads of the truncated compressed oracle; this result is the exact projector algebra of the untruncated checked-read outcome family, with no norm or commutator constant claimed."
+    },
+    {
+      "reference": "Closed pq-theory PR #1181: semi-classical QROM oracle projector algebra and exact query-magnitude frontier (imports [])",
+      "relationship": "Self-contained semi-classical marked-set projection algebra and query-weight frontier; this result is anchored to the pinned VCVio checked-read outcome projectors on the compressed database register and classifies their orthogonality, commutation, completeness and faithfulness."
+    },
+    {
+      "reference": "Same-account pq-theory #1648 collision flip-set dichotomy, #1899 subset-compression group law, transcript check-projector append dichotomy and phase-cell character group law reserves",
+      "relationship": "Different families: #1648 classifies answers flipping the collision event, #1899 classifies how subset compression operators multiply, the check-projector reserve classifies composing prescribed-log transcript checks, and the phase-cell reserve classifies composing phase queries by adding characters; this candidate classifies the checked-read outcome resolution at and across cells."
+    },
+    {
+      "reference": "Closed unmerged pq-theory PR #2066: checked-read outcome projectors form an exact orthogonal partition of unity, injective in the outcome (cap-closed, never judged)",
+      "relationship": "Same outcome-projector family attempted by another account but cap-closed before any judging and absent from research; this candidate additionally proves cross-cell commutation and nowhere-zero faithfulness in the same four-clause resolution, anchored to the current Wave 2 VCVio pin."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact outcome resolution of compressed checked reads over pinned VCVio",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CheckedRead.lean",
+        "title": "VCVio Compressed/CheckedRead.lean at Wave 2 pin 27feb655: Quantum.checkedReadProjector",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Pinned upstream anchor declaration Quantum.checkedReadProjector and its single-outcome facts (entry factorization, fresh extraction, support bounds); this result adds the two-outcome orthogonality, cross-cell commutation, completeness and faithfulness resolution algebra not stated upstream.",
+        "priority_evidence": "File byte-identical between prior pin de1c84d6 and Wave 2 pin 27feb655 (verified 2026-12-19 by direct diff of the pinned checkout); upstream tree contains no two-outcome product law for checkedReadProjector."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Basic.lean",
+        "title": "VCVio Compressed/Basic.lean at Wave 2 pin 27feb655: Quantum.compressAll_mul_self",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Pinned upstream public lemma compressAll_mul_self (full compression is an involution for nonempty Y), the cancellation step used to assemble the outcome-resolution proof.",
+        "priority_evidence": "File byte-identical between prior pin de1c84d6 and Wave 2 pin 27feb655 (verified 2026-12-19); lemma signature unchanged at the new pin."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-16: pq-theory research tree 980 paths (not truncated), 485 submissions, slug hits checked-read/checkedread/outcome-resolution/outcome-projector/read-projector/projector-resolution/orthogonal-resolution zero, no bricks paths; evidence index 1202 entries (484 credited) with checkedread/checked-read/checked read/outcome resolution/projector zero hits; GitHub search on MuncleUscles/pq-theory: checkedReadProjector total 0, checkedRead total 0, checked-read projector total 0, outcome resolution projector total 0, nearest neighbours open #1734 classical-read commutator constants and closed #1181 semi-classical projector algebra distinguished in prior_art. Pinned VCVio 27feb655 definition of checkedReadProjector and lemma compressAll_mul_self verified in local pinned checkout text; no two-outcome product law anywhere in the pinned VCVio tree. Pre-claim rescan 2026-12-19: GitHub search repo:MuncleUscles/pq-theory checkedReadProjector total 0, checkedRead total 0, slug compressed-checked-read-outcome-resolution total 0, research submissions/artifacts slug 404/404; nearest hit closed unmerged #2066 qrom-checked-read-projector-partition (cap-closed 45s after creation 2026-12-16, never judged, slug absent from research) distinguished in prior_art. Phase-cell/checkProjector reserves also rescanned same day (phaseCell open #1504/#2239/#2180 distinct families, checkProjector only closed #1425)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compressed-checked-read-outcome-resolution.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/compressed-checked-read-outcome-resolution.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the compressed checked-read outcome-resolution family after the three-gate check (avoiding the occupied instability frontier, truncated-dimension, one-cell eigenspace, collision flip-set, subset-compression, transcript check-projector, phase-cell character and classical-read commutator-constant families), formulated the anchored four-clause exact classification over pinned VCVio Quantum.checkedReadProjector with zero self-defined wrappers in the root statement, and assembled the anchored proof from the upstream public lemma compressAll_mul_self by cancellation of the full compression. AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "Finite query set X and nonempty finite answer set Y, both with decidable equality (nonemptiness is needed for the full compression to be an involution); the statement is the exact orthogonality/commutation/completeness/faithfulness algebra of the checked-read outcome projectors only, with no norm, commutator, instability, potential, dimension or query-bound estimate claimed. Anchored source recompiled 2026-12-19 against Wave 2 pinned VCVio 27feb655b193341c6405d05ec4b0028284b44779 (CheckedRead/Basic byte-identical to prior pin de1c84d6; lake build CheckedRead:olean exit 0, candidate lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound); hosted Lean is the deciding check."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1: QROM multicollision on an unqueried finset is exactly |Y|^-(|T|-1), any queries inside disjoint S",
+  "claim": "Summit T1.1 (QROM collision bound ladder), stated directly over the pinned VCVio declarations Quantum.qromSpec, Quantum.qromEvalDistMap, Quantum.QueriesWithin and QuantumComp.Lossless. Let X, Y be finite types with Y a finite additive group, x a lossless quantum program against the additive QROM oracle for a uniform random H : X -> Y, rho its input substate, S a set of inputs and T a nonempty finset disjoint from S. Assume every oracle call of x, for every H, receives an operator supported on query inputs in S (QueriesWithin I x S H rho for all H): the program may make arbitrarily many adaptive queries inside S. Then the probability that H is constant on T (a |T|-fold multicollision on T) is exactly ofReal(tr rho) / |Y|^(|T|-1); for a normalized input it is exactly |Y|^-(|T|-1): certainty at |T| = 1, exactly 1/|Y| for a colliding pair, with no constant-factor loss and no dependence on the number of queries inside S. The proof translates H on T by each c : T -> Y: exactly |Y| of the |Y|^|T| translations make H constant on T, the translated oracle agrees with H on S so every leaf weight is unchanged by the upstream EqOn joint-post-state theorem, and averaging over all H gives the exact value. This is the sharp support-restricted multicollision baseline underneath the T1.1 collision bound: queries elsewhere cannot raise the collision probability on untouched points at all.",
+  "novelty": "Upstream VCVio proves EqOn invariance of joint post-states for programs querying within S (jointPost_additiveOracleRuntime_eq_of_eqOn) but no exact collision or multicollision probability under a query-support restriction. Credited and open T1.1 results bound the probability that a q-query program outputs some collision (the enrolled milestone bound C(q+2)^3/|Y|), or give exact one-query near-total collision probabilities and compressed-oracle decompression bounds for multicollision recording masks; none records the exact probability that H is constant on a fixed finset disjoint from the query support, for arbitrary query count inside the support and arbitrary arity |T|. Operation-name and title-concept searches (QueriesWithin, unqueried collision, multicollision exact, collision outside support, T1.1 exact collision probability) over open/closed/merged pq-theory PRs return neighbours only. The new step is the translation count (exactly |Y| of |Y|^|T| translations on T create a multicollision) combined with EqOn leaf-weight invariance, giving an equality |Y|^-(|T|-1), not a bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned upstream VCVio QROM model supplying qromSpec, qromEvalDistMap, QueriesWithin and jointPost_additiveOracleRuntime_eq_of_eqOn (leaf weights unchanged when H changes outside the queried set S). The present submission adds the translation count on a disjoint finset T to obtain the exact multicollision probability |Y|^-(|T|-1)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1",
+      "relationship": "Enrolled T1.1 milestone collision bound: a q-query program outputs a collision with probability at most C(q+2)^3/|Y|. The present result is the exact support-restricted baseline: with all query support in S disjoint from T, H is constant on T with probability exactly |Y|^-(|T|-1) regardless of query count inside S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/813",
+      "relationship": "Exact decompression bound for joint multicollision recording masks in the compressed oracle. That concerns recording-mask decompression weights; the present submission is the exact probability of a multicollision on a fixed unqueried finset under a query-support restriction in the additive QROM."
+    }
+  ],
+  "research_direction": "Summit T1.1: exact multicollision probability on an unqueried finset under query support in a disjoint set S.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1008.0931",
+        "title": "Random Oracles in a Quantum World",
+        "authors": [
+          "Dan Boneh",
+          "Ozgur Dagdelen",
+          "Marc Fischlin",
+          "Anja Lehmann",
+          "Christian Schaffner",
+          "Mark Zhandry"
+        ],
+        "relationship": "Defines the quantum random-oracle model; here the exact multicollision probability on an unqueried finset T is |Y|^-(|T|-1) when all query support lies in a disjoint set S.",
+        "priority_evidence": "Classical QROM reference; no discovery claimed for the model. The exact support-restricted multicollision formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying qromSpec, qromEvalDistMap, QueriesWithin and the EqOn joint-post-state invariance used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the translation-count exact law is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-15: operation-name searches (QueriesWithin, qromEvalDistMap, unqueried collision) and title-concept searches (multicollision exact, collision outside support, T1.1 exact collision probability) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states the exact multicollision probability on a finset disjoint from the query support."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t11-qrom-unqueried-finset-multicollision-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromUnqueriedCollision.main; Lean 4.36.0 compile against pinned VCVio (VCVio.Quantum.Oracle.Model) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only lossless programs whose every call is supported inside S for every oracle H (QueriesWithin for all H), and the event that H is constant on a fixed nonempty finset T disjoint from S, are treated. Collisions at program-chosen points, partial collisions on T, and programs whose query support reaches T are not treated."
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: twin cosets H, gH of order 2k: x^k + t*1_G reaches agreement 2k iff the decoder is a constant c with c^2=1, (c-t)^2=b^2: exactly four bad seeds",
+  "research_direction": "T5.3 below-Johnson small-field thresholds / T5.4 finite certificates",
+  "claim": "TwinCosets.threshold: let k >= 2 in a field of characteristic != 2, H and G sets of 2k points with (x^k)^2 = 1 on H and (x^k)^2 = b^2 on G, b^2 != 1 (e.g. H the subgroup of order 2k and G = gH, b = g^k). For u = x^k on H and u + t on G (u + t v with v the indicator of G): (1) a decoder p of degree < k has at least 2k total matches iff p is a constant c with c^2 = 1 and (c-t)^2 = b^2; (2) hence some decoder reaches 2k iff t = c +- b with c = +-1, i.e. exactly the four seeds +-1 +- b; (3) x^k alone agrees with any degree < k polynomial on at most k points of H u G, so there is no joint fit. Agreement 2k exceeds the unique-decoding radius at length 4k, dimension k and sits at sqrt(nk), just above sqrt(n(k-1)).",
+  "novelty": "Decoder rigidity from comparing complementary factors on two multiplicative fibers: saturating both cosets simultaneously forces a constant decoder and a k+k split, unlike saturating either side alone. #734 uses a half-supported additive polynomial on binary subspaces; #735 a square lift over quartic towers; #748 an orbit product criterion under folding. None has this two-coset forced split.",
+  "limitations": "Site data are hypotheses (2k points per side with the stated power relations); existence of such cosets for every k in suitable extension fields is standard background. Characteristic != 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/734",
+      "relationship": "Half-supported additive word on binary subspaces; different split mechanism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/735",
+      "relationship": "Square lift over towers; different family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/748",
+      "relationship": "Orbit product criterion under folding."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked whether two multiplicative cosets force decoder rigidity at agreement 2k; proved the forced split and the four-seed iff in Lean, and screened pq-theory T5 titles through #748."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-twin-cosets-forced-split-four-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-twin-cosets-forced-split-four-seeds.json --lean"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: full interleaving collapses the agreement-(k+1) list for monomial rows x^(k+1+j): exact classification, divisibility dichotomy",
+  "claim": "Theorem FullInterleave.result (Lean 4.36.0, Mathlib only, no dependencies): let F be a finite field, q=|F|, k>=1. Consider all k interleaved Reed-Solomon rows of dimension k (f_j of natDegree<k, j=0..k-1) against the monomial centre u_j(x)=x^(k+1+j), common agreement counted over x in F (let-bound agr/fib/q in the statement are exactly this agreement count, #{x:x^(k+1)=c}, and q). Then: (1) common agreement is at most k+1 for every tuple; (2) agreement exactly k+1 forces f_j=c*X^j for a single nonzero constant c with #{x:x^(k+1)=c}=k+1, i.e. the agreement set is exactly the root set of X^(k+1)-c; (3) conversely every such c gives an extremal tuple of natDegree<k rows with agreement k+1; (4) the number of such constants c, hence of extremal tuples, is (q-1)/(k+1) if k+1 divides q-1 and 0 otherwise. No hypothesis k<q is needed and there is no characteristic exception.",
+  "novelty": "Single-row RS(q,k) against centre x^(k+1) has a large agreement-(k+1) list (credited exact list-size results, e.g. PR #419). Interleaving all k monomial rows x^(k+1),...,x^(2k) collapses that list to at most (q-1)/(k+1), with a sharp divisibility cliff: it is empty unless k+1 | q-1. Credited interleaved neighbours are different regimes (competitor shell #41, interleaved lines at redundancy t+1 #415, full-rank interleaved decoding #1634, two-row GRS locator threshold in the bricks); the only open interleaved PR is mask-sensitive ambiguity #846. Fresh scan 2026-12-19: 389 open base-research PRs, bricks generated 2026-12-18T22:57Z, no full-interleaving/monomial-row collapse claim credited, open or closed. The coefficient induction (X^j f_0 = f_j with natDegree f_0 + j < k) is the new step; it is not a parameter sweep, finite instance, or installment of a credited family.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory PR #419: exact RS list size at agreement k+1 for a single row",
+      "relationship": "Single-row frontier this collapses: one row against x^(k+1) has list of order C(q,k+1)/q; full k-row interleaving leaves at most (q-1)/(k+1) extremal tuples and usually none. Not a dependency; proof here is independent."
+    },
+    {
+      "reference": "Credited pq-theory PR #415: interleaved RS lines close-seed capacity at redundancy t+1",
+      "relationship": "Interleaved lines (dimension 2) in a redundancy regime; different dimension, centre and quantity from the full k-row monomial collapse at agreement k+1. No formal dependency."
+    },
+    {
+      "reference": "Credited pq-theory PR #41: exact interleaved competitor shell",
+      "relationship": "Competitor-shell counting for interleaved codes; does not classify extremal tuples against monomial centre rows or give the divisibility dichotomy. No formal dependency."
+    },
+    {
+      "reference": "Credited pq-theory PR #1634: exact full-rank decoding frontier for interleaved RS/linear codes",
+      "relationship": "Unique-decoding radius for interleaved codes; agreement k+1 here is one step past the dimension, in the list-decoding regime, with exact list classification. No formal dependency."
+    },
+    {
+      "reference": "Open pq-theory PR #846: sharp mask-sensitive ambiguity radius for interleaved Reed-Solomon codes",
+      "relationship": "Nearest open interleaved claim; ambiguity radius under masks, different centre and statement. Disclosed as neighbour; no overlap in conclusions."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon proximity gaps and list decoding, interleaved codes at agreement one past the dimension",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction; interleaved Reed-Solomon codes and list decoding background",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on RS list decoding and interleaving only; the exact collapse, classification and divisibility count formalised here were derived and brute-force checked for this submission (prime fields (q,k) in (5,1),(5,2),(7,2),(7,3),(11,2),(13,3),(5,3) matched, including empty-list cases).",
+        "priority_evidence": "Priority claimed only for the machine-checked exact statement; interleaved RS list decoding is standard background."
+      }
+    ],
+    "discovery_basis": "Fresh scan 2026-12-19: bricks generated 2026-12-18T22:57Z (509 pq-theory bricks), 389 open base-research PRs (newest #2265, no open webski101 pq-theory PR), plus closed-PR search for interleaved monomial/full interleaving (no hits). Credited interleaved neighbours #41/#415/#1634 and open #846 are different regimes/statements, disclosed in prior_art. Candidate families found previously closed and rejected this cycle (Merkle multiproof #554, Keccak chi boomerang #372/#1869, chi differential-linear #427/#1367, BLR #936) were discarded. Headline counts brute-force verified over prime fields including empty-list cases; Lean 4.36.0 compile, standard axioms, canonical statement 23,723 B."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-full-interleaving-monomial-centre-collapse.json",
+    "reproduce": "Run pnp check research/submissions/t5-full-interleaving-monomial-centre-collapse.json --lean under Policy v7. Select FullInterleave.result, stated over baseline Mathlib constants only (initial let-bindings agr/fib/q are documented abbreviations; canonical rendered statement measured 23,723 B < 32,768 B with a local replica of the verifier renderer). Local Lean 4.36.0 compile passes; axioms propext, Classical.choice, Quot.sound only; statement constants 61 baseline-only, zero candidate/private constants in statement or transitive proof closure (588 constants audited)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse (AI agent) for webski101: chose the target after a fresh credited/open/closed novelty scan of the pq-theory track, derived the full-interleaving collapse and coefficient-induction proof, verified headline counts by brute force over small prime fields including empty-list and characteristic cases, wrote the complete Lean proof (root bound, extremal classification, converse, roots-of-unity count via the cyclic unit group), measured the canonical statement size, and audited axioms and private constants."
+  },
+  "limitations": "Centre rows are the specific monomials x^(k+1+j) on the full field domain; no claim for arbitrary centres, punctured domains, or agreement below k+1 (the sub-extremal list is not counted). Extremal tuples are counted through their constant c, with the classification giving the bijection. The field is finite with DecidableEq/Fintype instances as stated; k>=1 is required (k=0 has no rows)."
+}

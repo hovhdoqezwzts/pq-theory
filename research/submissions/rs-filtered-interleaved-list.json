@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: A 178750-agreement list bound for length-262144 Reed–Solomon codes at every finite interleaving width",
+  "claim": "Let K have characteristic zero or characteristic greater than 131071. Evaluate polynomials of degree at most 131071 at any 262144 distinct elements of K. For every received word, at most 127704180916082429 distinct polynomials agree with it at 178750 or more positions. The same bound holds for any finite number of rows, with a position counted only if every row agrees there. The theorem bounds every finite set of candidates, so it does not require K itself to be finite.\n\nEquivalently, up to 83394 entire columns may be in error. The first integer A satisfying A^2 > 262144 * 131071 is 185364. The result thus allows 6614 fewer agreements than that threshold. For a field of size 2130706433^6 and characteristic 2130706433, the theorem also proves that the list size multiplied by 2^128 is at most the field size.",
+  "novelty": "The key step is to account for an entire second space of contact equations while retaining a bound on the common part of their zero sets. A sufficiently large family of regular marked solutions forces divisibility by powers throughout a filtered space. A forced polynomial of maximal total degree controls those factors together. The count separates candidates on this common part from the remaining candidates and deducts relations between adjacent generators. Singular branches are handled by elimination. The construction starts from the received word, without hypotheses supplying an auxiliary polynomial or a smooth surface.\n\nThe resulting scalar estimate is uniform in the evaluation set and passes to simultaneous column agreement without a factor for the number of rows. At the same degree cap, the 83334-error, zero-offset case in Hertner's scalar_triangle.py corresponds to 178810 agreements. The present proof reaches 178750. This comparison concerns two explicit parameter choices, not optimality of either method.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/jonashertner/koala7014-proximity-gaps/blob/70747ad77e0e6b601ca5292b28ceb729c1e0eaab/paper/main.tex#L1053-L1063",
+      "relationship": "The aggregate local second-order constraint count agrees after reindexing. We claim no priority for this count. The contribution here is its use with filtered divisibility and the common-part estimate to prove the stated uniform bound."
+    },
+    {
+      "reference": "https://github.com/jonashertner/koala7014-proximity-gaps/blob/70747ad77e0e6b601ca5292b28ceb729c1e0eaab/verifier/scalar_triangle.py#L25-L42",
+      "relationship": "The zero-offset cases include 83244 and 83334 errors. The 83676-error case changes the degree cap by -550. The comparison above fixes the cap at 131071 and does not treat the script as a formal proof."
+    },
+    {
+      "reference": "https://github.com/proximity-prize/proximity-prize/blob/d4cc60c3bc08986043f0984de5e8124b35f90cf5/ProximityPrize/SubmissionLower/KListCore6978.lean#L397-L415",
+      "relationship": "Auxiliary spaces and common-factor decompositions are precedents. Our proof tracks forced powers across a second space and derives an explicit bound at a different agreement threshold."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/151fd2944b7b7948d73e6d06cc738db5a5660aa0/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AgreementBounds.lean#L115-L145",
+      "relationship": "Compression of rows over an extension field is an existing technique. The new quantitative input here is the scalar bound over arbitrary fields of the stated characteristic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Our earlier theorem uses a prescribed square-root word over a binary additive domain. Here the word and nodes are arbitrary, the characteristic range is different and the proof does not import the earlier theorem."
+    }
+  ],
+  "research_direction": "Summit T5.2 — Worst-case Reed–Solomon list bounds beyond the Johnson threshold",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The investigation combined explicit interpolation ranks, contact equations and filtered counting on surfaces. We compared the result against published estimates and repository submissions, then grouped the weaker parameter choices under one theorem. The bundle uses Mathlib and no prior submission as a formal dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-filtered-interleaved-list.json",
+    "reproduce": "Use the verifier and client pinned by pq-theory. In the pinned Policy v7 environment, run pnp check research/submissions/rs-filtered-interleaved-list.json --lean and inspect PrimeList.joint_rs30."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) set the research direction and provided prior mathematical context. OpenAI Codex developed the arguments, formalized them in Lean, checked the proofs, compared related work and drafted this submission. The proof uses Mathlib."
+  },
+  "limitations": "The length, degree cap and agreement threshold are fixed. Small positive characteristics are excluded. The list bound need not be sharp, and nothing here rules out the same bound at 178749 agreements. This is a list estimate only. It does not supply a matching affine-line MCA estimate, a full protocol score, or a general solution to T5.2."
+}

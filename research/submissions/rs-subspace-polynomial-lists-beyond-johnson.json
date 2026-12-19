@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: subspace-polynomial lists of full-domain RS over F_{q^m}: q^((u+1)(m-u)) codewords at agreement q^u beyond Johnson; coset iff q-polynomial",
+  "claim": "Selected theorem SubPoly.result. Setting: K and L finite fields with L a K-algebra, q = |K|, m = [L:K] (Module.finrank K L = m), 1 <= u <= m. The received word is x -> x^(q^u) on the full domain L (length n = q^m) and the code is Reed-Solomon of degree at most q^(u-1) (dimension k = q^(u-1) + 1). The statement mentions only Mathlib declarations: the notions below enter it as variables fixed by their defining properties (hypotheses hCoset, hVan, hAgr, each of which determines its variable uniquely and is satisfiable, so nothing is assumed). Notation used below: van A is the vanishing polynomial prod_{a in A}(X - a) of a finite set A; cw N A = X^N - van A; agr N c is the set of x in L with c(x) = x^N; IsCoset K A says A is closed under a + t(b - c) for a, b, c in A and t in K (A is an affine K-subspace). The theorem is the conjunction of six statements. (1) |L| = q^m. (2) Upper bound and rigidity: every polynomial c of degree < q^u has |agr (q^u) c| <= q^u, and if equality holds then c = cw (q^u) (agr (q^u) c); so codewords at the maximal agreement are determined by their agreement sets. (3) Classification: for every A with |A| = q^u, A is an affine K-subspace if and only if every nonzero coefficient of van A sits in degree 0 or in a degree q^i (van A is an affine q-polynomial). (4) Every affine K-subspace A with |A| = q^u gives a codeword: cw (q^u) A has degree at most q^(u-1) and its agreement set with x^(q^u) is exactly A. (5) Count: there is a set S of q^((u+1)(m-u)) distinct polynomials, each of degree at most q^(u-1), each agreeing with x^(q^u) on exactly q^u points, and each with an affine K-subspace as agreement set. (6) Johnson comparison: if u + 1 < m then (q^u)^2 < q^m * q^(u-1), i.e. the agreement a = q^u satisfies a^2 < n(k-1), so the list in (5) is beyond the Johnson radius. Example: q = 2, m = 2u + 2: length n = 4^(u+1), dimension 2^(u-1) + 1, at least 2^((u+1)(u+2)) = n^((u+2)/2) codewords at agreement 2^u, more than any fixed power of n.",
+  "novelty": "This formalizes and sharpens a published theorem; it is not a new discovery. Ben-Sasson, Kopparty and Radhakrishnan (2010) showed with subspace polynomials that Reed-Solomon codes have super-polynomially many codewords around one word beyond the Johnson radius. Checked 2026-12-17 against all pq-theory PR titles (subspace, linearized, additive, Frobenius, BKR, super-polynomial) and the bodies of the closest PRs. In this repository the idea appears only at u = 1 or in a single characteristic: credited #849 and #924 (centre x^p, list p(p+1) over F_{p^2}), credited #643 (cubic extension, Frobenius line), and open #1924 (characteristic 2, Frobenius line, existence of subspace witnesses, no count). None states the general list bound. New in the repository: (1) every subfield K = F_q, every degree m and every dimension 1 <= u <= m, with the explicit count q^((u+1)(m-u)), so for u+1 < m the list is beyond the Johnson radius and is super-polynomial in n = q^m when u and m-u both grow; (2) a classification of the extremal codewords: a polynomial of degree < q^u has agreement at most q^u with x^(q^u), agreement q^u forces c = X^(q^u) - prod_{a in A}(X - a) for its agreement set A, and a q^u-set A is an affine K-subspace if and only if its vanishing polynomial is an affine q-polynomial (exponents 0 and q^i only); (3) a short proof that the vanishing polynomial of an additive coset is a p-polynomial, with no induction on dimension and no Moore determinant: translation invariance makes every Hasse derivative of positive order constant (it takes one value on |A| points and has smaller degree), so C(j,n) a_j = 0 for 0 < n < j, and Lucas' theorem leaves only j = p^i; scaling by K then leaves only j = q^i. Relevance to the T5.2 rung (beyond-Johnson list size): this is the standard obstruction to polynomial list bounds for full-domain Reed-Solomon codes over extension fields, in particular over binary fields with additive domains as used by additive FRI.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+      "relationship": "E. Ben-Sasson, S. Kopparty, J. Radhakrishnan, Subspace polynomials and limits to list decoding of Reed-Solomon codes, IEEE Trans. Inform. Theory 56 (2010) 113-120 (preliminary version FOCS 2006). Source of the construction: the subspace polynomials of the u-dimensional F_q-subspaces of F_{q^m} share the leading term x^(q^u) and have all other terms in degree at most q^(u-1). Statements (4)-(6) are the formal version of that argument, with the count over affine graphs. In this session only the abstract and the bibliographic record were checked; the construction is the standard one and the paper was not re-read line by line."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Credited (not ours). Frobenius centre x^p against RS(q,2): spectrum {0,1,p} and list p(p+1) at q = p^2. This is the case u = 1, m = 2 of the present family (the count here, q^((u+1)(m-u)) = p^2, is a lower bound; the exact number of affine lines is p(p+1)). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+      "relationship": "Credited (not ours). Frobenius centre x^p against RS(p^2,k), p > (k-1)^2: list p(p+1) at agreement p. Again u = 1 over a quadratic extension, with larger code dimension. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/643",
+      "relationship": "Credited (not ours). A cubic-extension Frobenius line in RS(s^3,2) with s^2+s+1 close seeds: the u = 1, m = 3 subspace polynomials read as a line. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1924",
+      "relationship": "Open, not ours, unjudged when this was written. Characteristic 2: the Frobenius line (x^(2^(k+1)), x^(2^k)) against degree < 2^k on F_{2^m}, individual agreement 2^(k+1), joint agreement 2^k, attained by F_2-subspace-polynomial witnesses. It uses subspace polynomials for existence and does not count the list; the present theorem covers every q, counts q^((u+1)(m-u)) codewords and proves the coset/q-polynomial equivalence. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/645",
+      "relationship": "Credited (not ours). Reed-Solomon lists from vanishing symmetric functions on fiber domains: codewords phi^a - prod(phi - b) with agreement sets that are unions of fibers. Same mechanism (drop the degree of X^N - van A) with a different source of sets; the lists there are polynomial in n at fixed a. Not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5.2 (beyond-Johnson list size for Reed-Solomon codes): subspace-polynomial lower bounds on list size over extension fields",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+        "title": "Subspace polynomials and limits to list decoding of Reed-Solomon codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Jaikumar Radhakrishnan"
+        ],
+        "relationship": "The theorem formalized. The count over affine graphs, the rigidity statement (2), the equivalence (3) and the Hasse-derivative proof are written for this submission.",
+        "priority_evidence": "IEEE Trans. Inform. Theory 56(1), 2010, pp. 113-120; FOCS 2006."
+      }
+    ],
+    "discovery_basis": "Chosen after screening the titles of all 2,100 pq-theory PRs and the judge reports of 16-17 December: the centre-versus-RS(q,2) spectra and the line-seed chains are saturated, while the general subspace-polynomial list bound was absent. The proof was written directly in Lean; no computer search was used. A prime-field version (additive cosets, K = F_p) was completed first and then generalized to every subfield K."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-subspace-polynomial-lists-beyond-johnson.json",
+    "reproduce": "pnp check research/submissions/rs-subspace-polynomial-lists-beyond-johnson.json --lean with the track-pinned tools (Policy v7). Selected theorem SubPoly.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace SubPoly; no recursive definitions. The selected statement references no bundle-defined declaration."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The Lean development: translation invariance of the vanishing polynomial of a coset (van_comp), constancy of its Hasse derivatives (hasse_const), the Lucas step (choose_pow_mul, coeff_eq_zero_of_not_pow), the scaling step for a subfield (coeff_scale, frob_fixed), the degree bound (natDegree_cw_le), the converse (coset_of_support), rigidity at maximal agreement (eq_cw_of_agr) and the family of affine graphs with its count (fam, fam_inj, exists_family). The underlying construction is due to Ben-Sasson, Kopparty and Radhakrishnan. Work done by AI coding agents (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "A formalization and sharpening of a known theorem (Ben-Sasson-Kopparty-Radhakrishnan), not a new bound. The count q^((u+1)(m-u)) is a lower bound for the number of u-dimensional affine K-subspaces (the affine graphs over one fixed complement), not the exact number q^(m-u) times the Gaussian binomial. The list at agreement q^u is not classified completely: by (2) it is in bijection with the q^u-sets A such that X^(q^u) - van A has degree at most q^(u-1), and whether such sets can fail to be affine subspaces is not decided here; (3) classifies only those whose vanishing polynomial is an affine q-polynomial. Only the full domain L and the single centre x^(q^u) are treated, at the single agreement value q^u; the rate is small (k - 1 = q^(u-1) against n = q^m). This is a list-size lower bound; no proximity-gap or correlated-agreement statement is derived from it here. The Johnson comparison (6) is the inequality a^2 < n(k-1) only. Fields are finite and K is given as a field with an algebra structure on L. This is not an enrolled milestone of the track."
+}

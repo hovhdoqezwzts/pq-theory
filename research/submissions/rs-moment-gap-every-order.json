@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact RS agreement-moment spectrum above the dimension: gap C(n,m) vs C(n-1,m), mass C(n-d,m) at distance d<=m-k, sharp (formal)",
+  "claim": "Proves RSMomentGap.rs_moment_spectrum. For any field F, any evaluation domain D with n = |D|, any dimension k and any order m with k < m < n, and any word w, let mass_m(w) be the number of m-subsets of D on which w agrees with a polynomial of degree < k (an RS(D,k) codeword), i.e. the order-m agreement moment sum over codewords of C(agr,m). Then (1) codewords have mass_m = C(n,m); (2) distance-graded bound: if every codeword disagrees with w on at least e >= 1 points of D, then (n + (e-1)m) * mass_m <= n * C(n-1,m); (3) hence every non-codeword has mass_m <= C(n-1,m), so the whole open interval (C(n-1,m), C(n,m)) is forbidden at every order m in (k, n); (4) a non-codeword attains C(n-1,m) iff it is at Hamming distance exactly one from the code (a one-point spike), and every such spike attains it; (5) moment-distance law: if some codeword disagrees with w on exactly d points of D and k + d <= m, then mass_m(w) = C(n-d,m) exactly, so in this regime the order-m moment is a closed-form function of the distance alone; (6) the threshold m >= k+d is sharp: for every k >= 1, d >= 1 with 2d + k <= n + 1 there is a word at distance exactly d from the code with mass_{k+d-1} > C(n-d,k+d-1). No rate condition, no restriction on D, F or k.",
+  "novelty": "Credited #1173 proves this gap only for k=2, D=F, m=3; open #1676 treats k=3, D=F, m=4; open #1704 treats m=k+1 under the rate condition 2k<n. This result covers every order m in (k,n) at once, removes the rate condition (it holds at every rate, including 2k >= n), adds the distance-graded strengthening (n+(e-1)m) mass_m <= n C(n-1,m), and gives a closed form mass_m = C(n-d,m) for every word within distance m-k, with a sharpness witness at m = k+d-1. Rejected #400 noted that orders above k+1 have no centre-independent formula; (5) shows they are exact functions of the distance in the regime d <= m-k. The proof is a new weighted double count over (m+1)-subsets: an (m+1)-set containing two distinct interpolable m-subsets is itself interpolable (they share m-1 >= k points), so each non-interpolable (m+1)-set has at most one interpolable m-subset, and each interpolable m-set has at least e non-interpolable one-point extensions (every disagreement point of its interpolant is one). Weighting bad extensions by m+1 gives the bound with no Johnson-type or rate argument.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1173 (RS(F,2) line-test triple-mass gap)",
+      "relationship": "The special case k=2, D=F, m=3 of statements (3)-(4); this submission proves all k, all domains and all orders m in (k,n), plus the distance-graded bound (2)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1704 (open, RS(D,k) general-k (k+1)-mass gap at rate < 1/2)",
+      "relationship": "Order m=k+1 under 2k<n; this submission needs no rate condition and covers every higher order m and the distance-graded bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1676 (open, RS(F,3) quadruple-mass gap)",
+      "relationship": "The case k=3, D=F, m=4 of statements (3)-(4)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #363 (two-decoder query-subset budget for RS proximity tests)",
+      "relationship": "Counts s-subsets accepted by two fixed decoders; this submission bounds, for every word, the s-subsets on which any codeword is consistent (all decoders at once) and finds the exact worst case and its extremal words."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #357 (exact factorial moments of RS agreement to any centre) and PR #24 (pencil list-mass identity, universal C(n,k+1) bound)",
+      "relationship": "Moments of order <= k are fixed for every word and C(n,k+1) is the universal cap; this result gives the exact top of the spectrum of every unfixed order m > k and its extremal words."
+    }
+  ],
+  "research_direction": "Summit T5: exact agreement-moment proximity gaps for Reed-Solomon codes at every order, rate and evaluation domain",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Looked for a proof of the #1173 triple-mass gap that does not use the field structure of the domain or a rate condition; found the weighted (m+1)-set double count, which works at every order m > k and yields the distance-graded bound; the moment-distance law and its witness come from the root bound for the difference of two interpolants."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-moment-gap-every-order.json",
+    "reproduce": "Run pnp check research/submissions/rs-moment-gap-every-order.json --lean (Policy v7, Lean 4.36.0, Mathlib fc4f59e5; imports Mathlib.LinearAlgebra.Lagrange and finset/big-operator modules only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the weighted double-counting argument, wrote the Lean 4 proof and checked it locally with the pinned Policy v7 six-checker verifier."
+  },
+  "limitations": "Counts interpolable m-subsets (equivalently the order-m agreement moment); it does not bound the list size at a single agreement level beyond what the moment implies. The distance-graded bound (2) is tight at e=1 only. For words at distance d > m-k the exact moment is not determined (it depends on the field and the error values, as the sharpness witness shows). Orders m <= k are fixed for every word (C(n,m)) and are not restated."
+}

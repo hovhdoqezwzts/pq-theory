@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Degree-ℓ curve MCA for univariate multiplicity codes at radius 1 − k/(sn) − 2/t",
+  "claim": "ReedSolomon.Multiplicity.um_curve_mcaError_le bounds ArkLib's mcaError for univariatePowersGenerator F ℓ on the ordinary-derivative code umCode domain k s. For a nonempty domain of n distinct field points, ringChar F = 0 or k ≤ ringChar F, ℓ ≥ 1, t > 0 and s > 4ℓt², the error at 1 − k/(sn) − 2/t is at most ENNReal.ofReal ((ℓnt + 3ℓ²t³)/|F|). The bound is uniform in the input words and needs no extra field-size or rate hypothesis. It addresses the enrolled T5 multiplicity-code target, not the general Reed–Solomon proximity-gap problem.",
+  "novelty": "This formalizes a known coding-theory bound. ArkLib supplies the UM design, a sharp-profile list bound, line pinning, and the implication from curve decoding to MCA. The missing link here is the quantitative curve decoding argument for UM. After bounding the close-word span by rank < (ℓ+1)t, the proof maximizes retained challenges divided by residual rank plus 3/(2t). A strict summed inequality forces the maximizing restriction to be injective. Extending its inverse linearly recovers the coefficients without interpolating sampled seeds. Only ℓt aligned challenges are needed for the list step, so the same proof covers zero radius. Root counting controls both radius inflation and collisions between candidate curves. This gives the UM numerator with constant 3, without assuming the conclusion of the related generic-design or folded-code PRs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+      "relationship": "Uses the pinned isSubspaceDesign_umCode_sub_one, dim_umCode, subspaceDesign_lambda_le, card_le_of_curve_roots and IsCurveDecodable.mcaError_le. The rank and boosting arguments adapt ArkLib's affine-line proofs in CapacityBounds/Frs; the extremal pinning and coefficient recovery replace line-specific steps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2146",
+      "relationship": "Related GG25 generic design curve MCA submission at a profile-dependent radius and cubic constant 4. This proof uses the sharper UM profile and list bound directly, not that submission as a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2149",
+      "relationship": "Parallel LXYYZ26 folded Reed–Solomon target with the same numerical numerator. UM uses derivative evaluation and a characteristic hypothesis instead of an admissible geometric folding domain and a generator."
+    }
+  ],
+  "research_direction": "T5: Prove quantitative mutual correlated agreement for the powers generator on univariate multiplicity codes via subspace designs.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "The enrolled target is from the published folding and proximity-gap literature. The proof was developed from the supplied blueprint and pinned ArkLib sources, with the related generic and folded targets identified in the open PR list. No priority claim for the mathematical bound is made.",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/2133",
+        "title": "How to Fold Linear Error-Correcting Codes with Optimal Proximity Gaps",
+        "authors": [
+          "Zhe Li",
+          "Chaoping Xing",
+          "Yizhou Yao",
+          "Chen Yuan",
+          "Ruiqi Zhu"
+        ],
+        "relationship": "LXYYZ26 is the source of the multiplicity-code proximity-gap target. The proof uses ArkLib's ℓn+1 curve-to-MCA interface rather than claiming the full generality of the paper's Theorem 4.9.",
+        "priority_evidence": "IACR ePrint 2026/2133, identified as LXYYZ26 in the pinned ArkLib bibliography and curve-decoding documentation."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2054",
+        "title": "Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes",
+        "authors": [
+          "Rohan Goyal",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "GG25 provides the design and curve-decoding framework. Its Definition 3.1 and Theorem 3.5 underlie the ArkLib curve interface used to conclude the probability bound.",
+        "priority_evidence": "IACR ePrint 2025/2054, cited by the pre-existing ArkLib CurveDecoding and CapacityBounds files."
+      },
+      {
+        "reference": "https://proximityprize.org/",
+        "title": "Open Problems in List Decoding and Correlated Agreement",
+        "authors": [
+          "Gal Arnon",
+          "Dan Boneh",
+          "Giacomo Fenzi"
+        ],
+        "relationship": "ABF26 records the design, alphabet-rate and list-decoding background. We use ArkLib's discrete list theorem at the sharper (k−1)-level profile rather than an unqualified real-parameter list bound.",
+        "priority_evidence": "2026 Proximity Prize manuscript, catalogued as ABF26 in ArkLib at commit 08dd9464."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lxyyz26-um-curve-mca.json",
+    "reproduce": "Run pnp check research/submissions/lxyyz26-um-curve-mca.json --lean with the pq-theory Wave 2 image and verifier pin. Compare the selected theorem's statement hash with 9264c33b307bbf3e20430824860f63c8c97ecf3f8bb5dde9fd6d5fe38ce3ada2."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "codex-pi",
+      "effort": "high"
+    },
+    "contributions": "The requester supplied the target and a proof blueprint. The coding agent adapted the pinned ArkLib line-counting and boosting arguments to curves, developed the extremal score and linear inverse proof, derived the UM parameter inequalities, and prepared the Lean artifact and submission record."
+  },
+  "limitations": "This is an information-theoretic bound, not an efficient decoding algorithm. When the displayed fraction is at least one it need not improve on the trivial bound. The result concerns ordinary derivatives under the stated characteristic restriction; it does not prove the general scalar RS summit or the smaller alignment threshold of LXYYZ26 Theorem 4.9."
+}

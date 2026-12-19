@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact inverse chi-layer differential spectrum, backward weight gap at 1 and 960 maximum",
+  "claim": "T2InvChi.result: for one Keccak chi row packed below 32, inv the inverse chi map (third iterate, proved inverse in the artifact), fiber a b the number of inputs x with inv x xor inv (x xor a) = b: the largest fiber is 32 for a=0, exactly 4 in the high class (weight at least 4, or weight 3 with non-adjacent zeros), and exactly 8 otherwise, attained in every case; the number of attainable output differences is 1/9/10/12/11 and the sum of squared fiber sizes is 1024/144/136/96/104 across the classes (zero; weight 1 or adjacent weight 2; non-adjacent weight 2 or weight 3 with adjacent zeros; weight 3 with non-adjacent zeros; weight at least 4), with 1/1/1/4/5 maximizers respectively. With rowW = 5 - log2 of the largest fiber (values 0, 2, 3 only) and W the sum over a full 320-row chi layer: W=0 iff every row is zero, W is never 1, W=2 iff exactly one row has rowW 2 and the rest are zero, W<=960 with equality iff every row is in the high class, the product of row largest fibers is exactly 2^(1600-W), and the layer support, second-moment and maximizer counts are the exact products of the closed-form row values. The root theorem also records support ($ᵗ (Fin 32)) = Set.univ for the VCVio uniform sampler on packed rows, disclosed as the upstream anchor conjunct.",
+  "novelty": "Forward chi differential work prices the row fibers of chi itself and the full forward layer restriction-weight spectrum (maximum 1280, row weights 0/2/3/4). The backward direction is different: inverse-chi fibers are not affine cosets, their sizes take values 2/4/8 with class-dependent support 9/10/12/11, second moments 144/136/96/104 and maximizer counts 1/1/4/5, and the backward restriction weight never reaches 4, so a full inverse layer caps at 960 rather than 1280. This is the per-layer budget a backward (decryption-direction) differential trail through chi charges, and the exact product laws give the layer differential probability maximum 2^(-W) with its support and collision second moment. No open or credited inverse-chi differential spectrum was found in pq-theory on 2026-12-15 (searches for inverse chi differential, backward chi, inverse-chi layer: no hits; slug absent from research).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1373",
+      "relationship": "Forward full chi-layer restriction-weight spectrum, row weights 0/2/3/4 and layer maximum 1280. This is the inverse direction: non-affine fibers, row weights 0/2/3, layer maximum 960, plus exact support, second-moment and maximizer products the forward affine fibers do not have."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1215",
+      "relationship": "Open chi row order four, inverse as third iterate, fixed rows constant. That identifies inv; this prices its full differential fiber spectrum and layer products."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak-f[1600] differential trail weights, exact per-layer restriction-weight budgets in both directions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1373",
+        "title": "Exact full chi-layer restriction-weight spectrum",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Forward-direction layer spectrum; distinguished because inverse fibers are non-affine with different classes, support and second moments.",
+        "priority_evidence": "Open on pq-theory before this submission; checked 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Inverse-chi differential fibers over all 32 input differences fall into four nonzero classes by weight and cyclic adjacency: largest fiber 8 with support 9 (weight 1 or adjacent weight 2) or 10 (non-adjacent weight 2 or weight 3 with adjacent zeros), and largest fiber 4 with support 12 (weight 3, non-adjacent zeros) or 11 (weight at least 4); second moments 144/136/96/104 and maximizer counts 1/1/4/5. Summing backward row weights 0/2/3 over 320 rows gives the gap at 1, the weight-2 minimizers and the 960 maximum."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-inverse-chi-layer-differential-spectrum.json",
+    "reproduce": "pnp check research/submissions/t2-inverse-chi-layer-differential-spectrum.json with the track-pinned tools. No dependencies. Imports: VCVio.Foundations, Mathlib.Tactic. Selected theorem T2InvChi.result packages the exact inverse row classification and full-layer spectrum with product laws; its first conjunct is the VCVio uniform-sampler support anchor support ($ᵗ (Fin 32)) = Set.univ, disclosed here. Compile and canonical size verified before submission (see PR body)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the inverse chi-layer differential spectrum as the backward companion to the forward layer spectrum, derived the four-class fiber classification by weight and adjacency, wrote and compiled the Lean proof. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One inverse chi layer only (320 packed rows): no theta/rho/pi regrouping and no multi-round backward trail bound. Intermediate W values and their row-type census are not enumerated beyond the exact product laws. The VCVio support conjunct is an anchor recording uniform sampling on packed rows, not part of the differential argument."
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: one round of m-ary FRI folding (m >= 3) has at most m-1 bad seeds for every far word, attained exactly by x^(mr+m-1) - x^(mr)",
+  "research_direction": "T5.1 FRI folding soundness: higher-arity folds",
+  "claim": "Haf.higher_arity_fri_exact: let m >= 3, r >= 2, (m : F) != 0, omega a primitive m-th root of unity, zeta a primitive (m-1)-th root of unity, and H a set of n = mr+m points with x^n = 1 on H, closed under multiplication by omega; k = mr. For the one-round m-ary FRI fold foldM t f into RS(H^m, r) (full agreement): (1) m/2 < m-1; (2) for every f without full agreement with RS(H,k), the number of bad seeds t in F (fold fully agrees) is at most m-1; (3) for f = x^(mr+m-1) - x^(mr): f has no agreement k+2 with RS(H,k), exactly m-1 seeds are bad, and the bad fraction (m-1)/|F| strictly exceeds 1-(1-1/|F|)^(m-1).",
+  "novelty": "Exact one-round bad-seed maximum for m-ary FRI folding at n = k+m: universally at most m-1 bad seeds and a binomial witness attaining exactly m-1, with a strict comparison to the composition bound 1-(1-1/|F|)^(m-1). #748 (credited) gives the exact iff criterion for exceptional m-fold challenges on split cyclic orbits; it does not give the universal maximum count over all far words or its attainment. #716 and #162 treat binary folds.",
+  "limitations": "Full-agreement folds at n = k+m (k = mr) only; needs primitive m-th and (m-1)-th roots of unity in F and a domain closed under multiplication by omega.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/748",
+      "relationship": "Closest work: exact iff criterion for exceptional m-fold challenges on cyclic orbits; here the universal maximum m-1 over all far words and an exact witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/716",
+      "relationship": "Two-error cancellation in a single binary fold; here arity m >= 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/162",
+      "relationship": "Binary reciprocal folding, one round; here higher arity."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked for the exact one-round soundness of m-ary FRI folding at small redundancy; proved the Lagrange-functional bound m-1 and the binomial witness in Lean, and screened pq-theory T5 and FRI PRs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-fri-higher-arity-fold-exact-bad-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-fri-higher-arity-fold-exact-bad-seeds.json --lean"
+  }
+}

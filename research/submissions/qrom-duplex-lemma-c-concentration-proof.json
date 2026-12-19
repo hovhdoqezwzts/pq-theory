@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Wave 2 milestone qrom-duplex-lemma-c-concentration: Lemma C concentration for the QROM duplex sponge, proved",
+  "research_direction": "T1 QROM security of the duplex sponge (VCVio#1547, draft section 7.8, Lemma C)",
+  "claim": "PVLemmaC.lemmaC_concentration has exactly the enrolled statement of Quantum.lemmaC_concentration (milestone qrom-duplex-lemma-c-concentration). With L >= n-1, M >= 2 + (n+1)^2/rho, p_tree <= 1/2 and a nonempty family of at most 2^ell sets B, the fraction of h : Cap -> Rate x Cap for which some B has beta_h(B) > beta_B + (n+1)^2/(2 rho) + M sqrt((ell+lam) log 2/(2 rho)) + 2 p_tree M is at most p_tree + 2^(-lam). VCVio#1547 leaves this theorem as sorry because elaborating its combes_union step timed out.",
+  "novelty": "Closes the sorry in VCVio#1547 DuplexSplitConcentration.lean. The combes_union application is isolated in a lemma (PVLemmaC.combes_betaH) whose index, fibre and family types are given explicitly, which elaborates quickly. The Chernoff term is handled separately (PVLemmaC.chernoff_term): sum c = M, sum c^2 = M^2/rho and eps - pM = M sqrt(s) give |B| exp(-(ell+lam) log 2) <= 2^(-lam). The target event is contained in the combes event because betaH_avgY_le bounds avg_Y beta by beta_B + (n+1)^2/(2 rho) + pM and p <= p_tree. Empty Rate or Cap, which the enrolled statement allows, are handled separately.",
+  "limitations": "Proves the enrolled statement only, on the pinned image VCVio@27feb655 + #1547@60ceac56.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of the statement and of the supporting lemmas (combes_union, betaH_bdd_diff, betaH_avgY_le, concY_complement_density_le); the theorem itself is sorry there."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the sorried theorem and its docstring recipe in VCVio#1547, then wrote and checked the missing assembly in Lean against the pinned image libraries."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-duplex-lemma-c-concentration-proof.json",
+    "reproduce": "pnp check research/submissions/qrom-duplex-lemma-c-concentration-proof.json --lean"
+  }
+}

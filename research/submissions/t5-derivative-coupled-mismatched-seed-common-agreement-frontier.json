@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: derivative-coupled mismatched-seed common agreement at k, exact two-per-support dichotomy",
+  "research_direction": "Summit T5 Reed-Solomon proximity/correlated agreement: multiplicity (derivative-coupled) common agreement over pinned ArkLib.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (module ArkLib.Data.CodingTheory.ReedSolomon.Agreement), for every field F, finite coordinate type, evaluation domain, degree bound k, words u v du dv and finset T of seeds c such that each c in T has a polynomial P of degree < k whose value and formal derivative common-agree (ReedSolomon.commonPolynomialAgreementSet) with the mismatched seeded pair (u + c*v, du + c^2*dv) on at least k coordinates, either #T <= 2 * choose n k (n coordinates) or some k-coordinate support is universally bad: every seed c has a degree < k explanation common-agreeing on that support. Three distinct bad seeds sharing a support force universality by quadratic Lagrange interpolation matching seed moments 1, c, c^2, so a non-universal support carries at most two bad seeds. The root cites the pinned commonPolynomialAgreementSet declaration directly with zero new definitions in the statement.",
+  "novelty": "Dedup 2026-12-19 live: GitHub search in MuncleUscles/pq-theory for commonPolynomialAgreementSet, derivative-coupled, mismatched seed and quadratic derivative seed each returns 0; code search commonPolynomialAgreementSet in the repo returns 0; research-branch submission slugs (505) contain no mismatched/common-agreement seed budget (nearest slugs t5-multiplicity2-rs3-hermite-deep-hole-census and rs-rational-common-agreement-rank, different objects). Nearest PRs are closed unmerged #1742/#1275 multiplicity-2 Hermite jet line u + t*v in the Johnson regime, where the same seed power enters value and derivative components; here the seed powers mismatch (linear value, quadratic derivative), the threshold is agreement k, and the frontier is the exact two-per-support versus universally-bad-support dichotomy over the pinned ArkLib common-agreement set.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean",
+      "relationship": "Pinned ReedSolomon.commonPolynomialAgreementSet and mem_commonPolynomialAgreementSet definitions used unchanged as the root anchor."
+    },
+    {
+      "reference": "Closed unmerged PR #1742 / #1275 multiplicity-2 Reed-Solomon correlated agreement (Johnson regime)",
+      "relationship": "Hermite jet line with the same seed in both components at Johnson-regime agreement; not the mismatched-power seed pair, agreement-k threshold, or two-per-support dichotomy here."
+    },
+    {
+      "reference": "Credited slug t5-multiplicity2-rs3-hermite-deep-hole-census (research branch)",
+      "relationship": "Deep-hole census for multiplicity-2 codes; does not bound bad seeds of a derivative-coupled seeded pair."
+    },
+    {
+      "reference": "Credited slug rs-rational-common-agreement-rank (research branch)",
+      "relationship": "Rational common-agreement rank statement; different seed family and no derivative coupling or support dichotomy."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Mathlib-only Lagrange anchors no longer satisfy the Target rule after pqsig #2434, so the T5 candidate was rebuilt on the pinned ArkLib common-agreement set; mismatching the seed powers between value and derivative words makes three seeds on one support interpolate to every seed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-derivative-coupled-mismatched-seed-common-agreement-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-derivative-coupled-mismatched-seed-common-agreement-frontier.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned commonPolynomialAgreementSet shape locally, axioms propext/Classical.choice/Quot.sound only. Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: exact two-per-support versus universally-bad-support dichotomy for derivative-coupled mismatched-seed common agreement over pinned ArkLib. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Budget is stated for a finset of bad seeds at agreement exactly k with the universally-bad-support alternative explicit; it does not claim a Johnson-regime or capacity bound, nor sharpness of the constant 2 in the root statement."
+}

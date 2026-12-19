@@ -1,0 +1,27 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: two-codeword switching centres vs RS(q,2) exact spectrum, empty cliff t >= 3, and above-Johnson balanced list-2 frontier (formal)",
+  "claim": "Over every finite field F_q of arbitrary characteristic (including characteristic 2), for any two distinct lines L1(x) = a1 + b1*x and L2(x) = a2 + b2*x in RS(F_q, 2) and any subset predicate S : F_q -> Bool, let f(x) = if S x then L1(x) else L2(x). TwoPieceRS2.result proves in pure Lean 4.36.0 with zero imports: (1) Every third codeword (a, b) outside {L1, L2} has agreement <= 2 with f. (2) Exact parallel/intersecting agreement law: if L1, L2 are parallel (b1 = b2, a1 != a2), agree(L1) = |S| and agree(L2) = q - |S|; if L1, L2 intersect at x0 = (a2 - a1)/(b1 - b2), then agree(L1) = |S|, agree(L2) = q - |S| + 1 when S x0 = true, and agree(L1) = |S| + 1, agree(L2) = q - |S| when S x0 = false. (3) For every t >= 3, listSizeAt(t) <= 2, listSizeAt(t) = 0 outside {agree(L1), agree(L2)}, and listSizeAt(t) = 2 whenever agree(L1) = agree(L2) = t. (4) For every q >= 5 and balanced split (agree(L1) = agree(L2) = t with q <= 2*t), strict above-Johnson separation q < t^2 holds with exact listSizeAt(t) = 2.",
+  "novelty": "Gives a characteristic-free exact classification of the full RS(F_q, 2) list-decoding spectrum above t >= 3 for arbitrary two-codeword mixtures f = 1_S*L1 + 1_{S^c}*L2, capturing the exact +1 crossing-point shift between parallel and intersecting codewords and certifying exact list-size 2 strictly above the Johnson bound sqrt(q) for all q >= 5.",
+  "prior_art": [],
+  "research_direction": "Summit T5.2/T5.4 exact above-Johnson list-2 frontier and empty cliff for two-codeword switching centres in RS(F_q, 2).",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Any third line L outside {L1, L2} can match L1 on at most one point of S and L2 on at most one point of S^c, forcing agree(f, L) <= 2 uniformly across all q^2 - 2 other codewords and isolating L1, L2 as the unique above-2 list elements.",
+    "sources": []
+  },
+  "attribution": {
+    "contributions": "Formalized and machine-checked TwoPieceRS2.result in pure Lean 4.36.0 with zero imports and clean standard axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA084a1B97D21d6Ab43BA60e60A484005C5376A60"
+  },
+  "limitations": "Covers two-codeword mixtures in RS(F_q, 2). Mixtures of m >= 3 codewords and higher-dimension RS(F_q, k) remain for future work.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-two-piece-rs2-correlated-spectrum.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit TwoPieceRS2.result (imports: none; axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

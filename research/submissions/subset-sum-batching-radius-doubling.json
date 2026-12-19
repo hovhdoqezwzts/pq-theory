@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Boolean subset-sum batching of any linear code exactly doubles the correlated-agreement radius (t-close for all 2^m gives joint 2t, sharp)",
+  "claim": "Theorem SubsetSumBatch.result (Lean 4.36.0, Mathlib, no dependencies; axioms propext, Classical.choice, Quot.sound). The Lean statement uses library declarations only, with Mathlib's hammingNorm as the Hamming weight; the distance, closeness and joint-closeness conditions are written out as local lets in the statement. Let C be any linear code in F^n over any field F (Reed-Solomon codes included) whose nonzero codewords all have Hamming weight > 4t. Batch words u_0, u_1, ..., u_m with Boolean challenges: for each of the 2^m subsets S of the m directions form w_S = u_0 + sum_{i in S} u_i.\n1. Radius doubling. If every one of the 2^m combinations w_S is within Hamming distance t of C, then there are codewords c_0, v_1, ..., v_m of C and one set of at most 2t columns outside which u_0 = c_0 and u_i = v_i for every i (joint, correlated agreement at radius 2t).\n2. Exactness. For every such code with n >= 2t, every t >= 1 and every m >= 1 there are words u_0, ..., u_m with all 2^m combinations within distance t of C (of the zero codeword) whose joint distance to C^(m+1) is at least 2t. So the factor 2 cannot be lowered, for any code and any number of directions.\nProof. Decode each w_S to c_S. Along every cube edge S -> S + {i} the difference c_{S+i} - c_S is within 2t of u_i, as is c_{{i}} - c_{{}}, so distance > 4t makes them equal; by induction over S, c_S = c_0 + sum_{i in S} v_i is affine in the challenge. The residual tuple r = u - (c_0, v) then has every subset sum of weight <= t. Column count: on a column where r is not identically zero, the map S -> r_0 + sum_{i in S} r_i is a nonzero affine function on the Boolean cube, and the flip of one direction i with r_i != 0 is an involution sending its zeros injectively to non-zeros, so it is nonzero on at least 2^(m-1) challenges. Summing over columns and challenges gives 2^(m-1) |supp r| <= 2^m t. The extremizer is u_0 = 1_A, u_1 = 1_B - 1_A, u_i = 0 otherwise, with A, B disjoint of size t: every combination is 1_A or 1_B, while any (2t-1)-close tuple would force c_0 = 0 and v_1 = 0 by the distance bound and then miss all of A and B.",
+  "novelty": "New argument: the flip-involution count on the Boolean cube (a nonzero affine function of a subset-sum challenge is nonzero on at least half the cube) combined with edge-by-edge decoder consistency, which shows that restricting batching challenges to subset sums costs exactly a factor 2 in the joint radius, for every linear code. Credited correlated-agreement records (#388 exact unique-decoding constants for curves and affine spaces, the affine-space CA record t5-rs-unique-decoding-mca-affine-space-ca, power, tensor, bilinear and subfield-affine batching) all draw challenges from a field, a subfield or a grid, where agreement at one radius transfers to the same radius. Boolean challenges (random subset sums, the cheapest batching in Ligero/Brakedown-style column tests and in binary-field provers) behave differently: full agreement of all 2^m combinations at radius t only certifies 2t, and this record proves that 2t is both sufficient and exact. It is not a parameter change or sub-case of a credited theorem: the challenge set {0,1}^m is not a field grid of size > t+1, where the credited thresholds apply, and the proof does not reuse any credited proof body. Duplicate searches on 2026-12-16 (open and closed pq-theory PRs: subset-sum batching, subset sum, binary challenges, Boolean challenge, hypercube batching, 0/1 challenges) found no record on Boolean-challenge batching.",
+  "limitations": "Noiseless form only: the hypothesis is that all 2^m subset-sum combinations are t-close; no bound is given for the fraction of bad challenges when only most combinations are close, and no soundness error of a sampled protocol is stated. The decoder-consistency step uses minimum distance > 4t; whether 2t remains the exact joint radius when only distance > 2t is assumed is not settled here. Distances are Hamming counts over a finite index set; no decoding algorithm is formalised. The sharpness family is explicit (zero codeword nearest), and its exactness needs at least 2t coordinates.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/rs-unique-decoding-exact-curve-affine-constants.json (credited #388)",
+      "relationship": "Exact unique-decoding correlated agreement for curves and affine spaces with field-valued challenges. Not used as a dependency: this record changes the challenge set to Boolean subset sums, where the joint radius doubles, and proves that with a different counting argument (cube flip involution)."
+    },
+    {
+      "reference": "S. Ames, C. Hazay, Y. Ishai, M. Venkitasubramaniam, Ligero: lightweight sublinear arguments without a trusted setup, ACM CCS 2017 (interleaved-code proximity test via random linear combinations).",
+      "relationship": "Ligero-style tests batch interleaved rows by random combinations over the field and lose a constant factor in the radius. This record isolates the Boolean-challenge (subset-sum) case and proves the exact factor 2 with a matching extremizer for every linear code."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated agreement for batching with restricted (Boolean) challenge sets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Surveyed credited T5 batching records (field, subfield, power, tensor, bilinear challenges), noted no record on Boolean subset-sum challenges, found the factor-2 loss and its extremizer by hand, and proved both directions in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subset-sum-batching-radius-doubling.json",
+    "reproduce": "Run pnp check research/submissions/subset-sum-batching-radius-doubling.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier (Wave 2 Policy v7 pq-theory image f6831fe2). Selected theorem: SubsetSumBatch.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Chose the Boolean-challenge batching target, found the factor-2 law and extremizer, and proved decoder consistency, the cube flip-involution count and exactness in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

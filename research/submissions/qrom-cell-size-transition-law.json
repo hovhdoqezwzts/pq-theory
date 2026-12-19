@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact one-cell size-transition law for VCVio compressed-oracle recording",
+  "claim": "For a finite address set X, finite nonempty alphabet Y, basis database D and address x, compressing only cell x with Quantum.compressAt Y x moves the measured database size by an exact law: if D x is empty, all probability mass lands on size D.size+1; if D x is occupied, mass exactly 1/|Y| lands on size D.size-1, mass exactly 1-1/|Y| stays at size D.size, and no mass reaches size D.size+1. The three size-class masses are stated as exact sums of squared amplitudes over the full database register.",
+  "novelty": "The entry formula for one-cell compression shows only databases agreeing off x are reached, so the size change is governed entirely by the one-cell matrix entries: the empty-to-empty entry vanishes, forcing a size increase from an empty cell, while from an occupied cell the empty output carries amplitude 1/sqrt|Y| and the occupied outputs split as (1-1/|Y|)^2 + (|Y|-1)/|Y|^2 = 1-1/|Y|. This gives the exact per-query size drift of the compressed recording, the local step behind database-size truncation arguments on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, VCVio.Quantum.Oracle.Compressed.Basic",
+      "relationship": "The selected theorem uses Quantum.compressAt, Quantum.cellCompress and Quantum.Database.size directly; the proof derives the one-cell entry formula from piKron and sums the exact squared amplitudes by size class."
+    },
+    {
+      "reference": "pq-theory #1470",
+      "relationship": "Gives the global-compression support-transfer threshold q+r >= |X| for arbitrary vectors. Here a single cell is compressed and the exact probability mass in each resulting size class is computed for a basis database."
+    },
+    {
+      "reference": "pq-theory #1472 and #1899",
+      "relationship": "Study empty-cell return after a fresh phase query and the group law of subset compressions. Here the size-class mass split of one-cell compression itself is exact for both empty and occupied cells, with no phase query and no composition law."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact database-size drift of one recording step",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact one-cell size-transition law is posed in the finite matrix formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived the one-cell entry formula and summed squared amplitudes by size class. Screened pq-theory open and closed PRs by search on 2026-12-18 for compressAt, single-address, sparsity, database size and truncation; nearest neighbours are the global support threshold, fresh-query empty-cell return and subset-compression group law, none stating this exact size-class mass split. No global priority claim or credited proof import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-cell-size-transition-law.json",
+    "reproduce": "Run pnp check research/submissions/qrom-cell-size-transition-law.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio; #print axioms cellSizeLaw gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact size-class mass split of one-cell compression, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The input is a basis database and one cell is compressed; superpositions, multi-query drift accumulation and approximate tail bounds are not claimed. The result is a library step for size-truncation arguments, not a concrete signature security bound."
+}

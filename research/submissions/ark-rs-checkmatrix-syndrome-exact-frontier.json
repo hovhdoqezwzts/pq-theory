@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, surjective, coset fibres q^min(k,n), check*gen^T=0",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib Reed-Solomon code (imports [ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic], ArkLib@08dd9464) of the exact syndrome frontier of the pinned parity-check matrix ReedSolomon.checkMatrix. RsSyndromeExact.result proves, for every finite index type, finite field, evaluation domain and degree k, with 0 hypotheses (in particular no k <= n assumption): (1) a word lies in ReedSolomon.code domain k iff its checkMatrix syndrome is zero; (2) the syndrome map is surjective onto Fin (n-k) -> F; (3) two words have the same syndrome iff their difference is a codeword, so syndrome fibres are exactly the code cosets; (4) every syndrome fibre has exactly q^min(k,n) words; (5) checkMatrix * genMatrix^T = 0; (6) finrank of the code plus n-k equals n; (7) the code has exactly q^min(k,n) words. The proof goes through the exact moment identity for the inverse-derivative weights in checkMatrix (weighted power sums vanish below the top degree and equal 1 there), linear independence of the check rows, and the pinned dimension formula dim = min(k,n). Frontier connection (Summit T5, Reed-Solomon proximity): the syndrome is the exact proximity test for the code -- distance-to-code membership, coset structure and fibre sizes are classified completely at every degree, including the degenerate k >= n regime where the code is everything and the syndrome space is trivial, which is the parity-check input every proximity-gap / correlated-agreement argument over this code implicitly uses.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the checkMatrix syndrome frontier: searched 523 credited research/submissions slugs (syndrome/checkmatrix/parity-check: 0 hits), the live bricks index (519 indexed; queries 'ArkLib checkMatrix syndrome parity check Reed Solomon' and 'Reed Solomon syndrome coset fibre exact', symbols ReedSolomon.checkMatrix, checkMatrix, ReedSolomon.genMatrix: 0 matches), all 2242 open+closed PR titles (max PR 2285) and GitHub PR search for checkMatrix, genMatrix, toPolynomial and evalOnPoints (0 hits each) on 2026-12-19. The nearest work is the open syndrome linear-complexity frontier (PR 2254, error-count from syndrome prefixes, no checkMatrix), the open CompPoly encode fibre frontier (PR 2201, encoder fibres over CompPoly ReedSolomon.encode, a different pinned function whose module currently fails isolated verification), the open CompPoly encode kernel (PR 2241) and the closed coset-leader syndrome collision frontier (PR 1756, packing-boundary extremal pairs). None anchors to ArkLib checkMatrix/genMatrix or states code-iff-syndrome-zero, surjectivity, the coset classification, exact fibre size q^min(k,n) at every k, or check*gen^T=0. It is a different structural family from the algebraic-curve-centre claim just proof-invalidated on this track and from the Gao interpolant reserve (parity-check syndrome classification, not list decoding centres or decoder interpolants).",
+  "prior_art": [
+    {
+      "reference": "open PR 2254 Summit T5: RS syndrome linear complexity exactly the error count, syndrome-prefix threshold sharp at R+1 errors",
+      "relationship": "Syndrome-prefix linear complexity versus error count. This package is the pinned ArkLib checkMatrix itself: code membership iff syndrome zero, surjectivity, coset fibres and exact fibre size at every degree."
+    },
+    {
+      "reference": "open PR 2201 Summit T5: CompPoly Reed-Solomon encode exact fiber frontier: locator-multiple kernel, injective iff k<=n, surjective iff n<=k, fiber |F|^(k-n)",
+      "relationship": "Encoder fibres over CompPoly ReedSolomon.encode. This package classifies parity-check syndrome fibres over ArkLib checkMatrix, q^min(k,n) for every syndrome value, with no encoder and no CompPoly ReedSolomon import."
+    },
+    {
+      "reference": "open PR 2241 Summit T5: CompPoly RS encode kernel exactly: zero word iff messagePoly is a vanishing-polynomial multiple, threshold k = n sharp",
+      "relationship": "Kernel of the CompPoly encoder. Here the kernel classified is the ArkLib syndrome map, shown equal to ReedSolomon.code itself."
+    },
+    {
+      "reference": "closed PR 1756 T5: exact coset-leader syndrome collision frontier at the Reed-Solomon packing boundary, extremal pairs classified",
+      "relationship": "Coset-leader collisions at the packing boundary. This package is the full coset classification: same syndrome iff difference in code, every fibre exactly q^min(k,n), at every degree."
+    },
+    {
+      "reference": "merged PR 1966 Summit T5: exact Reed-Solomon radius certified by cyclic sliding-window tests is floor(nb/L)",
+      "relationship": "Cyclic sliding-window radius tests; also the recent merged precedent importing ArkLib.Data.CodingTheory.ReedSolomon through isolated verification. No syndrome or checkMatrix statement there."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Pinned source of ReedSolomon.code, checkMatrix, genMatrix and dim_eq_min_deg_card; imported unchanged. The syndrome frontier is proved here from those definitions; ArkLib itself states no syndrome classification for checkMatrix."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact parity-check syndrome frontier of pinned ArkLib checkMatrix (code iff syndrome zero, coset fibres, check*gen^T=0)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib Reed-Solomon codes (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines ReedSolomon.code, checkMatrix, genMatrix and the dimension formula; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-19 found no checkMatrix syndrome frontier."
+      }
+    ],
+    "discovery_basis": "Searched 523 credited research/submissions slugs (syndrome/checkmatrix/parity-check: 0 hits), the live bricks index (519 indexed; two syndrome queries and symbols ReedSolomon.checkMatrix/checkMatrix/ReedSolomon.genMatrix: 0 matches), all 2242 open+closed PR titles (max PR 2285) and GitHub PR search (checkMatrix, genMatrix, toPolynomial, evalOnPoints: 0 hits each) on 2026-12-19, after the CompPoly ReedSolomon encode frontier was found occupied by open PRs 2201/2241 and its module found missing from the isolated verifier image. Nearest neighbours (open PR 2254, 2201, 2241; closed PR 1756; merged PR 1966) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-rs-checkmatrix-syndrome-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-rs-checkmatrix-syndrome-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib checkMatrix syndrome frontier by credited/bricks/open+closed PR competition search after the CompPoly encode frontier was found occupied and its ReedSolomon module missing from the isolated verifier; stated and proved code-iff-syndrome-zero, syndrome surjectivity, the coset classification, exact fibre size q^min(k,n) and check*gen^T=0 in Lean 4.36.0 anchored to pinned ArkLib ReedSolomon.code/checkMatrix/genMatrix, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 of 7 closable."
+  },
+  "limitations": "Parity-check syndrome classification only: no list-decoding radius, proximity-gap or correlated-agreement bound is claimed, and no milestone statement is claimed. The fibre count is stated over a finite field; membership, surjectivity, coset and orthogonality components need no finiteness of the field beyond the statement's uniform binders."
+}

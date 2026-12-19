@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: ArkLib affine/scalar MCA errors vanish iff no exceptional candidate, quantization gap, antitonicity, scalar <= q*affine",
+  "claim": "Over pinned ArkLib@08dd9464 ReedSolomon.affineMcaError and ReedSolomon.scalarMcaError (CWYZ26 affine/scalar combiners, output degree d, agreement threshold A, loss s, field size q): (1) affineMcaError domain d A s = 0 iff no received pair, challenge (alpha,beta) and candidate P is IsAffineExceptional; scalarMcaError domain d A s = 0 iff no pair, challenge alpha and candidate is IsScalarExceptional. (2) Quantization gap: each error is either 0 or at least q^-2 (affine) resp. q^-1 (scalar). (3) Both errors are antitone in the agreement threshold A and antitone in the allowed loss s. (4) Both vanish when A exceeds the domain size. (5) scalarMcaError domain d A s <= q * affineMcaError domain d A s, by injecting scalar exceptional challenges alpha into affine exceptional challenges (alpha,0). Frontier rung toward the Wave 2 T5 folding MCA bound ReedSolomon.foldingMcaError_le: it fixes the exact zero set, granularity and monotonicity of the one-round combiner errors the folding union bound consumes.",
+  "novelty": "Wave 2 T5 ladder rung over the new ArkLib baseline: upstream proves each error is at most 1 and the exceptional predicates are antitone in threshold and loss, but no upstream or pq-theory result states when the errors themselves vanish, their quantization gap, error-level antitonicity, domain-size vanishing, or the scalar-versus-affine comparison. Dedup 2026-12-18: GitHub search in MuncleUscles/pq-theory for affineMcaError, scalarMcaError, IsAffineExceptional and foldingMcaError returned 0 hits each; local novelty index (7462 docs) likewise 0. The zero iff is exact in both directions and the gap is sharp at the counting granularity.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 AffineCombiner/Basic.lean: affineMcaError_le_one, scalarMcaError_le_one, IsAffineExceptional.anti_threshold/anti_loss, IsScalarExceptional.anti_threshold/anti_loss",
+      "relationship": "Upstream baseline: defines both errors and exceptional predicates, proves the trivial bound 1 and predicate-level antitonicity. It does not state the zero characterization, quantization gap, error-level antitonicity, vanishing, or scalar <= q * affine proved here."
+    },
+    {
+      "reference": "Credited/open pq-theory T5 Reed-Solomon correlated-agreement results (Johnson regime, folded RS, multiplicity-2 frontier)",
+      "relationship": "Closest track work bounds correlated agreement for lines/curves over RS codes in self-contained vocabularies; none uses the pinned ArkLib affine/scalar MCA error constants or their exact zero/monotonicity frontier."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact zero, quantization and monotonicity frontier of ArkLib affine/scalar MCA errors toward foldingMcaError_le",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Basic.lean",
+        "title": "ArkLib AffineCombiner Basic (pinned 08dd9464)",
+        "relationship": "Defines affineMcaError, scalarMcaError, IsAffineExceptional and IsScalarExceptional used unchanged as the statement vocabulary.",
+        "priority_evidence": "Pinned upstream definitions predate this work; the exact zero iff, quantization gap, antitonicity, vanishing and scalar-affine comparison are proved here.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-18: local novelty_index.db (7462 docs) queries affineMcaError/scalarMcaError/foldingMcaError 0 hits; GitHub issue search repo:MuncleUscles/pq-theory for affineMcaError, scalarMcaError, IsAffineExceptional, foldingMcaError, 'affine combiner MCA' all 0 hits. Statement references only ArkLib@08dd9464/Mathlib baseline constants, no self-defined constants, match or if-let. Re-checked 2026-12-18 under refreshed protocol 49f86ab config: pnp format/check syntax-pass, GitHub search affineMcaError/scalarMcaError in pq-theory 0 hits, slug free on research."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-scalar-mca-error-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-affine-scalar-mca-error-exact-frontier.json --lean with the pinned Policy v7 verifier (refresh pnp tool to protocol 8b63ae3c before signing); locally verified assembled form under Lean 4.36.0 --trust=0 exit 0, axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-way dedup against credited slugs, the local novelty index and GitHub open/merged PR search, authored the exact frontier statement over pinned baseline constants only (no self-defined constants, match or if-let in the statement) and the complete Lean proof, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Boundary/monotonicity theorem about the pinned ArkLib counting definitions of the affine and scalar MCA errors; it does not prove the CWYZ26 folding bound, any Johnson-regime estimate, or a nonzero lower bound for specific parameters. Prepared locally under wave2 baseline-only statement rules; refresh the pnp tool to protocol 8b63ae3c and re-run dedup before signing."
+}

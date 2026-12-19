@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: quadratic-relation common agreement at k, exact two-per-support seed-budget dichotomy",
+  "research_direction": "Summit T5 Reed-Solomon proximity/correlated agreement: common agreement under a quadratic relation between components over pinned ArkLib.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (module ArkLib.Data.CodingTheory.ReedSolomon.Agreement), for every field F, finite coordinate type, evaluation domain, degree bound k, words u v a b and finset T of seeds c such that each c in T has a polynomial P of degree < k whose value and square common-agree (ReedSolomon.commonPolynomialAgreementSet) with the mismatched seeded pair (u + c*v, a + c^2*b) on at least k coordinates, either #T <= 2 * choose n k (n coordinates) or some k-coordinate support is universally bad: every seed c has a degree < k explanation whose value and square common-agree on that support. Three distinct bad seeds sharing a support force universality: quadratic Lagrange interpolation matching seed moments 1, c, c^2 gives the explanation for any seed, and the square identity (u + c*v)^2 = a + c^2*b on the support is quadratic in the seed so it propagates from the three seeds to every seed. The root cites the pinned commonPolynomialAgreementSet declaration directly with zero new definitions in the statement.",
+  "novelty": "Dedup 2026-12-19 live: GitHub search in MuncleUscles/pq-theory for square coupled returns 0 and quadratic relation agreement returns only unrelated cubic-list items; research-branch submission slugs (508) contain no square-coupled/quadratic-relation common-agreement seed budget (nearest slugs rs-square-tensor-shared-factor-window, pq-rs-quadratic-batch-disjoint-supports-threshold, rs11-quadratic-correlated-agreement, rs-rational-common-agreement-rank, all different objects). The explanation map is nonlinear: the second component is constrained to be the square of the first, unlike derivative-coupled multiplicity agreement (own open #2246, derivative P) or quadratic seed curves u + t*v + t^2*w; the threshold is agreement k, one below line correlated agreement, and the frontier is the exact two-per-support versus universally-bad-support dichotomy over the pinned ArkLib common-agreement set.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean",
+      "relationship": "Pinned ReedSolomon.commonPolynomialAgreementSet and mem_commonPolynomialAgreementSet definitions used unchanged as the root anchor."
+    },
+    {
+      "reference": "Own open PR #2246 derivative-coupled mismatched-seed common agreement",
+      "relationship": "Same mismatched seed powers and support counting, but the second component is the formal derivative of the explanation (a linear map); here it is the square (a nonlinear quadratic relation), and universality needs the seed-quadratic square identity to propagate, not linearity of differentiation."
+    },
+    {
+      "reference": "Credited slug pq-rs-quadratic-batch-disjoint-supports-threshold (research branch)",
+      "relationship": "Quadratic seed curve u + t*v + t^2*w with disjoint direction supports for a single word; no square relation between components and no common-agreement support dichotomy."
+    },
+    {
+      "reference": "Credited slug rs-square-tensor-shared-factor-window (research branch)",
+      "relationship": "Square product-code list shared-factor window; different code and conclusion, no seeded common agreement."
+    },
+    {
+      "reference": "Credited slug rs-rational-common-agreement-rank (research branch)",
+      "relationship": "Rational common-agreement rank statement; different seed family and no quadratic relation or support dichotomy."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Mathlib-only anchors no longer satisfy the Target rule, so the T5 candidate is built on the pinned ArkLib common-agreement set; constraining the second component to be the square of the first makes the seeded square identity quadratic in the seed, so three bad seeds on one support interpolate to every seed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-quadratic-relation-common-agreement-seed-budget.json",
+    "reproduce": "Run pnp check research/submissions/t5-quadratic-relation-common-agreement-seed-budget.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned commonPolynomialAgreementSet shape locally, axioms propext/Classical.choice/Quot.sound only. Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: exact two-per-support versus universally-bad-support dichotomy for quadratic-relation common agreement over pinned ArkLib. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Budget is stated for a finset of bad seeds at agreement exactly k with the universally-bad-support alternative explicit; it does not claim a Johnson-regime or capacity bound, nor sharpness of the constant 2 in the root statement."
+}

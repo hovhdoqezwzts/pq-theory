@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Roth–Ruckenstein backend census: root-count length, sharp caps and attainment",
+  "claim": "For the pinned CompPoly Roth-Ruckenstein root finder, the main result is an exact backend census. Under a backend Nodup guarantee the output is Nodup, its length equals exactly the number of degree-below-k roots, is at most natDegreeY, and over a finite field at most min(natDegreeY, q^k). Every length l is attained over the rationals at k=1 with natDegreeY=l under a duplicate-free backend, and the gsCore candidate list is Nodup with, when interpolation returns Q, exact root-count length at most natDegreeY. This is the Reed-Solomon list-size step feeding Guruswami-Sudan decoding (T5 territory).",
+  "novelty": "New over the pinned executable API: exact length equality (not only an upper bound) under backend Nodup via a prefix-Nodup induction, the finite-field q^k cap combined as min(natDegreeY,q^k), attainment of every length under a duplicate-free backend, and the gsCore exact candidate-list size. Classical root-count bounds are disclosed prior art with no priority claim; upstream soundness/completeness are reused, not reproved.",
+  "prior_art": [
+    {
+      "reference": "Guruswami and Sudan, Improved decoding of Reed-Solomon and algebraic-geometry codes, IEEE Trans. Inf. Theory 1999",
+      "relationship": "Classical list-decoding framework whose root-finding step this formalises; no priority claimed."
+    },
+    {
+      "reference": "Roth and Ruckenstein, Efficient decoding for high rates, IEEE Trans. Inf. Theory 2000",
+      "relationship": "The root-finding algorithm whose pinned CompPoly implementation is analysed here."
+    },
+    {
+      "reference": "CompPoly pinned GuruswamiSudan RothRuckenstein Correctness module (soundness and completeness)",
+      "relationship": "Upstream sound/complete characterisation reused as the statement basis; exact length and attainment are not stated there."
+    },
+    {
+      "reference": "Classical bound: a nonzero polynomial has at most natDegree roots",
+      "relationship": "Standard root-count fact used for the natDegreeY bound; disclosed, no priority claimed."
+    },
+    {
+      "reference": "pq-theory PR #1709, Summit T5: CompPoly Guruswami-Sudan decoder contract has no list-size bound: exact replication frontier (open, unmerged at drafting)",
+      "relationship": "Adjacent decoder-level contract result: sound/complete contract alone gives no finite list-size bound or duplicate-freeness, with exact replication. It explicitly does not claim concrete Roth-Ruckenstein backend behaviour. This submission proves the backend exact census (exact root-count length, sharp caps, attainment, gsCore census) under a duplicate-free backend, which #1709 does not state."
+    }
+  ],
+  "research_direction": "Reed-Solomon proximity and list-size bounds (T5): exact Guruswami-Sudan root-finding list size",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly",
+        "title": "CompPoly Roth-Ruckenstein correctness",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Pinned executable definitions and sound/complete lemmas used unchanged; exact length and attainment are new here.",
+        "priority_evidence": "Upstream repository and pinned checker library contain the Roth-Ruckenstein soundness/completeness API; repeated ethpq and web searches on 2026-12-15 found no exact list-size frontier statement."
+      }
+    ],
+    "discovery_basis": "Derived from the pinned CompPoly FieldRootContext contract and its Roth-Ruckenstein sound/complete API, by adding a duplicate-free backend hypothesis and proving exact output length. Searches of ethpq tracks and the web on 2026-12-15/16 found no matching statement; private drafts cannot be searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/roth-ruckenstein-exact-list-size-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/roth-ruckenstein-exact-list-size-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact backend census statement and proved it in Lean: prefix-Nodup induction giving exact length equality and sharp bounds, finite-field cap, attainment for every length, and the gsCore bridge. No sorry or native_decide; axioms are propext, Classical.choice and Quot.sound only."
+  },
+  "limitations": "No new decoding radius, proximity gap or Johnson bound is claimed, and interpolation correctness is reused upstream, not proved. The exact-length result is conditional on backend Nodup; no concrete deployed backend is verified here. Attainment is over the rationals at k=1. The gsCore facet bounds the unfiltered candidate list. No milestone bonus is claimed."
+}

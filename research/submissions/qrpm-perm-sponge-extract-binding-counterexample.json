@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Two inverse queries refute the Wave 2 QRPM sponge extraction bound at one block",
+  "claim": "Proves the logical negation of the full PermMerkle.perm_sponge_extract_binding_target statement for arbitrary universe levels v and w. For every pair of positive real constants the second conjunct fails with t = 2 and Lmax = 1. Take S = Cap = Fin n × Fin 3, Rate = Fin 1 and dig = Prod.fst, with three elements per digest. The experiment using VCVio's actual compressed runtime has failure probability at least 1/2304, whereas for sufficiently large n the specified permSpongeError is strictly smaller. The negation has a different statement hash; this is a refutation, not a claim to have proved the enrolled positive theorem.",
+  "novelty": "The terminal lookup uses only the digest before testing the initial capacity. Two inverse basis calls with distinct fixed outputs of the same digest give two candidate inputs. For each counted pair, the output map selects a capacity the terminal choice misses. The proof works for any behavior of Classical.choose. It verifies the basis calls, full-state verification read, extraction and decoding inside the actual mixed experiment. A support argument rules out destructive interference in a selected database row. Each of n² distinct measured pairs contributes at least (1/(48n))². This turns a deterministic ambiguity into a uniform probability obstruction, rather than assuming a classical transcript or a simulation theorem.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655, VCVio/Quantum/VC/Merkle/PermMultiExtractable.lean, sections SpongeDefs and SpongeTarget; pq-theory AGENTS.md, qrpm-perm-sponge-extract-binding",
+      "relationship": "Defines the extractor, full-state checks and error expression. The existing soundness lemma for successful extraction does not imply completeness of the terminal choice. The artifact negates the whole enrolled signature."
+    },
+    {
+      "reference": "Carolan and Majenz, Compressed Permutation Oracles Revisited, arXiv:2609.28469, §3; VCVio@27feb655, Quantum/Oracle/Permutation/{Compressed,Database}.lean",
+      "relationship": "Provides the two-sided model and local compression formula. The proof evaluates specific entries in this model and does not require a simulation bound."
+    },
+    {
+      "reference": "Quang Dao, VCVio@27feb655, Quantum/VC/MultiExtractable.lean, Quantum/Oracle/{ClassicalRead,ClassicalCalls}.lean",
+      "relationship": "Supplies the experiment law, basis-call decomposition and lifting rules. The read framing calculation adapts run₂_checkedRead_eq and read_branch for the permutation read without assuming that different cells commute."
+    }
+  ],
+  "research_direction": "Summit T1 Q1(b): testing the two-sided compressed permutation sponge extraction specification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the research brief, open PRs, first ledger page and local submission paths for related work. Inspected the pinned VCVio implementation and developed the two-query obstruction from the order of the terminal choice and capacity test. References follow the pinned modules; no exhaustive literature search or priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-perm-sponge-extract-binding-counterexample.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-perm-sponge-extract-binding-counterexample.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0 Docker image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The requester supplied the milestone and local verification setup. The AI assistant identified and formalized the counterexample, derived the probability lower bound and assembled the bundle. The read framing calculation is adapted from Quang Dao's Apache-2.0 VCVio proofs as marked in the source."
+  },
+  "limitations": "Only the extraction conjunct is contradicted. This does not decide the collision conjunct, a fixed-initial-state formulation, or a different extractor. The example uses a singleton rate and adversarially selected initial capacity permitted by the formal quantifiers. It does not show a weakness in a deployed hash, permutation or signature."
+}

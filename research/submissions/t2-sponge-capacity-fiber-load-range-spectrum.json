@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge capacity-fiber load-range spectrum, (min,max)=(a,b) iff (C-1)a+b<=q<=(C-1)b+a, full fiber forced iff q>C(R-1) (formal)",
+  "claim": "SpongeLoadRange.sponge_capacity_fiber_load_range_spectrum proves in core Lean 4.36.0 with imports [] and a baseline-only statement (every profile condition written out explicitly as core List Nat length/bound/sum conditions; no candidate-defined declaration in the statement) the exact capacity-fiber load-range spectrum of sponge absorption (Summit T2.5). Model: q distinct single-block messages absorbed into a sponge with rate alphabet size R and capacity alphabet size C under a uniform random permutation have hidden states forming an injective assignment into the R x C grid; the capacity-fiber load profile is the list of fiber sizes, length C, each load at most R, summing to q, and every such list is realised by filling the first load-many rate values of each fiber. Six packaged results. (1) Joint range spectrum: some profile has minimum load exactly a and maximum load exactly b iff 1<=C, a<=b<=R and (C-1)a+b<=q<=(C-1)b+a; both edges are sharp, the extremal profiles pin one fiber at each endpoint and interval-fill the rest. (2) The symmetric rate-fiber spectrum with R and C swapped. (3) Maximum-load spectrum: for 1<=C, maximum load exactly m occurs iff q=m=0 or 1<=m<=R, m<=q and q<=C*m, so the least possible maximum load is the least m with q<=C*m and every larger m up to min(R,q) also occurs. (4) Minimum-load spectrum: minimum load exactly a occurs iff a<=R, C*a<=q and q<=a+(C-1)R. (5) A full capacity fiber (load R) is forced in every profile iff q>C(R-1). (6) An empty capacity fiber is forced iff q<C. This prices exactly how imbalanced the hidden-state fiber loads of q absorbed messages can and must be, the load-imbalance input to capacity-collision and distinguisher accounting beyond mere collision certainty.",
+  "novelty": "Checked live 2026-12-19 against the pq-theory corpus: 378 open PR titles against research (load titles only #2195/#2189/#2107/#1745, none a fiber load-range spectrum), the 526 merged research-branch submission slugs (zero slugs containing load or imbalance; exact slug zero), and GitHub search-API full-text queries (exact slug, \"capacity-fiber load\", \"load-range spectrum\" sponge, \"forced full fiber\" sponge: 0 hits each). The nearest load-profile item, #1958, is closed and maximised a capacity-fibre weight over balanced profiles; it does not classify attainable (minimum, maximum) load pairs, the one-dimensional min/max spectra, or the forced full/empty fiber thresholds. No credited, open or closed item states the joint range region (C-1)a+b<=q<=(C-1)b+a with both edges sharp, whose interior is fully attained by endpoint-pinned interval filling.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1273",
+      "relationship": "Credited exact joint rate-capacity collision spectrum: collision certainty iff q>R and q>C. Certainty thresholds do not determine which (minimum, maximum) fiber-load pairs occur; here the full attainable load-range region, both 1-D spectra and both forced-fiber iff frontiers are classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1958",
+      "relationship": "Closed exact sponge rate-load profile frontier: balanced profiles uniquely maximise the capacity-fibre weight, exchange identity sharp. A weight-maximisation law for profiles, not the attainable (min,max) load-range region or forced full/empty thresholds proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2087",
+      "relationship": "Closed without a merit judgment (verification stopped on statement form) exact joint distinct rate/capacity spectrum: attainable distinct-count pairs iff max d e<=q<=d*e, coverage iff q>(C-1)R. Distinct-value counts, not fiber-load extrema: a profile can share its distinct counts while its minimum and maximum loads vary over the region classified here. This submission's statement is baseline-only with all profile conditions explicit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1139",
+      "relationship": "Credited capacity-matching preimage frontier, balanced distinct-capacity split optimal. It optimises a probe split for matching; it does not classify attainable load ranges of an absorption profile."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1296",
+      "relationship": "Rejected capacity-leakage distinguishing frontier with sum of squared fiber sizes m_z^2 and leakage-profile extremals. A second-moment leakage law; the exact (min,max) range region and forced-fiber thresholds here are a different, sharp classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Rejected sponge capacity fiber budget: squeeze fibers capacity-sized, absorb fiber sizes r^k vs c*r^k. Fiber sizes of the absorb/squeeze maps, not the spectrum of load extrema across the C capacity fibers of q absorbed messages."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: exact capacity-fiber load imbalance spectrum of sponge absorption.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own deduplication on 2026-12-19: gh API scan of 378 open pq-theory PR titles against research, research-branch tree listing of 526 merged submission slugs (zero containing load/imbalance), and search-API full-text queries (exact slug, capacity-fiber load, load-range spectrum sponge, forced full fiber sponge; 0 hits each); closest items distinguished in prior_art. Formulas verified by independent Python brute force over all load profiles for C<=5, R<=5 and all q (255 cases: joint (min,max) set, max spectrum, min spectrum and both forced thresholds match the stated iff regions exactly) before formalising."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-capacity-fiber-load-range-spectrum.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 -DwarningAsError=true (imports []); theorem SpongeLoadRange.sponge_capacity_fiber_load_range_spectrum, axioms propext, Classical.choice, Quot.sound only, statement baseline-only with no candidate-defined declarations. Then run pnp format and pnp check on research/submissions/t2-sponge-capacity-fiber-load-range-spectrum.json with the track main-branch .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after open-title, merged-slug and full-text deduplication; derived the joint load-range region and forced-fiber thresholds, verified them by Python brute force, formalised the proof in core Lean with imports [] and a baseline-only statement, and verified locally with Lean 4.36.0 --trust=0 (axioms propext, Classical.choice, Quot.sound only). Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Single-block absorption profiles only: multi-block messages, adaptive queries and squeeze trajectories have additional merge structure not classified here. The profile records fiber sizes per capacity value, not which rate values occur or how many assignments realise each (a,b) pair, and no second-moment or weight functional is optimised. The permutation is ideal and uniform; R and C are abstract alphabet sizes (Keccak-256 instantiates R=2^1088, C=2^512), and no assumption-free security claim for a real hash is made."
+}

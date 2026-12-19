@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Polishchuk-Spielman bivariate low-degree test over every field, and robust proximity for tensor Reed-Solomon codes (formal, on #1357)",
+  "claim": "Theorem PSTest.result (Lean 4.36.0, Mathlib, one dependency: credited PR #1357). The Polishchuk-Spielman bivariate low-degree test over every field, and from it robust proximity for tensor Reed-Solomon codes RS_d x RS_e on any grid S x T.\n\nSetting: F is any field, S and T are finite sets of field elements, and a, b, d, e are natural numbers with 2a+2b+d+e < |S| and 2a+2b+d+e < |T|. Row decoders r_y (y in T) are polynomials of degree at most d, column decoders c_x (x in S) of degree at most e. Bivariate polynomials are F[X][Y] as in #1357; Q has bidegree (d, e) when every coefficient of a power of Y has degree at most d in X and the Y-degree is at most e.\n\n1. Test. If r_y(x) = c_x(y) on every cell (x, y) of S x T outside a set B of fewer than (a+1)(b+1) cells, then some Q of bidegree (d, e) has Q(X, y) = r_y for every row y of T outside a set of at most b rows, and Q(x, Y) = c_x for every column x of S outside a set of at most a columns.\n2. Robust proximity. Let f be any word on S x T, D_row the number of cells where f(x, y) differs from r_y(x), and D_col the number where it differs from c_x(y). If D_row + D_col < (a+1)(b+1), then the tensor codeword (x, y) -> Q(x, y) of some Q of bidegree (d, e) differs from f in at most D_row + D_col + ab cells, and also in at most D_row + b|S| and at most D_col + a|T| cells.\n\nWith r and c chosen as nearest row and column codewords, part 2 bounds the distance from f to the tensor code linearly by its row and column distances, the robustness property behind bivariate low-degree tests. Summit T5 (Reed-Solomon proximity): it completes the test whose divisibility lemma #1357 formalized.",
+  "novelty": "New in this bundle:\n1. The test (part 1), which #1357's limitations name as missing. Its new steps: an error locator E of bidegree (a, b) vanishing on the bad cells (rank-nullity on its (a+1)(b+1) coefficients); the product polynomial N, the Lagrange interpolation of E(x, Y) c_x(Y) over a+d+1 columns, whose rows are E(X, y) r_y and whose columns are E(x, Y) c_x; and the cut of the quotient Q = N / E from degrees (a+d, b+e), which degree additivity gives, down to (d, e): cancel E off its at most a zero columns and b zero rows, then bound both degrees through the good columns and rows.\n2. Robust tensor Reed-Solomon proximity (part 2) with explicit integer thresholds, including the linear bound D_row + D_col + ab.\n3. Lemmas a later bundle can reuse: locator, interp, the degree cuts cut_X and cut_Y, bad_rows and bad_cols.\n\nReused, not proved again: #1357's divisibility lemma, applied to E and N with its degrees (a, b) and (a+d, b+e), and its swap and line-loss lemmas (declared dependency). ArkLib (now pinned) also proves the divisibility lemma (polishchuk_spielman) and uses it for correlated agreement (curves, affine lines, unique-decoding bounds); it has neither the test nor the robust bound. The mathematics is Polishchuk and Spielman's; this record formalizes it.",
+  "limitations": "The thresholds are explicit but not shown optimal: 2a+2b+d+e < |S|, |T| comes from #1357, and the bound (a+1)(b+1) on bad cells is not shown to be tight. Part 2 is stated for any row and column codewords; nearest codewords and relative distances are instantiations, not separate theorems. Only two dimensions are covered: no tensor of three or more codes and no Reed-Muller test. There is no analysis of a randomized tester (queries, sampling of rows and columns). It is not linked to ArkLib's bivariate API. The literature is cited from memory and was not re-read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1357",
+      "relationship": "Credited PR #1357 (another account) and the declared dependency: the Polishchuk-Spielman divisibility lemma (E(x,Y) | N(x,Y) on columns and E(X,y) | N(X,y) on rows give E | N when 2a+2b+c+d < |S|, |T|). Its limitations name the full test as not formalized; this record builds the test on it."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/PolishchukSpielman/PolishchukSpielman.lean#L49",
+      "relationship": "ArkLib's polishchuk_spielman (pinned library): the divisibility lemma in the corrected form of BCIKS20 Lemma 4.3, used in ArkLib for correlated agreement (curves, affine lines, unique-decoding bounds). It is the step #1357 also proves; ArkLib has no bivariate test from row and column decoders and no robust tensor bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1447",
+      "relationship": "PR #1447 (another account; open when this record was written): exact distance of RS x RS product codes, the iterative row-column unique-decoding threshold and line correlated agreement. It has no robust test: no closeness of a word to the product code from its row and column distances."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/497",
+      "relationship": "Credited PR #497 (another account): zeros of bivariate polynomials of bounded total degree on a grid A x B. A counting result on a grid, not a test or proximity statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352 and https://github.com/MuncleUscles/pq-theory/pull/1214",
+      "relationship": "Credited tensor batching results (other accounts): close seeds of words batched with tensor-product seeds. A different meaning of 'tensor' (batching of several words), not proximity to the tensor code RS x RS."
+    },
+    {
+      "reference": "Polishchuk and Spielman, 'Nearly-linear size holographic proofs', STOC 1994; D. Spielman, PhD thesis, MIT 1995",
+      "relationship": "Source of the bivariate low-degree test and its proof through an error locator and the divisibility lemma. This record formalizes an explicit finite form; cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-1357-6d2b86d80477-a092341503d0",
+      "use": "Its selected theorem PolishchukSpielman.result (part 1) gives E | N in the main proof; its lemmas lossX and lossY bound the zero columns and rows of E, natDegree_swap_mul, degX_le_iff and swap_map_eval give the quotient and row degrees.",
+      "importance": "Supplies the divisibility step. The error locator, the product polynomial, the degree control of the quotient, the test and the robust proximity corollary are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5 (Reed-Solomon proximity): robust proximity for tensor Reed-Solomon codes from row and column proximity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/195058.195132",
+        "title": "Nearly-linear size holographic proofs",
+        "authors": [
+          "Alexander Polishchuk",
+          "Daniel A. Spielman"
+        ],
+        "relationship": "States the bivariate low-degree test and proves it with an error locator and the divisibility lemma. This record formalizes an explicit finite form over every field, on the divisibility lemma credited in #1357.",
+        "priority_evidence": "Published in the Proceedings of STOC 1994 (ACM), pages 194-203."
+      }
+    ],
+    "discovery_basis": "On 2026-12-15 searched the titles and texts of all 1,805 pq-theory PRs (re-checked on 2026-12-18 up to #2140: two open PRs on erasure recovery in tensor grids, no robust bound) and the claims, titles and limitations of the credited records for Polishchuk, Spielman, bivariate, tensor Reed-Solomon, tensor RS, robust proximity, robustness and #1357: only #1357 states part of the test. The paper proof was checked numerically by a brute-force search over all Q on 2,204 instances over F_7 before the Lean proof. Limit: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polishchuk-spielman-bivariate-test-robust-tensor-rs-proximity.json",
+    "reproduce": "pnp check research/submissions/polishchuk-spielman-bivariate-test-robust-tensor-rs-proximity.json --lean"
+  }
+}

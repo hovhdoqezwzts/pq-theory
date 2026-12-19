@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "contributions": "Statement design, Lean proof, dedup search and local transcription compile check, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xBD2e00286459F841Fb2e3989B7cca970f184B939"
+  },
+  "claim": "Over pinned ArkLib@08dd9464 (ReedSolomon.reciprocalWord, Code.agree; upstream agree_reciprocalWord_le bounds agreement of a degree-<k polynomial with reciprocalWord a by k+1), Contribution.result proves the bound is sharp exactly under an inverse-sum condition: for every finite field F, a : F and k, there exists P : F[X] with P.degree < k and Code.agree (ReedSolomon.reciprocalWord a) (fun x => P.eval x) = k + 1 if and only if there is a finset s of k nonzero field elements with sum of inverses equal to a. Necessity: the k nonzero agreements are the full root set of X*P-1, forcing P(0) to equal the inverse-sum of its roots, and the origin must agree. Sufficiency: P is built from c * prod_{x in s} (X - x) normalized to value -1 at 0, divided by X after adding 1; its agreement set is exactly insert 0 s. Includes k=0 (sharp iff a=0).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-arklib-reciprocal-word-agreement-sharp-iff.json",
+    "kind": "formal",
+    "reproduce": "Compile artifact source with Lean 4.36.0 against pinned ArkLib@08dd9464 and imports; check #print axioms Contribution.result. Local Mathlib transcription of the same proof compiled --trust=0 with axioms propext/Classical.choice/Quot.sound; bundle itself not compiled locally (no ArkLib oleans), preflight/isolated check is the gate."
+  },
+  "kind": "lemma",
+  "limitations": "Classifies attainability of the k+1 agreement bound for reciprocalWord a over a finite field; does not improve the bound itself (upstream) and does not treat agreement k+1 for other words or list-decoding radii.",
+  "novelty": "New sharpness classification for the pinned ArkLib reciprocal-word agreement bound: upstream proves only agree <= k+1 (agree_reciprocalWord_le) and the root-detection iff away from zero; no upstream or pq-theory result states when k+1 is attained. The exact obstruction is arithmetic, not just cardinality: k distinct nonzero agreement points force a to equal their inverse-sum (via the derivative at 0 of X*P-1 = c*prod(X-x)), so for most a the bound is unattainable even when the field has k nonzero points. Distinct from open #2120 Laurent reciprocal-seed correlated agreement (seed family u+c*v+c^-1*w, divided-difference equation, at most 2 seeds per support) and from reciprocal centre spectra (#2179/#1713 Joukowski x+1/x, #1717 x^-1 centre vs RS(q,2)): here the word is the pinned reciprocalWord a itself, arbitrary k and finite field, and the classification is attainability of the ArkLib k+1 agreement bound. Not RS encode classification, not a census/readout: a single two-way exact frontier with boundary k=0 included.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ReciprocalWord.lean",
+      "relationship": "Pinned upstream: reciprocalWord definition, reciprocalWord_eq_eval_iff away from zero, and agree_reciprocalWord_le (agreement at most k+1). This submission proves the exact attainability iff for that bound, which upstream does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2120",
+      "relationship": "Open Laurent reciprocal-seed correlated agreement: seed word u+c*v+c^-1*w, agreement-(k+1) iff divided-difference equation, at most 2 seeds per support. Different object (seed family vs pinned reciprocalWord a) and different conclusion (inverse-sum attainability condition)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2179",
+      "relationship": "Open quadratic-reciprocal centre x^2+1/x vs RS(q,2) exact frontier at fixed agreement 3. Here arbitrary k, arbitrary finite field, prescribed origin value a, sharpness of the k+1 bound."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ReciprocalWord.lean",
+        "relationship": "Pinned ReedSolomon.reciprocalWord and agree_reciprocalWord_le bound whose sharpness is classified; Code.agree from ArkLib.Data.CodingTheory.Basic.Distance via public import.",
+        "title": "ArkLib ReciprocalWord (pinned)",
+        "priority_evidence": "Pinned in pq-theory Policy v7 libraries (ArkLib 08dd9464aa25b80202f3877103676d59f24aa013); reciprocalWord/Code.agree declarations read at pinned commit 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-19 GitHub search: reciprocalWord 0, agree_reciprocalWord_le 0, inverse-sum reciprocal 0, exact slug 0; nearest open #2120 Laurent seed family distinguished in novelty."
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement frontier for the pinned ArkLib reciprocal word.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib reciprocal-word agreement bound k+1 sharp iff k nonzero points have inverse-sum a"
+}

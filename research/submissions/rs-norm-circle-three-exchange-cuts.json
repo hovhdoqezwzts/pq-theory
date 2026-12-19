@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Three-point exchanges give exact list and affine-line thresholds on a 128-point Reed–Solomon domain",
+  "claim": "Let F have size 127^34. Take any 128 distinct nodes x_i with x_i^128 equal to the same nonzero element. Set H = floor(|F|/2^128). For t in {54,55,74}, put k = t-3. The following two worst-case bounds each hold for an integer agreement threshold a >= 0 if and only if a >= t.\n\n(1) On every line f + b g, at most H distinct scalars b have a witness S of at least a positions on which f + b g fits a polynomial of degree < k, while f and g do not both fit degree < k on that same S. Fits for f and g may use different polynomials.\n\n(2) For every received word and every nonempty finite row set, at most H distinct arrays of Reed–Solomon codewords of dimension k+1 agree in at least a whole columns. The bound applies separately at each width, including one.\n\nThus the paired dimensions (line, list) are (51,52), (52,53) and (71,72), with exact minimum agreements 54, 55 and 74 respectively. Both directions, including failure one step below each cut, are part of the exported theorem.",
+  "novelty": "The challenge is the upper bound at the first admissible agreement. Choose a t-element witness for each bad scalar. For every support, remove two points and insert one outside point. A second-moment count of the resulting (t-1)-sets needs control of pairs of supports at Johnson distance three.\n\nAfter moving a node to infinity, the remaining coordinates lie in the base field. The interpolation equations for an exchange of triples separate regular solutions from an exceptional family with a common product. That family can be too large for the regular estimate. Instead, count collisions of unordered pairs in direction-dependent product bins, including the sum bins for the direction at infinity. The resulting energy budget controls the exceptional triples in aggregate. This closes the integer inequalities for the three values of t in a single proof. The transfer to lists and the constructions below the cuts give the two equivalences.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2610.31460v4",
+      "relationship": "Fan, Deep holes of Reed-Solomon and projective Reed–Solomon codes, Appendix 2.A.1, provides related cubic remainder classifications. Our focus is the simultaneous count of three-point exchanges, including the degenerate product class, at the stated thresholds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/71",
+      "relationship": "The list-to-line converse is prior work. We use the relationship between a list and an affine line in neighboring dimensions. The central estimate here bounds the line witnesses at three specific cuts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/205",
+      "relationship": "Packing and projection collapse for interleaved Reed–Solomon words address separation of rows. The three-point incidence bound here controls supports of distinct challenges on one line."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1108.5104",
+      "relationship": "Bounds for constant-weight codes provide a comparison for the support-counting argument. Here interpolation imposes additional restrictions on distance-three exchanges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Our earlier binary square-root list estimate concerned a fixed centre. This theorem concerns worst-case centres and lines on a multiplicative coset in odd characteristic."
+    }
+  ],
+  "research_direction": "Summit T5 — Exact Reed–Solomon list and affine-line agreement thresholds on multiplicative cosets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We investigated integer agreement thresholds on multiplicative cosets and isolated three cases requiring control of distance-three exchanges. The proof combines the exceptional-case count, the line-to-list implication and witnesses for failure below the cuts. All three cases share one formal argument over Mathlib. No repository contribution is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-norm-circle-three-exchange-cuts.json",
+    "reproduce": "Use the verifier and client pinned by pq-theory. In the pinned Policy v7 environment, run pnp check research/submissions/rs-norm-circle-three-exchange-cuts.json --lean and inspect PrimeList.three_exchange_exact25."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) set the research direction and provided prior mathematical context. OpenAI Codex developed the arguments, formalized them in Lean, checked the proofs, compared related work and drafted this submission. The proof uses Mathlib."
+  },
+  "limitations": "Only the stated field size, node condition, budget and three pairs of dimensions are covered. The theorem locates when each worst-case quantity first drops to at most H. It does not give the exact list cardinality at every radius, an all-dimensional classification, a universal theorem about linear codes, or a protocol score."
+}

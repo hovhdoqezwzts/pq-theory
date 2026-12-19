@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T1 Wave 2: Formal refutation of SharedMerkle.shared_isMultiExtractableWith via unconstrained ivExtract",
+  "claim": "Formalizes not_shared_isMultiExtractableWith in Lean 4.36.0 over VCVio.Quantum.VC.Merkle.SharedMultiExtractable with zero candidate-owned definitions in the theorem statement: the Wave-2 target SharedMerkle.shared_isMultiExtractableWith is false as stated for all universes v, w. Specifically, RoundShapeRule.ivExtract has type RoundCm Msg Y plainLen -> Database X Y -> Option Stmt and RoundIVSound only constrains ivExtract when both ivValid and roundCheckOn pass on a collision-free database. When ivValid fails, ivExtract can depend arbitrarily on the entire Database X Y even with kc = 0 (no Merkle trees). Constructing a two-round plain family (k = 2, kc = 0, dmax = 1) where ivExtract distinguishes Database.empty from nonempty databases when cm_0 fails ivValid, and round 1's depth depends on stmt?.isSome, yields a nonzero read/extraction commutation defect sharedReadComDefect at t = 0 while sharedMerkleErrors.com 0 = 0, contradicting SharedComBound.",
+  "novelty": "Refutes the enrolled Wave-2 VCVio#1547 milestone qrom-shared-merkle-multi-extractable (SharedMerkle.shared_isMultiExtractableWith, statement_hash e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6) directly in Lean 4.36.0 with an explicit finite counterexample and proves its exact negation across all universes v, w. Identifies the exact missing specification invariant: RoundShapeRule.ivExtract lacks a database-locality / stability hypothesis (or nonzero base root/IV error term in sharedMerkleErrors.com) controlling ivExtract on databases outside the ivValid locus.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio.Quantum.VC.Merkle.SharedMultiExtractable (VCVio#1547)",
+      "relationship": "Defines RoundShapeRule, RoundIVSound, multiExtract, sharedMerkleErrors, and the open Wave-2 milestone statement SharedMerkle.shared_isMultiExtractableWith whose exact universal closure is refuted here."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio.Quantum.VC.SharedOracle",
+      "relationship": "Defines SharedComBound, sharedReadComError, sharedReadComDefect, sharedReadProjector, and ShapedIsMultiExtractableWith used directly in the refutation."
+    }
+  ],
+  "research_direction": "Summit T1 Wave 2 (VCVio#1547): soundness auditing and specification repair of shared-oracle Merkle multi-extractability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited VCVio.Quantum.VC.Merkle.SharedMultiExtractable and VCVio.Quantum.VC.SharedOracle while attempting to prove Wave-2 milestone qrom-shared-merkle-multi-extractable (0 open rival PRs on MuncleUscles/pq-theory research). Observed that SharedComBound at t = 0 with kc = 0 requires zero read/extraction commutation defect, whereas RoundIVSound leaves RoundShapeRule.ivExtract completely unconstrained when ivValid = false. Constructed the 2-round plain counterexample and proved not_shared_isMultiExtractableWith in Lean 4.36.0 using only standard axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-shared-merkle-multi-extractable-counterexample.json",
+    "reproduce": "Run pnp check research/submissions/qrom-shared-merkle-multi-extractable-counterexample.json --lean under Policy v7 (Lean 4.36.0 + 6 independent kernels)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "pi",
+      "effort": "high"
+    },
+    "contributions": "Discovered the unconstrained ivExtract bug in RoundShapeRule / RoundIVSound, constructed the k = 2, kc = 0, t = 0 counterexample, and formalized not_shared_isMultiExtractableWith in Lean 4.36.0 with zero candidate-owned definitions in the theorem statement."
+  },
+  "limitations": "This refutation disproves the exact enrolled VCVio#1547 statement SharedMerkle.shared_isMultiExtractableWith as formalized in VCVio@27feb655. It does not mean shared-oracle Merkle multi-extractability fails for intended leanVM/WHIR instantiations where ivExtract depends only on an IV root/prefix in D (bounded by database-instability / half-preimage locality) and kc accounts for any IV hash queries; rather, it pinpoints the exact missing hypothesis needed to repair the specification."
+}

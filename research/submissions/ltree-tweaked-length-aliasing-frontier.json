@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 XMSS L-tree with address tweaks: exact cross-length root-aliasing frontier (aliasing forced iff l-1 is l'-1 with low bits cleared, else a tweak collision)",
+  "claim": "Theorem LTreeTweak.result (Lean 4.36.0, imports Mathlib.Tactic, no dependencies) for the position-tweaked L-tree of RFC 8391: leaves are compressed pairwise level by level with the odd last node promoted unchanged, and the node at level j+1, index i hashes its children with the tweakable hash H j i (address treeHeight j, treeIndex i). rootAt/root define this tree recursively (left subtree of 2^(h-1) leaves, the rest promoted or hashed); the recursion equals the RFC level-by-level loop. The theorem statement uses core and Mathlib declarations only (Wave 2 rule): it binds root H by equality to this recursion written with Nat.rec (proved equal to LTreeTweak.root H, lemma rootAt_eq_rootRec) and writes Compat and the collision of H out in full; result_core states the same result with the named definitions. Let Compat l l' mean: for some t, 2^t divides l-1 and l-1 <= l'-1 < l-1+2^t, i.e. l-1 is l'-1 with its lowest t bits cleared. For all leaf counts 1 <= l < l': (1) if Compat l l', then for EVERY tweakable hash H (any type, any function) every list of l' leaves has a list of l leaves with the same root; (2) if not Compat l l', any two lists of lengths l and l' with equal roots give an explicit collision of H: two distinct (height, index, left, right) inputs with one output. So address tweaks bind the length exactly off the Compat pairs, and on them no hash can prevent aliasing. Example: a WOTS+ key with l' = 67 chains (n = 32, w = 16) aliases only with lengths 1 and 65; l' = 51 only with 1, 33 and 49.",
+  "novelty": "New argument (tweak unification): with position tweaks, equal roots force equal top tweaks, hence equal heights, and then equal right subtrees at the same address offset, so cross-length aliasing reduces to a top-bit recursion on l-1 that ends exactly at Compat; the same recursion builds the alias for every hash by splicing a whole hashed right subtree in as one promoted leaf. Credited #1615 proves the untweaked L-tree root does not bind length (root [H a b, c] = root [a, b, c]) and its limitations state that address/bitmask tweaks are not formalized. This record closes that gap for address tweaks and finds the answer is not 'tweaks fix it': they remove aliasing between lengths of different height (#1615's own example 2 vs 3 becomes a collision) but not between Compat lengths. It does not restate #1615: equal lengths are excluded (l < l'), the hash is tweaked, and no untweaked statement is reproved. Open-PR searches for L-tree, ltree, promotion, odd node, tweak length, unbalanced Merkle found no overlap (#1754 and #1771 are fixed-shape EthLib Merkle trees; #1628 classifies leanXMSS address bytes, not tree shapes).",
+  "limitations": "Abstract tweakable-hash model: the tweak is (tree height, tree index) only; the RFC key/bitmask derivation, the ADRS layer and type fields, and the seed are not modelled (bitmask XOR is a bijection on inputs and changes neither direction). Leaves and hash outputs share one type, as in RFC 8391; if leaves were domain-separated from node outputs, part (1) would not apply. Part (2) is a reduction to a collision of the tweakable hash, not a QROM probability bound. Equal-length binding is not stated here (it is #1615's fixed-length injectivity in the untweaked case). Deployed XMSS fixes the WOTS+ length, so the result describes when the root alone fails to commit to the leaf count, for example in multi-parameter or variable-length uses, not a deployed attack. The recursive tree definition was checked against the RFC level-by-level loop for every length below 130 (off-chain script), not proved equal in Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1615",
+      "relationship": "Credited untweaked L-tree compression frontier (hash-call count, levels, promotions, root not binding length, fixed-length injectivity under an injective pair hash). Its limitations name address/bitmask tweaks as not formalized; this record decides cross-length binding with address tweaks exactly, a new question with a new unification argument, and does not reuse or restate its theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1628",
+      "relationship": "Credited classification of when leanXMSS addresses alias as bytes. This record assumes distinct addresses and asks what tree shapes still alias across lengths; the two compose (an address alias would be a collision input in part (2))."
+    },
+    {
+      "reference": "A. Huelsing, D. Butin, S. Gazdag, J. Rijneveld, A. Mohaisen, RFC 8391: XMSS: eXtended Merkle Signature Scheme, IRTF, 2018, Algorithm 8 (ltree)",
+      "relationship": "Defines the L-tree with odd-node promotion and ADRS treeHeight/treeIndex tweaks modelled here. The RFC fixes the leaf count by the parameter set and does not discuss cross-length aliasing."
+    }
+  ],
+  "research_direction": "T1 hash-based signature structure: exact length binding of tweaked L-tree compression",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Asking whether #1615's length aliasing survives the RFC address tweaks: unifying the two root terms node by node shows the tweaks pin heights and offsets, leaving exactly the Compat pairs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ltree-tweaked-length-aliasing-frontier.json",
+    "reproduce": "Run pnp check research/submissions/ltree-tweaked-length-aliasing-frontier.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: LTreeTweak.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the Compat characterization and the tweak-unification argument, and proved rootAt_hash, compat_low, compat_shift, core and LTreeTweak.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

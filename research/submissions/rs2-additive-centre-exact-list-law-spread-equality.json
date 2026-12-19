@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: every additive word vs Reed-Solomon lines on every additive domain: exact spectrum, level counts, list law, equality iff spread (formal)",
+  "claim": "Theorem AddCentre.result (Lean 4.36.0, Mathlib, no dependencies), Summit T5.2 (list sizes beyond the Johnson radius). F is any finite field and D any additive subgroup of F, all of F included (a Finset containing 0 and closed under subtraction), with n = |D|. L : F -> F is any additive received word (L(x+y) = L x + L y; every linearized polynomial). The code is Reed-Solomon of dimension two on D, the lines m x + b with m, b in F. a(m,b) counts the x in D with L x = m x + b, and K(m) = a(m,0) is the size of the kernel of L - m*id on D. The statement writes a, K and the counts below out with Finset.filter and Finset.card, in Mathlib terms only.\n\n0. Structure: each nonzero x in D lies in exactly one kernel, that of the slope L(x)/x.\n1. Agreement law: every a(m,b) is 0 or K(m).\n2. For each slope, exactly n/K(m) intercepts meet L.\n3. Sum over m of (K(m) - 1) = n - 1.\n4. The agreement spectrum is exactly {0} together with the values K(m).\n5. For t > 0, the lines at agreement exactly t number n * #{m : K(m) = t} / t.\n6. For A >= 1, the list at agreement >= A has exactly the sum of n/K(m) over the slopes with K(m) >= A.\n7. For A >= 2 the list has at most n(n-1)/(A(A-1)) lines, with equality exactly when every K(m) is 1 or A, i.e., with part 0 (each nonzero point lies in exactly one kernel), the nontrivial kernels, which are subgroups, partition D \\ {0} into parts of A points: a spread of D (both directions).\n8. If L x = x^p with p the characteristic, every K(m) is 1 or p, so the list at agreement p has exactly n(n-1)/(p(p-1)) lines on every additive domain D.",
+  "novelty": "New:\n1. The exact list law (6) and the line count at every level (5).\n2. The equality case of (7), both directions. For additive words it turns the combinatorial equality criterion of credited #943 (every pair of points on exactly one listed line) into an algebraic one, kernel sizes 1 or A, and so answers #514's open question (\"other attaining words are not classified\") for them.\n3. One law containing the credited centres. #849 (x^p, q >= p^2) follows from parts 3, 4, 5 and 8 with D = F by short arithmetic, not as a Lean corollary: (8) with (4) and (3) gives the spectrum {0,1,p}, (5) and (3) its census, and the definition of K with (8) its slope criterion m = r^(p-1) ((1) and (2) give agreement exactly 1 at every other slope). #706 (the trace) follows on paper, not in Lean: K(0) = ker Tr has q/p points, and for m != 0 the kernel lies in F_p/m, so it has p points iff Tr(1/m) = 1. The theorem then gives #706's levels {0,1,p,q/p} and its counts p and p^(2e-2) for q = p^e.\n4. Part 8 on every additive domain; #514 proved its equality case only on D = F.\n\nReused or proved again: the inequality in (7) is #514's pair-packing bound restricted to additive words, and (1) is the counting form of the coset fact that #849, #706 and #514 use for their single centre.",
+  "limitations": "Dimension two only (lines); higher-dimensional Reed-Solomon codes are not treated. The received word must be additive, and the domain an additive subgroup. The equality classification in (7) is among additive words; non-additive attaining words, such as words with no three collinear points at A = 2, are covered only by #943's combinatorial criterion. #706's trace case and #849's census identities are derived on paper from the theorem, not as Lean corollaries. Other instances, such as x^(p^a) on F_(p^n), are not treated in Lean. Counts are of pairs (m, b) in F×F, each once.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Credited #514 (rs-line-lists, another account): L_t t(t-1) <= n(n-1) for every word and every evaluation set, with equality at t = p for x^p on the full field. Its limitations say 'other attaining words are not classified'. Part 7 here re-proves that bound for additive words and classifies their equality case as spreads. Part 8 extends the x^p equality to every additive domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+      "relationship": "Credited #943 (t5-heterogeneous-selected-packing-beyond-johnson, another account), part 6: in dimension two, equality in the pair-packing bound holds iff every pair of distinct positions is co-agreed by exactly one listed codeword, a combinatorial criterion for every word. Part 7 here gives the algebraic form of that criterion for additive words: kernel sizes 1 or A."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Credited #849 (frobenius-centre-spectrum, another account): the spectrum {0,1,p}, census and slope criterion of x^p against RS(q,2), q >= p^2. It is the case L = x^p, D = F of this theorem (parts 0, 3, 4, 5, 8)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/706",
+      "relationship": "Credited #706 (trace-centre-rs2-spectrum, another account): the trace centre against RS(q,2), levels {0,1,p,q/p} and their counts. It is the case L = Tr, D = F, given the kernel sizes of Tr - m*id (q/p at m = 0; p or 1 otherwise), which are derived on paper, not in Lean."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1796",
+      "relationship": "Open #1741 and #1796 (another account) when this record was written: additive centres against RS(q,2) under the pinned encoder, with the puncturing cost for one slope above sqrt(q) and a subfield criterion at q = t^2 under three slope hypotheses. Both use the coset fact for prescribed slopes. Neither gives the global count, the list law at every A, or the equality classification."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+      "relationship": "Ben-Sasson, Kopparty and Radhakrishnan, 'Subspace polynomials and limits to list decoding of Reed-Solomon codes' (IEEE Trans. IT 56(1), 2010): linearized polynomials give large lists beyond the Johnson radius. This record gives the exact dimension-two list of every linearized word. The citation is from memory."
+    }
+  ],
+  "research_direction": "Summit T5.2: list-size bounds beyond the Johnson radius, exact for every additive received word",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-16 the credited records (claim, novelty, limitations) and the titles and bodies of all pq-theory PRs up to #2031, open and closed, were searched for linearized, additive centre or word, spread, kernel coset, F_p-linear, subspace polynomial and Fisher. Only single centres (#849, #706, #1946, #2005) and prescribed-slope results (#1741, #1796) were found. Before the Lean proof, every part was checked in plain Python over F_4 to F_32, F_9, F_27 and F_25, with random additive maps, the Frobenius word and random additive subgroup domains, with no mismatch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs2-additive-centre-exact-list-law-spread-equality.json",
+    "reproduce": "pnp check research/submissions/rs2-additive-centre-exact-list-law-spread-equality.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 tagged multi-label Merkle binding is tight: k BHT searches on disjoint tag slices win all k labels with probability (q^3/(32768 k^3 |Y|))^k",
+  "claim": "Selected theorem TagLB.tagged_binding_lower_closed, stated in the track's QROM vocabulary (QComp over qromSpec, IsQueryBound, qromEvalDistMap2, LocalSig.instruments) with the event of the credited record qrom-tagged-merkle-binding written out verbatim (injective pick, for every label j a genuine difference and equal evaluated roots under the credited foldl). For a finite additive group Y with |Y| >= 2 and all k, q with 1 <= k <= q and q^3 <= k^3 |Y|, on the instance X = Fin k x (Y x Y), tag = Prod.fst, pack (i, t, z) = (i, z), pick = id and one-level paths, there is a program with at most q queries from the trivial register whose success is at least (q^3 / (32768 k^3 |Y|))^k from every trace-one start. TagLB.instance_ok discharges the credited side conditions on this instance (tag lemma, pack injectivity, path length <= 1). With the credited upper bound (512 (q/k + h + 1)^3 / |Y|)^k at h = 1 this pins the success to (Theta(q^3 / (k^3 |Y|)))^k: both the amortised q/k and the exponent k are necessary. Also proved: tagged_binding_lower with the sharper (floor(q/k)^3 / (4096 |Y|))^k, and the generic tools run_liftQ (a gate-by-gate lift of a program through an injection e : Z -> X whose run against H equals the original run against H o e, with the same query bound), succ_seqP (success of sequentially composed programs multiplies on the trivial register) and qrom_prod (relabelled copies on disjoint slices of the random oracle succeed with exactly the k-th power of the single-copy QROM success).",
+  "novelty": "The credited record qrom-tagged-merkle-binding proves the k-label upper bound (512 (q/k + h + 1)^3 / |Y|)^k but gives no attack, so it was open whether a q-query adversary must really pay the amortised q/k per label and whether the exponent k is real. This result proves both are tight, up to the constant inside the power. The new ingredients are the injective-relabelling lift of quantum programs (run_liftQ), the multiplicativity of success under sequential composition on the trivial register (succ_seqP), and the slice-independence theorem qrom_prod for the random oracle, which together turn a single-label attack into an exact k-th power. The single-label attack is the credited qrom-collision-bht-tightness construction, copied with credit and used as a black box.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-tagged-merkle-binding.json",
+      "relationship": "Credited upper bound whose matching lower bound is proved here; its event, foldl evaluation and side conditions are restated verbatim and checked on the instance. Its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited BHT collision finder with success q^3/(4096|Y|). Its Lean development is copied unchanged with credit plus one wrapper for the trivial registers, and used as the single-label attack."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9705002",
+      "relationship": "Brassard, Hoyer and Tapp, Quantum algorithm for the collision problem: the algorithm behind the credited single-label attack."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS -- tightness of the amortised multi-label tagged Merkle binding bound.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-tagged-merkle-binding.json",
+        "title": "Summit T1: tagged Merkle multi-label actual-output binding in the QROM",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound whose optimality in both q/k and the exponent k is proved here; its event and instance conditions are restated verbatim.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-16."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+        "title": "Summit T1.1 tightness: a q-query QROM collision finder with success at least q^3/(4096|Y|)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The credited single-label attack, reused unchanged as the building block that is lifted onto each tag slice and composed k times.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-16."
+      }
+    ],
+    "discovery_basis": "The credited upper bound asks for k labelled collisions with q queries in total. Giving each label its own slice of the oracle domain and q/k queries, a BHT search per slice wins each label with probability about (q/k)^3/|Y|, and because the slices of a random oracle are independent the successes multiply, giving the k-th power. The work was to formalize the relabelling lift and the independence exactly in the track's model."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-tagged-merkle-binding-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-tagged-merkle-binding-tightness.json with the track-pinned tools (Policy v7). No dependencies. Imports: VCVio.Quantum.Oracle.Model, VCVio.Quantum.Oracle.Classical. Selected theorem TagLB.tagged_binding_lower_closed; also tagged_binding_lower, instance_ok, run_liftQ, succ_seqP and qrom_prod. Local Lean 4.36.0 compile against VCVio@27feb655 + Mathlib: exit 0 in about 30 s, axioms propext, Classical.choice, Quot.sound only. Under the Wave 2 policy (noSelfDefsInStatement, baselineOnlyStatement) the selected theorem is stated over pinned-library constants only; the bundle definitions it uses are unfolded in its statement, and it is proved from the _core theorem of the same bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Chose the open converse of the credited tagged Merkle binding bound, designed the slice-wise attack, proved the relabelling lift, the multiplicativity of sequential success and the slice-independence theorem, and formalized the whole result in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The lower bound is shown on one natural instance (one-level paths, pack (i, t, z) = (i, z)), which suffices for tightness of the credited universal bound at h = 1 but says nothing about the h-dependence. The constant inside the power is 32768 against the credited 512, so the two bounds differ by a factor c^k. Requires k <= q and q^3 <= k^3 |Y|. The credited BHT construction is copied rather than imported, and the credited upper bound is restated, not combined into one Lean theorem."
+}

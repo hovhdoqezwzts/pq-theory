@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: exact radius-three list of full-length RS[q,q-5] for every word of degree at most q-3, every field of characteristic not 2 or 3 (formal)",
+  "claim": "Theorem TripleConic.result (Lean 4.36.0, Mathlib, one dependency: credited #1538), Summit T5.2 (exact list sizes). F is any finite field with q = n + 6 elements and characteristic neither 2 nor 3 (both hypotheses are used). The code is full-length Reed-Solomon RS[q, q-5]: polynomials of degree at most q-6 on all of F. The received word is any polynomial w of degree at most q-3 (every word whose interpolant has degree at most q-3), with coefficients c, a, b at degrees q-3, q-4, q-5. L(w) counts the codewords agreeing with w in at least q-3 points (radius 3, just inside the Johnson radius since (q-3)^2 > q(q-6)); the statement writes L, Δ and χ out in Mathlib terms only, with the received word given by its values on F. With χ the quadratic character of F and Δ = 3cb - 2a^2:\n1. If deg w <= q-4: L = 1 if w is a codeword, else L = 0.\n2. If deg w = q-3 and Δ != 0: 6L = q - χ(-3) - 3 - 3χ(Δ).\n3. If deg w = q-3 and Δ = 0: 6L = (q-1)(1 + χ(-3)).\n4. χ(-3) = 1 if q ≡ 1 mod 3, else -1.\n5. If q ≡ 1 mod 3, 3L <= q-1 for every such w, with equality for some word of degree q-3 (the proof uses X^(q-3)).\n6. If q ≡ 2 mod 3, 6L <= q+1 for every such w, with equality for some word of degree q-3 (the proof uses X^(q-3) + e X^(q-5) with 3e a nonsquare).\n7. The seeds z for which the word x^(q-3) + z x^(q-4) has a nonempty radius-3 list are all of F if q ≡ 1 mod 3, and all z != 0 otherwise.\nSo the radius-3 list of every word of degree at most q-3 is exact over every such field. The maximum over these words, (q-1)/3 for q ≡ 1 mod 3, meets the boundary packing bound 3L <= q of credited #1496; for q ≡ 2 mod 3 the maximum over these words is only (q+1)/6.",
+  "novelty": "New:\n1. The closed form (1)-(3) for every finite field of characteristic other than 2 and 3 and every word of degree at most q-3, with any leading coefficient and any lower terms. Credited #1538 certified tables only at q = 17 and 19, for monic words with no lower terms; both tables are instances (its index b - 2a^2/3 is Δ/3 when c = 1).\n2. The count of #1538's omitted triples at every field, through the points of the conic x^2 + xy + y^2 = D (q - χ(-3) of them for D != 0, by a character sum), less the points with a repeated site, six points per triple.\n3. The maxima (5)-(6) with words attaining them, and the degenerate case Δ = 0.\n\nReused: #1538's list_card (the list is the set of omitted triples with given sum and second moment), normalized_card and target_coeff, imported. Not new: part 7 is the bad-seed count of open #1464 (every characteristic; earlier copy #767, closed), re-derived here in Lean from (2)-(3) for characteristic other than 2 and 3. Part 4 is classical, proved only to state (5)-(7) by q mod 3. Credited #628 (cubic centre x^3 against RS(q,2)) counts all agreement-3 lines, (q-1)(q-2)/6; the triples counted at D are exactly its lines of slope D, so (2)-(3) summed over D give #628's total (on paper). #628 has neither the per-slope count nor any list of RS[q, q-5].",
+  "limitations": "Characteristics 2 and 3 are excluded (#1464's bad-seed count also covers them), and q >= 7, since q = n + 6. Words of degree q-2 or q-1, other radii, other code dimensions and punctured domains are not treated. The relation to #628 and the identification of #1538's tables as instances are on paper. #1464's statement that its line has no correlated agreement is not covered. Part 4 is a classical fact, not a new result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1538",
+      "relationship": "Credited #1538 (another account), the dependency: reduction of the radius-3 list of X^(q-3) + a X^(q-4) + b X^(q-5) to omitted triples, with tables at q = 17, 19 only. Both tables are special cases here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+      "relationship": "Credited #628 (another account): x^3 against RS(q,2) has (q-1)(q-2)/6 agreement-3 lines when 3 != 0. Its lines of slope D are the triples counted here at D, so our counts sum to its total (on paper)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1496",
+      "relationship": "Credited #1496 (another account): at the boundary 2a + 1 = n + k, L(n - a) <= n, here 3L <= q. Our maximum meets its floor (q-1)/3 when q ≡ 1 mod 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1464",
+      "relationship": "Open #1464 (another account; its earlier copy #767 is closed): no correlated agreement on the line X^(q-3) + z X^(q-4), with q, 0 or q-1 bad seeds. Part 7 proves the bad-seed count for characteristic not 2 or 3; the rest is not covered."
+    },
+    {
+      "reference": "Lidl and Niederreiter, Finite Fields (Cambridge University Press), chapter 6, number of solutions of quadratic equations",
+      "relationship": "The count q - χ(-ab) of solutions of a x^2 + b y^2 = c != 0 is classical; proved again here for x^2 + xy + y^2 = D. Cited from memory."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact list sizes of full-length Reed-Solomon codes at radius three for every received word of degree at most q-3",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-16 the credited records and the titles and bodies of all pq-theory PRs to #2067, open and closed, were searched for conic, x^2+xy+y^2, q-5, radius three, omitted triples, #1538 and #1464; only #1538 (two fields), #1464 and #767 (one line), and #628 (the summed count, found as an equivalent form) touch it. Before the Lean proof the counts were checked in plain Python over twelve fields (including F_25, F_49, F_121, F_125, F_169) and by brute-force decoding over F_7, F_11 and F_13 with random leading coefficients and lower terms, with no mismatch; they also reproduce #1538's two tables."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-full-length-q-5-radius-three-exact-list-every-field.json",
+    "reproduce": "pnp check research/submissions/rs-full-length-q-5-radius-three-exact-list-every-field.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-1538-0c07a278d2fd-d3e9bfaf360b",
+      "use": "The statement writes out its `eligible` (the radius-3 list) and its word `target n z 0` in Mathlib terms; the old statement over these names is kept as `result_defs`. The proof applies its `list_card` (list size = number of omitted triples `candidates a b`), `normalized_card` (move to a = 0) and `target_coeff`, and reads `candidates` through its definition.",
+      "importance": "Supplies the reduction from the list to omitted triples; this record counts those triples at every field and extends the reduction to every word of degree at most q-3."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  }
+}

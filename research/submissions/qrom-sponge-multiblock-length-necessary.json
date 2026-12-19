@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 sponge multi-block preimage: the message-length term is necessary, no length-free c(q+1)^2|T|/|R| bound holds",
+  "claim": "Selected theorem SpongeLen.sponge_length_lower, stated with the exact event of the credited record qrom-sponge-multiblock-preimage (SearchDensity.sponge_preimage): the sponge state is folded over msg z from iv with one uniform random function H on R x C, and the event is that the rate output of the final absorption of last z lies in T. For any finite additive group R, zero capacity C = Unit (allowed by the credited theorem), any iv and all n, k with 2k^2 <= |R|, the zero-query program from the basis state, absorbing n zero blocks and a zero last block with target T = {iv.1}, succeeds with probability at least #{m < k : (m+1) divides (n+1)} / (2|R|). Consequences proved in the file: sponge_factorial_lower (with n+1 = k!, success at least (k/2)|T|/|R|) and no_length_free_bound (for every constant c with 2(2c+1)^2 <= |R| there is a message length n at which the zero-query success strictly exceeds c (0+1)^2 |T|/|R|), so the credited bound cannot drop its length term in favour of any bound of the form c (q+1)^2 |T|/|R|. Also proved: zeroQ_isQueryBound (the program makes 0 queries) and the counting lemma card_return_ge, a lower bound on the number of maps f : X -> X with f^[L] x0 = x0, obtained from disjoint exact-cycle-length classes.",
+  "novelty": "The credited record qrom-sponge-multiblock-preimage proves the upper bound (2q + sqrt(L))^2 |T|/|R| for messages of at most L blocks but gives no lower bound, so it was not known whether any dependence on the message length is needed at all. This result shows it is: with zero queries and a long all-zero message, the state returns to iv whenever iv lies on a cycle of the random function whose length divides the message length, and the number of such cycle lengths grows without bound along factorial lengths. The cycle-counting argument in the track's QROM vocabulary (card_return_ge and the disjoint exact-cycle-length decomposition) is new to the track.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-sponge-multiblock-preimage.json",
+      "relationship": "Credited upper bound (2q + sqrt(L))^2 |T|/|R| for the multi-block sponge preimage game; this result shows its length term cannot be removed. Its event is restated verbatim and its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited BHT tightness record; its small inverse estimate glue_inv_le is copied with credit for the Bernoulli step."
+    },
+    {
+      "reference": "https://doi.org/10.1007/3-540-46885-4_34",
+      "relationship": "Flajolet and Odlyzko, Random mapping statistics (EUROCRYPT 1989): classical statistics of cycles in random functions, the background for the cycle-length counting used here."
+    }
+  ],
+  "research_direction": "Summit T2: sponge preimage budgets -- necessity of the message-length term in the multi-block QROM sponge preimage bound.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-sponge-multiblock-preimage.json",
+        "title": "Summit T2.3: Multi-block quantum sponge preimage bound with square-root verification cost",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound whose length dependence is shown necessary here; its event is restated verbatim and specialized to zero capacity and an all-zero message.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-17."
+      }
+    ],
+    "discovery_basis": "With zero capacity the sponge on an all-zero message is the iteration of the random function on R, so the event after n+1 absorptions is that iv returns to itself. That happens when iv lies on a cycle whose length divides n+1. Counting functions with an exact cycle of each length through iv, and taking n+1 with many small divisors, gives success growing with the length while a length-free bound stays fixed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-sponge-multiblock-length-necessary.json",
+    "reproduce": "pnp check research/submissions/qrom-sponge-multiblock-length-necessary.json with the track-pinned tools (Policy v7). No dependencies. Import: VCVio.Quantum.Oracle.Model. Selected theorem SpongeLen.sponge_length_lower; also sponge_factorial_lower, no_length_free_bound, zeroQ_isQueryBound and card_return_ge. Local Lean 4.36.0 compile against VCVio@27feb655 + Mathlib: exit 0 in about 30 s, axioms propext, Classical.choice, Quot.sound only. Under the Wave 2 policy (noSelfDefsInStatement, baselineOnlyStatement) the selected theorem is stated over pinned-library constants only; the bundle definitions it uses are unfolded in its statement, and it is proved from the _core theorem of the same bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Identified that the credited multi-block sponge bound gives no lower bound on its length term, designed the zero-capacity cycle-return counterexample, proved the cycle-counting lower bound and the factorial-length corollaries, and formalized the whole result in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The extra success grows only with the number of divisors of the message length below sqrt(|R|/2), roughly log L / log log L at factorial lengths, not linearly, so whether the credited sqrt(L) term (a factor L) is tight stays open. The example needs zero capacity; for |C| >= 2 the cycle term is about k/(|R||C|), so a bound whose |T|/|R| term is length-free plus a separate capacity term is not ruled out. It is a zero-query example and says nothing about how the length term interacts with q."
+}

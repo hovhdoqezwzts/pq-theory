@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: compressed-oracle consistency projector exact frontier - trace (|Y|+1)^(|ι|-d) iff consistent, zero/one and extension dichotomy (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.checkProjector, Quantum.compressedCheckProjector and Quantum.loggedCells (VCVio de1c84d6, the prescription projector P and its compressed conjugate of ePrint 2025/2166 eq. (26) / Lemma 9.5, the recorded-answer consistency object consumed by the T1.4 reusable compressed-oracle library behind the T1.1 collision and T1.2 preimage rungs), for finite query type ι, nonempty finite answer type Y and arbitrary query logs log, log'. Contribution.t1_consistency_projector_exact_frontier proves: (1) trace (checkProjector Y log) is exactly (|Y|+1)^(|ι| - |loggedCells log|) if log is consistent and exactly 0 otherwise, so the satisfying-database subspace dimension is the free-cell count with no hidden factor; (2) the compressed conjugate has the same trace; (3) checkProjector = 0 iff log is inconsistent and = 1 iff log = []; (4) the same zero/one dichotomy for compressedCheckProjector; (5) prescriptions multiply by concatenation, checkProjector log * checkProjector log' = checkProjector (log ++ log'), and loggedCells of a concatenation is the union; (6) extension frontier: if log ⊆ log' then checkProjector log' absorbs checkProjector log, and checkProjector log' = checkProjector log iff log is already inconsistent or log' is consistent with exactly the same logged cells, so recording extra answers cuts the projector exactly when it prescribes a new cell consistently. This is the complete finite frontier of the consistency projector itself: its exact dimension, its degenerate cases, and exactly when a longer prescription changes it.",
+  "novelty": "New structural axis: the exact frontier of the pinned consistency projector itself for arbitrary prescriptions, rather than its angle to the compressed conjugate (upstream exact norm) or a specific recorded event. The trace is proved to be exactly the free-cell count (|Y|+1)^(|ι|-d) in the consistent case and 0 otherwise, via an explicit equivalence between satisfying databases and free choices on unlogged cells; the compressed conjugate shares the trace; zero and one are iff characterisations for both projectors; and the extension dichotomy shows a longer prescription changes the projector exactly when it consistently prescribes a new cell, with absorption in all cases. Searches found no credited slug, bricks card or PR title on the trace, dimension, zero/one or extension frontier of checkProjector/compressedCheckProjector.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.checkProjector_eq_zero_of_not_consistent, checkProjector_ne_zero, checkProjector_nil, compressedCheckProjector_eq_zero_of_not_consistent, and the exact angle l2_opNorm_compressedCheckProjector_sub_sq (VCVio de1c84d6).",
+      "relationship": "Upstream gives one-sided zero/nonzero/nil facts and the exact distance between P and its compressed conjugate. It does not state the trace/free-cell dimension, the iff zero/one characterisations for both projectors, concatenation multiplicativity as a frontier package, or the extension dichotomy proved here."
+    },
+    {
+      "reference": "Credited brick pr-572 (FreezeRead.qrom_freeze_classical_transcript): partial decompression of a classical QROM transcript, using loggedCells log ⊆ S.",
+      "relationship": "An intertwining theorem for freezing recorded addresses. It uses loggedCells as a hypothesis set but does not determine the consistency projector's trace, degenerate cases, or when extending a prescription changes it."
+    },
+    {
+      "reference": "Open PR #1802 / closed PR #1416 truncated compressed-oracle dimension exactly |X||Y| sum_{k<=t} C(|X|,k)|Y|^k saturating at t=|X|; open PR #1878 truncated oracle equals compressed oracle iff |X| <= t.",
+      "relationship": "Dimension/threshold results for the size-truncation projector. Here the projector is the prescription/consistency projector for an arbitrary query log, with dimension (|Y|+1)^(|ι|-d) governed by distinct logged cells and consistency, a different quantity and dichotomy."
+    },
+    {
+      "reference": "Closed PR #1181 semi-classical QROM oracle projector algebra and exact query-magnitude frontier.",
+      "relationship": "Projector algebra for semi-classical query magnitude. It does not concern the pinned checkProjector/compressedCheckProjector, recorded-answer prescriptions, or their trace/extension frontier."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact frontier of the eq. (26) consistency projector.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 483 credited research-branch submission slugs and 483 artifact files, 2044 open+closed PR titles, and the live bricks index (482 pq-theory bricks) for checkProjector, compressedCheckProjector, loggedCells, consistency projector, prescription and query-log terms: checkProjector/compressedCheckProjector/consistency-projector 0 matches everywhere; loggedCells only the credited freeze-transcript brick pr-572; projector titles only the semi-classical #1181. Proved from the pinned diagonal definition via the satisfying-database/free-cell equivalence, trace cyclicity under compressAll, diagonal concatenation, and a trace-and-absorption extension argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-consistency-projector-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.Consistency] (pinned VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, byte-identical local checkout; target module built with lake build): timeout 180 lake env lean --trust=0 on the artifact source with that import exits 0; #print axioms Contribution.t1_consistency_projector_exact_frontier gives [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact consistency-projector frontier over the pinned Quantum.checkProjector/compressedCheckProjector/loggedCells declarations (trace dichotomy, compressed trace, zero/one iffs, concatenation, extension dichotomy), and wrote the complete Lean proof with local kernel verification."
+  },
+  "limitations": "Finite query/answer types and nonempty answers; the empty-answer degenerate case is excluded. The result characterises the consistency projector itself (trace/dimension, degenerate cases, extension behaviour); it does not reprove the Lemma 9.5 angle bound, the commutator bound, or the T1.1/T1.2 collision/preimage bounds that consume recorded-answer consistency, and the equality dichotomy is stated for extensions log ⊆ log' rather than arbitrary pairs of prescriptions."
+}

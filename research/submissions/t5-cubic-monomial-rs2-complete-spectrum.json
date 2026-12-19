@@ -1,0 +1,27 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: cubic monomial x^3 vs RS(q,2) exact q mod 3 trichotomy and list-size laws listSizeAt(2)=q-1, 6*listSizeAt(3)=(q-1)(q-2) (formal)",
+  "claim": "Over every finite field F_q of characteristic != 2, 3, consider the cubic monomial centre x^3 against RS(F_q, 2) (lines a + b*x). CubicCentreRS2.result proves in pure Lean 4.36.0 with zero imports: (1) Universal hard ceiling: every line (a, b) has agree(a, b) <= 3, hence listSizeAt(t) = 0 for all t >= 4. (2) Origin lines (a = 0, b != 0): agree(0, b) = 3 iff isSquare(b), and agree(0, b) = 1 otherwise. (3) Constant lines (b = 0) exact q mod 3 trichotomy: agree(0, 0) = 1; if F_q has no primitive cube root of unity (q = 2 mod 3), agree(a, 0) = 1 for every a in F_q; if F_q has a primitive cube root of unity w != 1 (q = 1 mod 3), agree(c^3, 0) = 3 for every c != 0 and agree(a, 0) = 0 for every non-cube a. (4) Exact q^2-codeword list-size laws: listSizeAt(2) = q - 1 (uniquely the q - 1 nonzero tangent lines) and 6*listSizeAt(3) = (q - 1)*(q - 2) (exact count of unordered zero-sum distinct triples in F_q).",
+  "novelty": "Derives exact closed-form list-size formulas listSizeAt(2) = q - 1 and 6*listSizeAt(3) = (q - 1)*(q - 2) together with the full q mod 3 constant-line trichotomy for the degree-3 monomial centre x^3 against RS(F_q, 2) uniformly over EVERY finite field of characteristic != 2, 3 (generalizing fixed-field monomial calculations to an infinite two-parameter family of fields).",
+  "prior_art": [],
+  "research_direction": "Summit T5.2/T5.4 exact RS(F_q, 2) agreement spectrum and zero-sum triple list-size laws for the cubic monomial x^3.",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "The algebraic factorization x^3 - (secantA(u, v) + secantB(u, v)*x) = (x - u)*(x - v)*(x + u + v) forces every line with >= 2 roots to be a secant with third root -(u + v), bijecting agreement-2 lines to nonzero tangents u in F_q^* and 6-to-1 mapping valid ordered pairs (u, v) onto agreement-3 lines.",
+    "sources": []
+  },
+  "attribution": {
+    "contributions": "Formalized and machine-checked CubicCentreRS2.result in pure Lean 4.36.0 with zero imports and clean standard axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA084a1B97D21d6Ab43BA60e60A484005C5376A60"
+  },
+  "limitations": "Assumes characteristic != 2, 3 and dimension k = 2. Characteristics 2 and 3, higher-degree monomials x^d, and RS(F_q, k) for k >= 3 remain for future work.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cubic-monomial-rs2-complete-spectrum.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit CubicCentreRS2.result (imports: none; axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

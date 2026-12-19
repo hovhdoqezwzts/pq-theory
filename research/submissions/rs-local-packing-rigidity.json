@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Universal rigidity of local linear batching at a single Reed-Solomon proximity threshold",
+  "claim": "Let D have n points in F, 0<k<a<=n, Q=|F|^m. Suppose Q binom(a-1,k)>binom(n-1,k), OR Q(a-1)^2>(n-1)((a-1)+(Q-1)(k-1)). At each point x independently choose a linear encoder L_x from m symbols to an arbitrary output family. For EVERY received array, joint agreement on at least a sites with degree-<k polynomials is equivalent before and after encoding iff all L_x on D are one and the same injection. Neither the fitting polynomials nor the agreeing sites are required to be related across the test.",
+  "novelty": "Only one Boolean proximity decision is preserved, not the distance, exact code membership or any specific support. Yet this forces a fixed lossless encoder even in the list regime. For example n=64,k=16,a=32 over F_67 lies at the rate-based Johnson radius: already for m=1 the second test is 64387>64323. The proof isolates any prescribed a-set by filling the complement one site at a time. If every symbol creates another fit, its punctured witnesses violate either subset packing or the second moment bound. Applying isolation first to inputs and then to encoded words forces injectivity and then constancy via nodal polynomials.",
+  "prior_art": [
+    {
+      "reference": "Classical Johnson bound for list decoding",
+      "relationship": "Uses the incidence second moment on a punctured domain to force an unused output, rather than merely limiting list size."
+    },
+    {
+      "reference": "pq-theory rs-johnson-correlated-agreement and #143",
+      "relationship": "Exceptional challenge counts differ from classifying all coordinate-dependent maps preserving a single global correlated-agreement predicate."
+    }
+  ],
+  "research_direction": "Summit T5: lossless correlated agreement beyond unique decoding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combine forbidden-symbol packing with support isolation and polynomial interpolation rigidity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-local-packing-rigidity.json",
+    "reproduce": "Replay PackingRigidity.universal under Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the classification."
+  },
+  "limitations": "Sufficient parameter margins. Not a probability bound for a random lossy projection or an interactive protocol."
+}

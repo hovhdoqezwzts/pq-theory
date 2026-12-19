@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: the leakage-priced healing cap of #1671 is met iff n + |S| <= c: exact attainment frontier for n+1 fresh blocks, leaked fibre 2 <= |S| < c",
+  "claim": "Theorem LeakAttain.result (Lean 4.36.0, imports Mathlib only, no dependencies), over the sponge state SpongeState Dg E C = (Dg x E) x C with its XOR absorb (the shape of the EthLib SpongeState/absorb vocabulary of #1671; EthLib is no longer pinned on pq-theory, so the bundle restates the state, rateXor and absorb over Mathlib's LawfulXor, and the theorem statement, which may use core and Mathlib declarations only, writes the state as (Dg x E) x C and binds run P x n a, the run of fresh blocks a from x, by equality to the left fold (List.ofFn a).foldl (fun s b => P ((s.1.1 ^^^ b.1, s.1.2 ^^^ b.2), s.2)) x, which equals LeakAttain.run by lemma run_eq_foldl; result_core states the same result with the named definitions), in the reseeding-under-leakage model of credited #1671: public permutation P of the states, known compromised state x, n+1 fresh blocks a absorbed as x := P(absorb x a_i), prescribed next rate block v, leaked fibre S of final capacities (#1671's label fibre); r = |Dg x E|, c = |C|. Fibre count F = #{a : Fin (n+1) -> Dg x E | (run P x (n+1) a).1 = v and (run P x (n+1) a).2 in S}; #1671 proves F <= min(r^(n+1), |S| r^n). (1) Rigidity: for every P, x, S, n, v with 2 <= |S| < c (genuine leakage), if F = |S| r^n then n + |S| <= c. (2) Attainment: for every n and 2 <= m <= r with m < c and n + m <= c there are P, x, S with |S| = m and v such that F = m r^n. So for 2 <= m <= r, m < c, the guessing ratio m/r of #1671 is attained after n+1 fresh blocks exactly when n <= c - m: each fresh block beyond c - m strictly lowers the worst case below m/r, while up to c - m blocks the leaked adversary keeps the full ratio. Proof of (1): equality turns #1671's (prefix, final capacity) injection into a bijection, which pulls the whole target set {v} x S back into one capacity row; downward induction then puts all prefixes of each length j <= n into one row k_j, with P mapping row k_j onto row k_(j+1); since P(row k_n) meets two capacities of S it is not a row, so k_n differs from every earlier k_j, the rows k_1..k_n are pairwise distinct (equal rows propagate forward to k_n) and none lies in S. Proof of (2): a capacity cycle k_0 -> k_1 -> ... -> k_n -> k_0 followed by the transposition (rho_i, g_j) <-> (rho_j, g_i) of an m x m rate/capacity grid whose first row is the start row k_0, with S the grid capacities and v = rho_0.",
+  "novelty": "New argument (row rigidity): meeting the cap forces P to carry a simple chain of n full capacity rows onto one another, ending in a row whose image covers the leaked target column, so n + |S| distinct capacities are needed; a grid transposition through the start row shows this count is exact. #1671's limitations state that sharpness of its m/r cap under leakage is not claimed; this record decides it exactly for every block count n and fibre size m >= 2: attained iff n + m <= c (given m <= r). The count is tight only because the start row may itself be a leaked capacity: the construction puts it in S. It is not an installment of #1671 (whose theorem is the upper bound and a pigeonhole floor) and does not restate either; the equality analysis and the construction are new. The S = C face (no leakage) is excluded from the statement: credited #1629 covers it. Searched open pq-theory PRs for 'reseeding leakage', 'capacity leakage sharp', 'reseed healing', 'healing cap attained', 'leakage', 'reseed': none on this question.",
+  "limitations": "Worst case over the public permutation, as in #1671 and #1125; nothing is claimed for Keccak-f[1600]. Only the equality case is decided: when n + |S| > c the exact maximal fibre is not determined. |S| = c (no leakage) excluded; see #1629. Fibres with |S| = 1 are excluded (there the cap r^n is attained for every c >= 1, e.g. by a row-preserving permutation; not formalized). For |S| > r the cap is r^(n+1) and part (1) is vacuous; the regime of interest is 2 <= |S| <= r. Fresh blocks uniform and unknown, compromised state known exactly, one leakage of the final capacity; per-round leakage, faulted absorbs and quantum queries are not priced. Counts are exact fibre sizes, not a probability-space construction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1671",
+      "relationship": "Credited leakage-priced healing cap F <= min(r^(n+1), m r^n) over the same SpongeState/absorb vocabulary (EthLib's, restated here over Mathlib because EthLib is no longer pinned on pq-theory); its limitations leave sharpness open. This record decides exactly when the cap is met; it reuses the (prefix, final capacity) injection idea only to read off surjectivity in the equality case and does not restate or reprove the cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Credited reseed-healing frontier without leakage (cap min(r^(s+1), c r^s), attained at one block). This record works only with proper leaked fibres S (|S| < c)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1629",
+      "relationship": "Credited (same author): without leakage (S = C), two or more fresh blocks never meet #1125's cap. That face is excluded here (|S| < c); this record handles proper leaked fibres with a different whole-row chain argument and adds the matching construction."
+    }
+  ],
+  "research_direction": "T2.5 sponge security after state compromise: exact attainment of the leakage-priced healing cap",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Asking when #1671's injection (prefix, final capacity) -> prefixes x S can be onto: onto-ness pins every prefix to one capacity row, which turns the question into counting distinct rows of a forced chain."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/reseed-leakage-cap-attainment-frontier.json",
+    "reproduce": "Run pnp check research/submissions/reseed-leakage-cap-attainment-frontier.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: LeakAttain.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the row-rigidity characterization and the grid-transposition construction and proved cap_pullback, all_rows, rigidity, attain and LeakAttain.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: curve MCA error exact frontier: vanishes iff k=0, radius<0 or code top, else >= 1/|F| (formal)",
+  "claim": "For the pinned ArkLib mcaError (univariatePowersGenerator F k) MC delta at ArkLib@08dd9464, over any finite field F with a sampler, any finite coordinate type, any F-module alphabet A and any module code MC: (1) the error is exactly 0 if and only if k = 0, or delta < 0, or MC = top; (2) outside those three degenerate regimes (k >= 1, delta >= 0, MC != top) the error is at least the uniform challenge weight (Fintype.card F : ENNReal)^-1 and at most 1, so no value in the open interval (0, 1/|F|) occurs; (3) the weight is attained exactly: for every w not in MC, the two-row family U 0 = w, U 1 = -w, U j = 0 otherwise has MCA event exactly the single challenge gamma = 1, hence probability exactly (Fintype.card F : ENNReal)^-1.",
+  "novelty": "mcaError (univariatePowersGenerator F k) is the curve mutual-correlated-agreement error bounded by the enrolled Wave 2 T5 milestones gg25-subspace-design-curve-mca, lxyyz26-frs-curve-mca and lxyyz26-um-curve-mca. Upstream ArkLib@08dd9464 proves monotonicity in the radius, the bound by 1, the step-function dependence on floor(delta*n), vanishing for the top code and for k = 0, but no converse: it does not state that these are the only vanishing regimes, nor that the error is positive for every proper code at every nonnegative radius, nor any quantization gap. This result closes the exact frontier: vanishing is an if-and-only-if over the three degenerate regimes, every proper module code (in particular every proper subspace-design, folded-RS or multiplicity code in the milestone families) has curve MCA error at least one uniform challenge weight at every delta >= 0, and the explicit two-row witness shows the weight 1/|F| is the exact event probability of a concrete family, so the milestone upper bounds are never vacuous for trivial reasons outside the degenerate regimes.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean (mcaError, univariatePowersGenerator, IsMCA, mcaError_mono, mcaError_le_one, mcaError_eq_of_floor_eq, mcaError_top_eq_zero in AffineGenerator.lean, mcaError_zeroPowers_eq_zero in PolynomialGenerator.lean)",
+      "relationship": "Pinned definitions under study and upstream one-way facts. This result adds the converse vanishing characterization, the positivity/quantization frontier for proper codes, and the exact two-row witness event, none of which upstream states."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory Wave 2 milestones gg25-subspace-design-curve-mca (2500), lxyyz26-frs-curve-mca (2500), lxyyz26-um-curve-mca (2800)",
+      "relationship": "Enrolled summit upper bounds on this same curve MCA error for subspace-design, folded Reed-Solomon and univariate-multiplicity codes. This result does not prove those bounds; it characterizes exactly where the error they bound vanishes and shows it is at least 1/|F| for every proper code at nonnegative radius."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2215 (foldingMcaError exact frontier) and PR #2164 (affine/scalar MCA error exact frontier), both open",
+      "relationship": "Sibling exact-frontier results for the CWYZ26 folding error and the affine/scalar combiner errors. Different error functions and generators; neither states the vanishing iff or witness weight for the univariate-powers curve generator."
+    },
+    {
+      "reference": "GG25 / LXYYZ26 curve mutual correlated agreement as formalized in ArkLib ProximityGap.CurveDecoding and CapacityBounds.SubspaceDesign",
+      "relationship": "Source of the curve MCA notion. The exact zero/positive frontier of the formalized error is not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 curve MCA error exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-19: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning univariatePowersGenerator, 0 for curve MCA frontier, 0 for mcaError positivity and 0 for powers generator frontier across open, closed and merged; among 1020 research-branch paths the curve/mca slugs are Reed-Solomon curve seed-count results about different functions, with no mca-error-frontier slug. Read the pinned ArkLib ProximityGenerator.Basic definitions and upstream mcaError lemmas to confirm the converse vanishing and quantization statements are absent upstream. All 12 enrolled pq-theory milestones were occupied or refuted by open claims at scout time, so this frontier of the milestone error function was selected as the clean on-ladder target."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-curve-mca-error-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-curve-mca-error-exact-frontier.json --lean. Locally verified with Lean 4.36.0 against ArkLib@08dd9464 and Mathlib@fc4f59e5; standard axioms only (propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Scouted all 12 enrolled pq-theory milestones (all occupied or refuted), selected the curve MCA error frontier from the Wave 2 T5 milestone families after four-layer collision checks, stated the vanishing iff, quantization gap and exact two-row witness over the pinned ArkLib definitions, and proved it in Lean 4.36.0."
+  },
+  "limitations": "The exact value of the error inside the positive regime is not classified; the witness family attains exactly one challenge weight, but the worst-case error over all families can be larger. The result is about the formalized worst-case error only and does not prove any of the GG25/LXYYZ26 milestone upper bounds."
+}

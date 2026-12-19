@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "T1 Q2: variable-length framing refutes both Wave 2 QROM and QRPM duplex state-restoration bounds",
+  "claim": "Framing.not_q2_duplex_state_restoration_targets simultaneously proves the negation of both enrolled Wave 2 Q2 state-restoration targets at universes (0,0): (1) qrom-duplex-state-restoration (Quantum.q2_duplex_state_restoration_qrom_target, 42eef4e7) and (2) qrpm-duplex-state-restoration (Quantum.q2_duplex_state_restoration_target, 1b3a9f14), ruling out both proposed polymorphic theorems. For each n >= 10, a single five-group DuplexGrindingProtocol with rate ZMod 2, capacity (ZMod n)^4, absorbMax = 4n, and absorbGroup _ _ m _ = (List.replicate m.val 1, 1) satisfies per-context injectivity and IsRBREscapeBounded (1 / n^4) using a four-digit shift-register context. Because DuplexGrindingProtocol omits GroupShapeDetermined, seed, extra blocks, and starts all iterate step(x) = (pi(1, x)).2. A (4n+6)-query classical basis walk (via classicalQuery in QROM or permForwardQuery in QRPM) learns x = step^[4n+6](0) and chooses five group lengths encoding x and padding the sum to 4n, achieving advantage 1 for every function and every permutation while both qromStateRestorationError and stateRestorationError (including cm26SimError(2*n^4, 48n+24) = O(1/n)) stay strictly below 1 for sufficiently large n.",
+  "novelty": "VCVio's DuplexSplitDatabase.lean notes that omitting GroupShapeDetermined breaks prefix uniqueness (Lemma D Claim 2), without settling whether the end-to-end state-restoration inequalities still hold. This unified counterexample turns ambiguous group-boundary framing into an explicit (4n+6)-query attack achieving probability 1 against both the forward-only QROM bound and the two-sided QRPM bound (including CM26 simulation slack) for arbitrary universal constants (c_1, c_2, c_3) > 0, using only baseline constants in the public statement.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655, VCVio/Quantum/Oracle/Permutation/DuplexStateRestoration.lean; pq-theory Wave 2 qrom-duplex-state-restoration (42eef4e7) and qrpm-duplex-state-restoration (1b3a9f14)",
+      "relationship": "Defines DuplexGrindingProtocol, permForwardQuery, and both QROM/QRPM state-restoration experiments and error bounds refuted here."
+    },
+    {
+      "reference": "VCVio@27feb655, VCVio/Quantum/Oracle/Permutation/DuplexSplitDatabase.lean, GroupShapeDetermined, lines 515-536",
+      "relationship": "Identifies that prefix uniqueness fails without GroupShapeDetermined. We extend that observation to refute both end-to-end QROM and QRPM security targets."
+    },
+    {
+      "reference": "VCVio@27feb655, VCVio/Quantum/Oracle/Classical.lean, Model.lean, and Permutation/Model.lean",
+      "relationship": "Provides classicalQuery, sampledEvalDistMap_2, and permutationRuntime semantics used to compute advantage = 1 in both models."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/704",
+      "relationship": "Studies step-tagged injective padding; here distinct transcripts share the same flattened call sequence under the weaker per-context injection required by DuplexGrindingProtocol."
+    }
+  ],
+  "research_direction": "T1 Wave 2 Q2: test transcript-framing assumptions required for QROM and QRPM duplex state restoration.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the missing GroupShapeDetermined hypothesis in DuplexGrindingProtocol via a 5-group shift-register-and-padding protocol family evaluated against both QROM and QRPM semantics and verified against pinned VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/q2-duplex-state-restoration-framing-refutation.json",
+    "reproduce": "Run pnp check research/submissions/q2-duplex-state-restoration-framing-refutation.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing GroupShapeDetermined hypothesis and variable-length replay counterexample across QROM and QRPM, designed the five-group shift-register protocol and basis walks, and formalized and verified the unified Lean 4 proof."
+  },
+  "limitations": "Formal refutation at universes (0,0) of both unguarded Wave 2 targets, not a proof of the positive milestone hashes. Does not prove sufficiency of GroupShapeDetermined and does not attack leanVM with fixed transcript framing or any deployed hash/signature scheme."
+}

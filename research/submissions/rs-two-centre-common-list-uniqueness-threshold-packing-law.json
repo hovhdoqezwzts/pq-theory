@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Common Reed-Solomon lists of two centres at distance twice the radius: exact uniqueness threshold and packing law",
+  "claim": "The exact law for the common list of two Reed-Solomon centres at Hamming distance twice the radius. For every field, domain, dimension and radius, with no hypothesis on the characteristic, the field size or the length: common decoding of the two words is unique exactly when twice the radius plus the dimension is at most the length; one step past that threshold the list holds at most two codewords and two are attained over every field; and the list always embeds in a binary constant-weight packing, which bounds its size in the regime of (5). This generalises credited #1626, whose caps hold on the line n = 3*(k-1), for every degree cap and radius, and follow from (5) by arithmetic.\nSetting. F is any field, D a set of n distinct points of F, and the code of dimension k the evaluations on D of the polynomials of natural degree below k, with 1 <= k <= n. Two words w1, w2 : F -> F differ on exactly 2*rho points of D, their disagreement set E, and the common list is the codewords within Hamming radius rho of both. The statement writes each disagreement set as a Mathlib filter of D and names Mathlib constants only. RsTwoBall.rs_common_list_two_centres proves:\n(1) Pointwise dichotomy, with no further hypothesis. Every member agrees with w1 outside E and takes at each point of E the value of exactly one of the two words; its disagreement set with w1 lies in E, has exactly rho points, and its complement in E is that member's disagreement set with w2. A member is determined by one half of E.\n(2) The halves of two distinct members differ in at least n - k + 1 points, the minimum distance: their difference is a nonzero codeword supported on the symmetric difference of the halves. So the halves form a binary constant-weight packing.\n(3) At most one member when 2*rho + k <= n, and (4) at most two at the boundary 2*rho + k = n + 1.\n(5) Packing bound: with e the rounded-up half of n - k + 1 (pinned by n + 1 <= k + 2*e and 2*e + k <= n + 2), the list size L obeys L * (2*e - rho) <= 2*e and L <= 2*e / (2*e - rho) when rho < 2*e.\n(6) Sharpness: whenever n + 1 <= 2*rho + k, 2*rho <= n and rho >= 1, for every field and domain there are two received words at distance exactly 2*rho and two distinct codewords of degree below k within radius rho of both. With (3) uniqueness therefore holds exactly when 2*rho + k <= n, and with (4) the cap of two at the boundary is exact.\n#1626 recovered: on its line n = 3*d with degree cap d, that is k = d + 1, the hypotheses on e force e = d, and (5) gives L <= 2*d / (2*d - rho) for every radius, hence L <= 4, and L <= 3 for odd d. #1626's cap of four is therefore arithmetic from (5), at every point of that line.\nRung: the ladder's T5.2 beyond-Johnson list-size bound. The radii covered pass the Johnson radius n - sqrt(n*(k-1)) only at high rate: at n = 6, k = 3 radius 3 exceeds the Johnson radius of about 2.54, while at n = 100, k = 3 the threshold sits at radius 48 against about 85.9.",
+  "novelty": "New here, and in no credited record of this track:\n1. The pointwise dichotomy (1), with no hypothesis at all, and the injection of the common list into the rho-subsets of E.\n2. The reduction of the two-centre common list to a binary constant-weight packing (2), which turns the code's minimum distance into a pairwise-distance constraint on rho-subsets and is what makes every parameter reachable.\n3. The uniqueness threshold (3) with its sharpness (6) at every radius past it, and the exact cap of two at the boundary (4).\n4. The list-size bound (5) for two centres, and the derivation of credited #1626's caps of four, and three for odd degree cap, from it by arithmetic at every point of the line n = 3*(k-1).\nReused, or proved again rather than discovered. The double count with Cauchy-Schwarz behind (5) is the classical Johnson-Plotkin bound for constant-weight codes, reproved here over the natural numbers. Our constant_weight_packing is not new: part (1) of the closed, unjudged #1404 already states that frontier for an arbitrary indexed family of blocks, which subsumes it, and its part (4) is the one-centre Reed-Solomon form; the closed, unjudged #1898 states a Plotkin frontier for binary agreement which, applied to the half-indicators, rearranges to exactly (5). What neither has is the reduction that produces the halves. Credited #22 holds the same inequality internally in its Bassalygo-Elias bound. None of #1626's proof is used and it is not a dependency. Part (2) uses Mathlib's polynomial root bound and (6) Mathlib's Lagrange.nodal. All four lemmas are exported and reachable from the selected theorem.",
+  "limitations": "The two words are at distance exactly twice the common radius and the two radii are equal; nothing is claimed for an odd distance, another distance, or two different radii. Clause (5) is guarded by rho < 2*e, so for rho >= 2*e the law states no list-size bound at all. That regime is reachable only when the dimension exceeds half the length, and there the list can be much larger: at n = 4, k = 3, rho = 2 an exhaustive search in plain Python found a maximum of six over GF(5) and GF(7), which is every 2-subset of the disagreement set. The injection of (1) bounds the list by the number of rho-subsets of E, but that bound is not stated as a conclusion, and neither is finiteness of the whole list. Where (5) does apply it is an upper bound: attainment is proved only through (6), which gives two common decoders at every radius past the threshold and, with (4), exactly two at the boundary. At length six, dimension three and radius three (5) gives four, which #1626 reports as attained over GF(8), while an exhaustive search over GF(7) found a true maximum of three, so it is not tight everywhere. #1626's sharper cap of three in characteristic other than two is a characteristic-dependent refinement that this characteristic-free law does not contain. The code is the plain Reed-Solomon code on distinct points: generalized Reed-Solomon multipliers, folded or interleaved codes, and proximity-gap or correlated-agreement statements are not covered.",
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement, here the exact list size for balls around received words on the T5.2 list-size rung.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1626",
+      "relationship": "Credited. Proves the same question on the line n = 3*(k-1), that is length exactly three times the degree cap, for every degree cap and every radius, with a cap of four and of three in characteristic other than two, attained at length six, dimension three, radius three. This record proves the dichotomy and the caps for every length, dimension and radius with no characteristic hypothesis, and its clause (5) yields #1626's cap of four by arithmetic at every point of that line; it does not contain the odd-characteristic refinement. None of its proof is used and it is not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1404",
+      "relationship": "Closed and unjudged. Its part (1) states the constant-weight frontier for an arbitrary indexed family of blocks with bounded pairwise intersections, which subsumes the constant_weight_packing lemma proved again here; its part (4) is the one-centre Reed-Solomon list form. Neither part reduces a two-centre common list to such a family, which is the step this record contributes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1898",
+      "relationship": "Closed and unjudged. States a Plotkin frontier for binary agreement incidence, m*N <= 2*N + 2*(m-1)*t under pairwise agreement at most t. Applied to the half-indicators of clause (1), of length 2*rho and pairwise agreement at most 2*rho - 2*e, it rearranges to exactly clause (5); what it does not have is the reduction that produces those halves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/22",
+      "relationship": "Credited. Holds combinatorial Johnson-type list bounds for Reed-Solomon codes, including the Bassalygo-Elias bound, for one received word. It does not treat the intersection of two balls or the halves of a disagreement set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Credited, the T5.1 Johnson-regime correlated-agreement bound that the T5.2 list-size rung sits beside. It bounds agreement with one centre over a family of words; the present law is about two centres and one word pair."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-centre-common-list-uniqueness-threshold-packing-law.json",
+    "reproduce": "pnp check research/submissions/rs-two-centre-common-list-uniqueness-threshold-packing-law.json --lean"
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.1962.1057714",
+        "title": "A new upper bound for error-correcting codes",
+        "authors": [
+          "Selmer M. Johnson"
+        ],
+        "relationship": "Source of the double-counting bound for constant-weight codes that part (5) proves again over the natural numbers and applies to the halves of the disagreement set.",
+        "priority_evidence": "IRE Transactions on Information Theory 8 (1962) 203-207."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.1960.1057584",
+        "title": "Binary codes capable of correcting spurious insertions and deletions of ones",
+        "authors": [
+          "Morris Plotkin"
+        ],
+        "relationship": "Source of the elementary pairwise-distance counting that the packing bound of part (5) specialises; the two-centre reduction that makes it applicable is new here.",
+        "priority_evidence": "IRE Transactions on Information Theory 6 (1960) 445-450."
+      }
+    ],
+    "discovery_basis": "Searched the titles and bodies of all 1,905 pull requests of this track, open, closed and merged, and the titles, claims and limitations of all 474 credited records, for two centres, common list, common ball, common radius, both balls, midpoint, twice the radius, constant weight, symmetric difference and #1626. Only #1626 states the question, on the line n = 3*(k-1); the closed #1404 and #1898, a Plotkin frontier for binary agreement incidence, state packing inequalities for one centre. Before any Lean was written, all six parts were checked exhaustively in plain Python over the prime fields of order 2 to 13, for every length up to seven and every dimension and radius (196 parameter points): no counterexample to the dichotomy, the minimum-distance packing or the bound; the list of size one exactly in the unique regime and of size at least two at every radius past it; and the bound not attained at length six, dimension three and radius three over GF(7)."
+  },
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the paper proof, the numerical checks in plain Python and the Lean formalization. The constant-weight packing inequality follows Johnson (1962) and Plotkin (1960); the polynomial root bound and the nodal polynomial are Mathlib's."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3: on every evaluation set, non-degenerate degree-(k+1) RS lines have >= min(p,(k+1)(n-k-1)+1)-1 bad seeds; Dias da Silva-Hamidoune floor (formal)",
+  "claim": "Theorem EveryDomain.result (Lean 4.36.0, Mathlib only, no dependency), Summit T5.3 and T5.4; the statement names Mathlib notions only, its definitions written out by let. F is any finite field of prime characteristic p, D any subset of F with n = |D| >= m = k+1, and RS(D,k) the polynomials of degree below k. A seed t of the line u + t v is bad if u + t v agrees with a codeword on m points of D. Let Σ be the set of sums of m distinct points of D. For all u, v of degree at most m whose coefficient pairs (u_m, u_k) and (v_m, v_k) are not proportional:\n1. a word f of degree at most m agrees with a codeword on m points of D iff f_k + f_m σ = 0 for some σ in Σ;\n2. the number of bad seeds equals the number of σ in Σ off the pole v_k + v_m σ = 0 (by part 1 the bad seeds are t = -(u_k + u_m σ)/(v_k + v_m σ));\n3. no seed reaches agreement m+1, and 4. u and v have no correlated agreement on any m points;\n5. Dias da Silva-Hamidoune on D: at least min(p, h(n-h)+1) sums of h distinct points, for every h <= n (the lemma `ddsh` proves this in every field of characteristic p);\n6. so the line has at least min(p, m(n-m)+1) - 1 bad seeds, and 7. at least min(p, m(n-m)+1) when deg v <= k;\n8. if |F| = p <= m(n-m)+1 and deg v <= k, every seed is bad;\n9. the floor is attained: on {0, ..., n-1} in ZMod p (m <= n <= p) the line X^m + t X^k has exactly min(p, m(n-m)+1) bad seeds.\nFor T5 this means that near capacity (agreement k+1) a correlated-agreement bound over a prime field must allow at least min(p, (k+1)(n-k-1)+1) - 1 exceptional seeds for such lines on every evaluation set, not only on the full field or one progression.",
+  "novelty": "New:\n1. The floor (5)-(8) on every evaluation set of every finite field of characteristic p. No credited record bounds bad seeds from below on an arbitrary domain; #1362's limitations say that no minimum bad-seed count over domains is claimed.\n2. The law (1)-(2) for every non-proportional pair of degree at most k+1: the bad seeds are one Möbius image of Σ, less at most one pole. This extends #1362 part 5 (the line x^(k+1) + t x^k) over finite fields of prime characteristic.\n3. Lean proofs, not in Mathlib, ArkLib or any credited record, of the Alon-Nathanson-Ruzsa coefficient identity (`coeff_key`), the case of their theorem used here (`anr`: the restricted h-fold sumset of D is large when D contains h sets of distinct sizes) and Dias da Silva-Hamidoune (`ddsh`), built on Mathlib's Combinatorial Nullstellensatz; reusable for other restricted-sum counts.\n\nNot new: the two theorems of item 3 are classical (1994, 1996); this is their formalization, not their discovery. Part 8 on the full field of a prime order is #722's statement that all seeds are bad; part 9 is the count of open #1468 (closed copy #791), here a consequence of (5). ArkLib's KKH26 template `sumSet_card_div_le_epsCa` gives, for x^(k+1) and x^k on any domain, at least as many bad seeds as sums (the inclusion half of part 2 for that line), without the floor.",
+  "limitations": "The floor is in terms of the characteristic p, not |F|: over a field of order p^r with r >= 2 it is at most p and is not shown sharp there. Attainment is shown only on {0, ..., n-1} in ZMod p for X^(k+1) + t X^k. Only agreement k+1 and only lines with non-proportional top coefficient pairs are treated; proportional pairs are a different, degenerate case. The T5 reading of the floor as a lower bound on the exceptional seeds of correlated-agreement theorems is a remark, not a formal statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1362",
+      "relationship": "Credited #1362 (another account): bad seeds of x^(k+1) + t x^k on every domain are minus the (k+1)-subset sums (its part 5), with no minimum count over domains. Parts 1-2 here extend it to every non-degenerate line over finite fields of characteristic p; parts 5-8 add the floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Credited #722 (another account): on the full field every seed of x^(k+1) + t x^k is bad. For fields of prime order this is the case D = F of part 8."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1468",
+      "relationship": "Open #1468 (another account; closed copy #791): exactly min(p, (k+1)(n-k-1)+1) bad seeds on the progression {0, ..., n-1} of ZMod p. Part 9 proves this count from the floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/752",
+      "relationship": "Credited #752 (another account): the multiplicative analogue on geometric progressions, line x^k + t/x. Not covered here."
+    },
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26.lean, sumSet_card_div_le_epsCa (Krachun, Kazanin, Haböck, ePrint 2026/782)",
+      "relationship": "Each sum of a k̂-subset gives a bad seed of (x^(k̂d), x^((k̂-1)d)); with d = 1 this is the inclusion half of part 2 for x^(k+1) + t x^k. Its sumset floor (KKH26 Lemma 1) is for power-of-two subgroups with q > h^(h/2); no exact count, general line or floor on every domain."
+    },
+    {
+      "reference": "J. A. Dias da Silva and Y. O. Hamidoune, Cyclic spaces for Grassmann derivatives and additive theory, Bull. London Math. Soc. 26 (1994) 140-146",
+      "relationship": "The restricted h-fold sumset bound min(p, h|A| - h^2 + 1) in ZMod p, formalized here (part 5, lemma ddsh) by another proof. Cited from memory."
+    },
+    {
+      "reference": "N. Alon, M. B. Nathanson and I. Z. Ruzsa, The polynomial method and restricted sums of congruence classes, J. Number Theory 56 (1996) 404-417",
+      "relationship": "The coefficient identity (formalized here as coeff_key) and the theorem for sets of distinct sizes, whose case for subsets of one set is formalized as anr and used to prove the bound. Cited from memory."
+    }
+  ],
+  "research_direction": "Summit T5.3: lower bounds on the exceptional seeds of Reed-Solomon line batching on every evaluation domain over prime fields",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-16 the titles and bodies of all pq-theory PRs to #2077 (every state) and all credited records were searched for Erdős-Heilbronn, Dias da Silva, restricted sum, Nullstellensatz, Cauchy-Davenport, subset sum and (k+1)(n-k-1); only domain-specific counts were found (#722, #752, #1362, #1468). Before the Lean proof the law was checked in plain Python against brute-force decoding over F_5 to F_13 for random lines (100 cases), the floor on 2,100 random domains with p <= 31, and the coefficient identity on 300 random cases, with no mismatch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-line-bad-seeds-every-domain-restricted-sumset-floor.json",
+    "reproduce": "pnp check research/submissions/rs-line-bad-seeds-every-domain-restricted-sumset-floor.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  }
+}

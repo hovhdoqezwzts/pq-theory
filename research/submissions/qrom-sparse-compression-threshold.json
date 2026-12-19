@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact two-sided sparsity threshold for a coherent VCVio database under global compression",
+  "claim": "For any finite address set X, finite nonempty alphabet Y and natural q,r, there is a nonzero complex amplitude vector v supported on Quantum.Database.size ≤ q whose image Quantum.compressAll X Y *ᵥ v is supported on size ≤ r iff q+r ≥ |X|. This is a threshold for transferring the entire vector between the two cutoffs. The attaining vector uses a uniform occupied cell on a chosen subset and an empty cell on its complement.",
+  "novelty": "A nonzero matrix element forces the two database supports to cover all addresses because the empty-to-empty cell entry vanishes. The involution rules out a zero output. For the converse one must also cancel all amplitudes outside the desired output cutoff. Tensoring the uniform and empty states swaps the chosen subset and its complement under the full matrix, giving exact support transfer even at equality.",
+  "prior_art": [
+    {
+      "reference": "VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, VCVio.Quantum.Oracle.Compressed.Basic",
+      "relationship": "The selected theorem uses Quantum.compressAll directly. The root uses the full matrix action and both input and output sizes. The proof uses the cell swap and the product formula for its entries."
+    },
+    {
+      "reference": "pq-theory #88 and #1421",
+      "relationship": "Read out reachable q-query states and bound the measured database size. Here the two simultaneous hard cutoffs refer to opposite sides of the full basis change."
+    },
+    {
+      "reference": "pq-theory #572, #813 and #1425",
+      "relationship": "Study partial freezing, recording masks for collision readout and dimension for transcripts. Here every address is transformed and the cost is total occupied cells on each side."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library for relating database size truncations in two bases",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The support-transfer problem is posed in the finite matrix formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Identified the covering obstruction and built tensor-product witnesses that attain every feasible pair of occupancy budgets. Screened pq-theory on 2026-12-15 against 376 credited records, 800 open PR titles and available descriptions, and selected neighboring submission patches. The proposed contribution is the exact model and result within this search. Different terminology, unpublished work, sparse PR descriptions and later changes limit the priority check. No global priority claim or credited proof import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-sparse-compression-threshold.json",
+    "reproduce": "Run pnp check research/submissions/qrom-sparse-compression-threshold.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 --trust=0 on the assembled bundle, #print axioms sparseTransfer and the v7 export audit at 1e33833283e021d5b97343f26c08482843436ad5. Canonical formal_statement including local definitions measured 2419 UTF-8 bytes. Reachable axioms were propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the covering obstruction and built tensor-product witnesses that attain every feasible pair of occupancy budgets. Wrote the Lean proof, checked finite instances independently, and audited the assembled artifact locally. AI-assisted with Codex.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    }
+  },
+  "limitations": "The vector ranges over the full extended database register. Reachability by a q-query algorithm from the compressed empty state is not assumed or proved. The threshold concerns exact support under the global basis change. It gives no attack, approximate tail estimate or concrete signature security parameter."
+}

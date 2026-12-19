@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact commutator-constant frontier for classical reads of the truncated compressed oracle: XOR measurement 24, checked read 24, validity 16",
+  "claim": "Over pinned VCVio@de1c84d6 the squared commutator of a label-controlled unitary with three read operations of the truncated compressed oracle is bounded by the library as: XOR measurement of a label into a register with O^(t) (CDHZ ePrint 2025/2166 Corollary 5.6): 24 I; the checked classical read R^(t) (answer plus validity bit): 24 I; its validity operation V^(t): 16 I. Theorem ReadSharp.classical_read_commutator_constant_frontier proves all three constants optimal. For every finite domain X, finite group Y (N = |Y|), cell x0, answer y0 and truncation t >= 1, the labelling 'D x0 = y0' (as a sign W, or as a bit W2 XORed into a register) has instability <= 1/N, and (1) ||[W, V^(t)]||^2 >= 16/N - 16/N^2 for every Y; if some character takes -1 at y0, (2) ||[W, R^(t)]||^2 >= 24/N - 36/N^2 and (3) ||[W2, O^(t) (x) 1]||^2 >= 24/N - 36/N^2. Hence no constant c < 16, 24, 24 respectively holds once N > 16/(16-c) (resp. 36/(24-c)). (4) Bit strings of every length 2^(s+1) carry such a character. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The library states the checked-read (24 I) and validity (16 I) commutator bounds and the XOR-measurement Corollary 5.6 bound (24 I) without lower bounds; only the scalar-control commutator of the ordinary oracle is shown sharp (CommutatorSharp). New here: (a) the response-pair Fourier transform intertwines the database sign, transferring the commutator to the signed character blocks; the bad column of the state recording y0 at x0 has squared norm 4 sum_{a != y0} |K(a,y0)|^2. (b) For the read the block of psi o fst reduces to the ordinary phase cell (6/N - 9/N^2). (c) For validity the extremal block is different, the trivial answer character with validity sign -1, where K = 2E - 1 reflects in the filled uniform vector (4/N - 4/N^2), with no hypothesis on Y. (d) For the XOR measurement, the isometry 1 (x) |-> compresses the XOR commutator to the scalar sign control (V (1 (x) |->) = (P_A - P_B) (x) |->), so the library's scalar sharpness transfers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CheckedReadBound.lean",
+      "relationship": "Proves the upper bounds 24 I (checked read) and 16 I (validity) and the row identities used here; states no lower bound. This submission proves both constants optimal."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean",
+      "relationship": "Proves Corollary 5.6 (XOR measurement, 24 I) and the sharpness of 24 for the scalar control of the ordinary oracle; here the XOR measurement itself is shown sharp by compressing with 1 (x) |->, and the bad-column method is adapted to the checked read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/738",
+      "relationship": "Exact single-label commutator norm for the ordinary compressed oracle; does not treat the checked read or its validity operation."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, ePrint 2025/2166, Theorem 5.4 and Definition 5.3",
+      "relationship": "Commutator-instability bound (constant 80) for the compressed oracle that the library extends to checked reads."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact constants of reusable compressed-oracle disturbance bounds for classical reads and measurements",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PR titles and bodies (gh search 'checked read', 'checkedRead', 'validity bit', 'classical read') and the pinned VCVio sources on 2026-12-15: no optimality statement for the checked-read or validity commutator constants exists. The extremal blocks and the transfer lemmas were derived for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/classical-read-commutator-constant-frontier.json",
+    "reproduce": "pnp check research/submissions/classical-read-commutator-constant-frontier.json --lean (pinned Policy v7 image; six kernels)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "anthropic/claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Extremal blocks for the read and validity operations, the |-> compression of the XOR measurement, the Fourier transfer, and the complete Lean proof; produced by an AI agent (OpenClaw) for the listed wallet."
+  },
+  "limitations": "Library-level optimal constants, not a signature-security bound. The lower bounds use one two-label labelling and the bare operators (the library's tensor form with E = Unit is the same operator up to the canonical isomorphism); the finite-N exact norms are not computed and restricted labelling families are not addressed. The upper bounds are the pinned library theorems, cited rather than restated."
+}

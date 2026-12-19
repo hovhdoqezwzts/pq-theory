@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Exact witness multiplicities and intersections for binary hyperplane challenges",
+  "claim": "Let a>=1, e=2^a, n=e^2, K=2n and Q=2K. In a field F of size 2Q and characteristic two, take ANY Q-point additive hyperplane D and ANY beta outside D. Assume n <= d, 3d <= 2A and K-2e < A <= K-e. On D set\nf(x)=(x^Q-beta^Q)/(x-beta), u(x)=1/(x-beta).\nA witness for z in F is a polynomial of degree strictly less than d agreeing with f+z u on at least A points.\n\nPrimeList.hyperplane_profile proves the maximum number of simultaneous agreements of two degree-<d polynomials with (f,u) is exactly d. Yet every nonzero challenge has a witness and zero has none. More precisely, there is a nonzero s with the following profile:\n* A witness scoring K exists exactly for z != 0,s.\n* A witness scoring K-e exists exactly for z != 0 with s^2 (s/z)^(2e+1) outside D. This set Y has size Q and contains s.\n* No other score reaches A. For a fixed challenge and score the witness is unique.\n* When both occur, the two witnesses agree at exactly n-e points in D and all those points are common hits.\n\nConsequently Q-1 challenges have both witnesses, Q-1 have only the upper one and s has only the lower one. There are 3Q-2 challenge-witness pairs. For example, over 32 elements with d=4 and A=6, 15 challenges have two witnesses meeting in exactly two points.",
+  "novelty": "This is a per-challenge converse and a collision theorem for a known rational line. The upper-layer construction and the existence of many lower-layer words were already known. Even coverage of all nonzero challenges can be approached from the known constructions. We claim the exhaustive profile, the elementwise lower-tier test and the exact intersection of the two witnesses across the stated parameter window.\n\nMultiplying through by X-beta converts a witness into a polynomial with a prescribed value at beta and a square-root agreement condition on D. An exhaustive two-layer analysis restricts its possible scores. A trace-coordinate calculation identifies the lower image by a power membership test and gives injectivity within the layer. Counting the cross-layer equalities and translating back through the nonvanishing denominator gives exactly n-e equalities, with no extra equalities away from the common hit set. Neither a total list count nor a probability of finding a witness gives these data.",
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/237/",
+      "relationship": "Dao, Kominers, Thaler and Zheng, Theorem 4.7 and Section 5, provide the underlying pair, the upper profile at the base degree and Gold constructions. The new target is the exhaustive classification through the window, the lower-image equivalence and the exact common-hit intersection."
+    },
+    {
+      "reference": "https://github.com/GUJustin/binary_field_gap_counterexamples/blob/62ae0f0f3742b139087162deaa2b3cacc3d8f41e/formalization/BinaryFieldCounterexamples/MainTheorems/ExactHalfAgreementProbability.lean",
+      "relationship": "Existing Lean formalization of the half-agreement probability. We need all successful polynomials at a lower threshold and the intersection of the two different scores."
+    },
+    {
+      "reference": "https://github.com/GUJustin/binary_field_gap_counterexamples/blob/62ae0f0f3742b139087162deaa2b3cacc3d8f41e/formalization/BinaryFieldCounterexamples/MainTheorems/GoldCounting.lean",
+      "relationship": "Existing formal counting of Gold constructions. A lower bound from this family does not by itself rule out other witnesses."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2610.15815",
+      "relationship": "Zhu's fixed-weight correspondence helps place the binary square-root reduction. The extra restriction here is the pole value attached to a specific challenge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1804",
+      "relationship": "A full-field line of Frobenius monomials gives another characteristic-two gap. Here the evaluation domain is a hyperplane, the line has an external pole and the result specifies the collision set size for each two-witness challenge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Our ordinary binary list bound and weighted tag identity use shared root and support arguments. The statement there does not describe a rational line, values at an outside pole or intersections of different score witnesses."
+    },
+    {
+      "reference": "https://github.com/wuqingnoeyu-alt/pq-theory/blob/submit/rs-additive-domain-coefficient-census/research/artifacts/rs-additive-domain-coefficient-census.json",
+      "relationship": "Our companion coefficient census shares the underlying two-layer classification. Counting all candidates from subspace coefficients does not identify how they are distributed over challenge values. This proof does not invoke the coefficient census or its gcd theorem."
+    }
+  ],
+  "research_direction": "Summit T5 — correlated agreement and exact challenge spectra over small binary extension fields.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed in the contributor's own research series on inverse Frobenius agreement, before the multilevel result submitted as PR #1908. This proof contains shared, self-authored polynomial and finite-field infrastructure. In particular the companion coefficient-census submission shares a substantial two-layer reduction. We claim no separate credit for that common reduction. The distinctive step is the challenge-by-challenge classification and intersection theorem. The two statements do not depend on each other. The bundle is self-contained over Mathlib. We screened public submissions and the literature listed above, without claiming an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-binary-hyperplane-challenge-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/rs-binary-hyperplane-challenge-spectrum.json --lean with the client and Policy v7 verifier pinned by pq-theory. Inspect PrimeList.hyperplane_profile. Check the final clauses for uniqueness at fixed score and exact cross-layer equalities."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) provided the research direction, preceding mathematical work and verification instructions. OpenAI Codex developed the proof, carried out the formalization, checks and prior-work comparison and drafted the submission. The shared results from the contributor's own research series are disclosed in provenance and prior_art. No external contribution artifact is imported."
+  },
+  "limitations": "This treats one rational pair from the literature, binary hyperplanes of the stated sizes and a fixed degree and threshold window. The known upper-layer profile and known lower bounds are not claimed as new. No general proximity gap, decoder or concrete protocol security theorem is asserted. The exported theorem quantifies the exceptional scalar s existentially."
+}

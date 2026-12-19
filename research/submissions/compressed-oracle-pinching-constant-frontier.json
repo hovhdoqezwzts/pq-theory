@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact pinching-constant frontier of the truncated compressed oracle: 8 for every labelling, 6 for two labels, both optimal",
+  "claim": "Over pinned VCVio@de1c84d6, the pinching defect Delta = ||sum_i P^(i) O^(t) P^(i) - O^(t)||^2 of the truncated compressed oracle (CDHZ ePrint 2025/2166 Lemma 5.9; library bound 8 I, and 6 I for two-valued labellings) has optimal constants 8 and 6. Theorem PinchSharp.truncated_oracle_pinching_constant_frontier: for every finite domain X, finite group Y (N = |Y|), cell x0, truncation t >= 1 and +-1 character chi: (1) if chi = -1 on a set M of answers with 9|M| = 2N, the labelling that keeps the answers of M at x0 has instability I <= 2/9 and Delta >= (2/9)(8 - 24/N), so every constant 0 <= c < 8 fails (c I < Delta) as soon as N > 24/(8-c); (2) if chi(y0) = -1, the labelling 'D x0 = y0' has I <= 1/N and Delta >= 6/N - 9/N^2, so every two-label constant 0 <= c < 6 fails as soon as N > 9/(6-c); (3) for every s some group of order 18*2^s satisfies the hypotheses of (1). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "VCVio's CommutatorBound.lean proves the Lemma 5.9 pinching bound with constant 8 (CDHZ state 20) and its own table marks the optimality of 8 'on paper only'; the two-label constant 6 is described as following from other bounds but not stated. This proof formalizes the matching lower bound. The new step is an exact two-dimensional invariant subspace of the defect on the empty-database block of a query (x0, chi) with chi = -1 on the labelled set M: with e = indicator of M and p = the unlabelled component of Delta e, Delta e = p - D e and Delta p = G e, where G = 6m/N - 9m^2/N^2 and D = 3(m-1)/N. The test vector p - (4/3) e then gives ||Delta||^2 >= (2/9)(8 - 24/N) at m/N = 2/9 with an explicit 1/N rate, lifted from the phase basis to the standard oracle through the Fourier isometry. Credited #738 computes the exact norm of a single-label commutator [V,O]; this is a different operator (the pinching defect over many labels), whose extremal labelling needs |M| ~ 2N/9 coherent labels, not one.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorBound.lean",
+      "relationship": "Proves the pinching bound 8 I (used here for the upper half) and sketches on paper why 8 is optimal; this submission formalizes that optimality with an explicit finite family and rate (8 - 24/N)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/BinaryPartition.lean",
+      "relationship": "Proves the two-label pinching bound 6 I (used for the upper half of the two-label frontier) and notes its optimality without stating it; here the lower bound (6 - 9/N) I is proved."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions, ePrint 2025/2166, Lemma 5.9 and Definition 5.3",
+      "relationship": "States the pinching lemma with constant 20 and defines the instability; this result shows the optimal constant is exactly 8 (6 for two labels)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/738",
+      "relationship": "Exact norm 24/N - 36/N^2 of the commutator of one marked recording label with O^(t). Different operator and extremal: here the pinching defect, whose optimum needs about 2N/9 coherent labels."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact constants of reusable compressed-oracle measurement-disturbance lemmas (CDHZ Lemma 5.9)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorBound.lean",
+        "title": "VCVio compressed-oracle Lemmas 5.9 and 5.10",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "States the pinching bound 8 I and sketches its optimality on paper (2x2 block, limit); this submission formalizes the optimality with an explicit finite-N family and rate.",
+        "priority_evidence": "Pinned Policy v7 library source at commit de1c84d6."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Ziyi Di",
+          "Zhenning Hu",
+          "Yufei Zheng"
+        ],
+        "relationship": "Defines the instability (Definition 5.3) and states the pinching lemma (Lemma 5.9) with constant 20.",
+        "priority_evidence": "IACR ePrint 2025/2166."
+      }
+    ],
+    "discovery_basis": "The optimality of 8 is sketched informally (2x2 block, limit argument) in the pinned VCVio docstring. The exact finite-N invariant-subspace computation, the explicit family N = 18*2^s with |M| = 2N/9, the rational test vector p - (4/3)e giving rate 8 - 24/N, and the Lean proof are this submission's work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compressed-oracle-pinching-constant-frontier.json",
+    "reproduce": "pnp check research/submissions/compressed-oracle-pinching-constant-frontier.json --lean (pinned Policy v7 image; six kernels)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "anthropic/claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Finite-N invariant-subspace computation of the pinching defect, explicit extremal family and rates, phase-to-standard lift, and the complete Lean proof; produced by an AI agent (OpenClaw) for the listed wallet."
+  },
+  "limitations": "A library-level exact constant, not a signature-security bound. The upper bounds 8 I and 6 I are the pinned library theorems and are cited, not restated. The lower bounds use one family of labellings; the finite-N optimum of the defect is not computed exactly (it is slightly above (2/9)(8 - 24/N) at m/N = 2/9), and the optimal constant for labellings with fewer labelled answers is not addressed."
+}

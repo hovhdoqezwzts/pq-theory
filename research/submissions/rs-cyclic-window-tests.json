@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Reed-Solomon radius certified by cyclic sliding-window tests is floor(nb/L), below the interval cover price",
+  "claim": "Theorem CyclicWindow.result (Lean 4.36.0, Mathlib, ArkLib@08dd9464, no dependencies; axioms propext, Classical.choice, Quot.sound). The Lean statement uses library declarations only: ArkLib's Reed-Solomon code ReedSolomon.code x k on a domain x : Fin n ↪ F, Mathlib's hammingDist, and the window error counts written out (bound as local lets in the statement). Put n distinct evaluation sites x_0, ..., x_{n-1} of a field F in cyclic order (for a multiplicative-subgroup domain, x_i = g^i). For every start j the window W_j is the cyclic arc j, j+1, ..., j+L-1 (mod n); all n arcs are tested. A received word w passes when on every W_j some codeword of RS(x, k) (evaluations of polynomials of degree < k) makes at most b errors. If k + 2b + 1 <= L <= n then:\n1. Gluing and radius. Some single codeword c of RS(x, k) meets every window budget and dist(w, c) <= floor(n b / L).\n2. Exactness. For every codeword c there is a word that passes every window with c, has distance exactly floor(n b / L) from c, and has c as a nearest codeword.\nSo floor(n b / L) is the exact worst distance to RS(x, k) certified by the cyclic window tests.\nThe theorem `general` proves the same for any code over any alphabet with two symbols in which distinct codewords agree on fewer than k sites; `rs_sep` supplies that from the polynomial root bound, and `rsCode_eq_code` identifies the polynomial-evaluation code with ArkLib's ReedSolomon.code.\nProof. Consecutive arcs share L - 1 >= k + 2b sites, so their local decoders agree on at least k sites and coincide; around the cycle all decoders are one codeword c. Every site lies in exactly L of the n arcs, so summing the local error counts over all rotations gives L dist(w, c) <= n b. For the lower bound, with m = floor(n b / L), w differs from c exactly at the sites i where floor((i+1) m / n) > floor(i m / n). This indicator is n-periodic, so the count on any arc telescopes to floor((j+L) m / n) - floor(j m / n) <= b (because L m <= n b), and the total is m. Since 2m + k <= n + 1, every other codeword is at distance at least m from w.",
+  "novelty": "New argument: rotation averaging (every site lies in exactly L of the n arcs) for the upper bound and a balanced Beatty-type error set for the matching lower bound, applied to wrap-around window families. Credited #1042 (1200) certifies global RS proximity from overlapping interval tests by a cheapest-cover prefix recursion and names non-interval families as outside its scope. On a cycle that cover price is not exact: for n = 24, L = 16, b = 4, k = 3 the cheapest cover by arcs (cost b) and single sites (cost 1) is 8, which is also #1042's value for the non-wrapping intervals alone, but the exact cyclic radius is floor(24*4/16) = 6. In general the cyclic answer floor(n b / L) is the fractional cover value, which the integral cover misses whenever L does not divide n b. This record does not reuse #1042's proof or theorem; it is not a parameter change of it, since #1042's prefix recursion has no analogue without a first site. Cyclic orders are natural for Reed-Solomon codes on multiplicative subgroups (FRI and STARK domains). Duplicate searches on 2026-12-16 (open and credited pq-theory PRs: cyclic window, sliding window, circular, wrap-around, local tests, window tests, interval tests, overlapping, local-to-global) found only #1042 and open #1681, which compares two fixed candidates under interval budgets.",
+  "limitations": "Uniform windows only: every start j, one length L and one budget b; strided or mixed-length cyclic families are not treated (the averaging bound extends to any family where each site lies in the same number of windows, but exactness then needs a matching extremizer, not proved here). Needs k + 2b + 1 <= L <= n, so consecutive arcs overlap in at least k + 2b sites. Local and global error counts are noiseless Hamming counts; no probabilistic or query-complexity statement about sampling windows is made, and no decoding algorithm is formalised. The comparison with #1042's cover price (n = 24, L = 16, b = 4, k = 3) is explained here and is not part of the Lean statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1042",
+      "relationship": "Credited exact RS proximity from overlapping interval tests via a cheapest-cover prefix price with a simultaneous extremizer. Its limitations exclude non-interval families. Not used as a dependency: this record treats the cyclic family with a different argument (rotation averaging plus a balanced extremizer) and shows the cover price is not exact there."
+    },
+    {
+      "reference": "M. Lothaire, Algebraic Combinatorics on Words, Cambridge University Press, 2002, Chapter 2 (Sturmian words, balanced sequences).",
+      "relationship": "The lower-bound error set floor((i+1)m/n) - floor(im/n) is the classical balanced (mechanical) word of slope m/n; used here as the extremizer."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity certified by local window tests on cyclic evaluation domains",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Read #1042's limitation on non-interval families, tested its cover price on wrap-around windows, found the gap at n = 3s, L = 2s, and proved the averaging bound with a balanced extremizer."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-cyclic-window-tests.json",
+    "reproduce": "Run pnp check research/submissions/rs-cyclic-window-tests.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier (Wave 2 Policy v7 pq-theory image f6831fe2). Selected theorem: CyclicWindow.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the cyclic-window target and the cover-price gap, proved gluing, rotation averaging, the balanced extremizer, the nearest-codeword bound and the RS root-bound instance in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

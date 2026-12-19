@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Exact inverse-Frobenius list sizes from the coefficients of an additive domain",
+  "claim": "Let q=p^r, r>=1, and let F be any finite field of characteristic p containing F_q. Fix a>=1 and put s=a+1, e=q^a, K=q e^2, Q=qK, J=(q-1)e. Let D be any Q-point F_q-linear subspace of F. Assume e^2 <= d, (q+1)d <= 2A and K-qJ < A <= K-J.\n\nThe list L consists of ALL polynomials P of degree at most d satisfying P(x)^q=x at least A times on D. Take the degree-K polynomial R interpolating the inverse Frobenius on D. Write c_i for the coefficient of X^(q^i) in X-R^q, the vanishing polynomial of D normalized to have linear coefficient 1.\n\nLet Z be the set of nonzero z in F such that (q=2 or c_s=0) and, for every 1<=v<=s,\nc_(s+v) + z^((q^(v+1)-q)/(q-1)) c_(s-v)^(q^v) = 0.\n\nPrimeList.coefficient_layers proves existence of R, gives the exact list size\n|L| = q(Q-1)/(q-1) + Q |Z|,\nand, whenever Z is nonempty, gives\n|Z| = (q^g-1)/(q-1), where g = gcd { v : 1<=v<=s and c_(s-v) != 0 }.\nThe gcd set includes s. One solvability test and the support of the lower coefficients thus suffice. The binary middle-coefficient exception is for q=2 only.\n\nFor q=2, Q=16, d=4 and A=6, the alternatives are 30, 46 or 78 candidates. This illustrates why the domain size alone does not specify the count.",
+  "novelty": "The output is an exact test on the given subspace, including the case in which the additional layer is empty. In particular the result distinguishes subspaces with identical field, size, degree cap and agreement threshold. It works for prime powers including odd characteristic.\n\nFirst the double-root and degree constraints force every ordinary candidate into one of two layers. The additional layer reduces to a scalar parameter and a residual polynomial equation. The key equivalence is bidirectional: paired coefficients are necessary and also suffice to reconstruct the solution, including the exceptional middle coefficient for q=2. When a solution exists, ratios of solutions satisfy simultaneous power equations. The active coefficient indices determine a gcd. The required roots split in the ambient field by the support constraints on the subspace polynomial, without a further field-size hypothesis.\n\nThe common layer decomposition, elementary gcd identities and known trace constructions are background. The contribution claimed here is the coefficient-only criterion together with its exact multiplicity and complete ordinary RS list count.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2610.15815",
+      "relationship": "Zhu, Proposition 2.3, gives a binary additive-domain BCH correspondence at fixed weight. Here one starts with a degree cap and a threshold, proves exhaustion and evaluates the full count from paired subspace coefficients for general q."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/237/",
+      "relationship": "Dao, Kominers, Thaler and Zheng, Section 5, construct large families using Gold moments. The known lower counts are not claimed. We decide exactly which additional parameters exist on a specified domain and prove there are no further qualifying words."
+    },
+    {
+      "reference": "https://web.mat.upc.edu/simeon.michael.ball/direction.pdf",
+      "relationship": "Blokhuis et al., Lemma 3.2, treat lacunary polynomial identities over a full field. The present contact argument uses the given subspace polynomial and proceeds to a sufficient coefficient test."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1403.1218",
+      "relationship": "Gluesing-Luerssen, Morrison and Troha discuss stabilizer subfields. We use the active indices of the paired equations to determine the scalar count in this RS problem."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2305.06117",
+      "relationship": "Takeuchi and Tsushima provide related context on additive polynomials. We do not claim novelty for Frobenius coefficient pairing by itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Our binary multilevel bound uses some of the same contact lemmas. It bounds tag width and proves a weighted identity, without a criterion deciding the exact count on a given subspace. It does not cover general q."
+    },
+    {
+      "reference": "https://github.com/wuqingnoeyu-alt/pq-theory/blob/submit/rs-binary-hyperplane-challenge-spectrum/research/artifacts/rs-binary-hyperplane-challenge-spectrum.json",
+      "relationship": "Our companion hyperplane proof shares the two-level reduction. It classifies witnesses on a rational challenge line, without the general coefficient feasibility and gcd test proved here. The shared reduction is not claimed twice."
+    }
+  ],
+  "research_direction": "Summit T5.2 — exact list sizes beyond the Johnson threshold for inverse-Frobenius words on additive domains.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed in the contributor's own research series on inverse Frobenius agreement, before the multilevel result submitted as PR #1908. This proof contains shared, self-authored polynomial and finite-field infrastructure. In particular the companion challenge-spectrum submission shares a substantial two-layer reduction. We claim no separate credit for that common reduction. The distinctive step is the necessary and sufficient coefficient system plus exact solution count for general q. The two statements do not depend on each other. The bundle is self-contained over Mathlib. We screened public submissions and the literature listed above, without claiming an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-additive-domain-coefficient-census.json",
+    "reproduce": "Run pnp check research/submissions/rs-additive-domain-coefficient-census.json --lean with the client and Policy v7 verifier pinned by pq-theory. Inspect PrimeList.coefficient_layers. The Lean index i is v-1 and the exported count is cleared of denominators."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) provided the research direction, preceding mathematical work and verification instructions. OpenAI Codex developed the proof, carried out the formalization, checks and prior-work comparison and drafted the submission. The shared results from the contributor's own research series are disclosed in provenance and prior_art. No external contribution artifact is imported."
+  },
+  "limitations": "The field must contain F_q and D must be F_q-linear. The centre and the two-layer window are fixed. The formula includes a scalar feasibility test, not a claim of efficient decoding for arbitrary words. It does not count lower score levels outside the stated interval. The small numerical illustration is not an additional formal claim."
+}

@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Selected the target by the three-gate search after finding the exact three-round linear frontier occupied by PR #1825. Derived the correct adjoint link characterization (I = pi-rho u, O = theta^T u), the chi row Walsh spectrum and c(beta) classification, the P-plane cycle algebra with G^64 = S^3+S^4, and the plane-bit counting argument through the pi-rho regrouping. Formalized the full proof self-contained over EthLib KeccakBits (no brick dependency): finite Walsh-table decisions, dot-product reindexing for the link characterization, the cT = 2/4/6 case analysis with finite cycle decisions, and the bidirectional minimizer iff with an explicit realizing trail for the converse.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4"
+  },
+  "claim": "Theorem Contribution.rs_min_weight_codeword_exact_frontier (Lean 4.36.0, anchored in ArkLib ReedSolomon.code and ReedSolomon.mem_code_iff_eval_of_ne_zero) proves the exact minimum-weight frontier of Reed-Solomon codes in every dimension. For a field F, a finite index type with Fintype.card ι = N, an embedding α : ι ↪ F, and a degree bound n with 1 ≤ n ≤ N: (1) every nonzero codeword c of ReedSolomon.code α n has Hamming weight at least N - n + 1, and its weight equals N - n + 1 if and only if there is a subset S of positions with S.card = n - 1 and a nonzero scalar u such that c i = u * ∏ s ∈ S, (α i - α s) for every position i - that is, the minimum-weight codewords are exactly the scalar multiples of the subset-product codewords vanishing precisely on an (n-1)-subset. (2) The frontier is attained: some nonzero codeword has weight exactly N - n + 1. The weight predicate is let-bound in the root statement over baseline constants; the code anchor is the pinned ArkLib ReedSolomon.code.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-rs-min-weight-codeword-exact-classification.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t5-rs-min-weight-codeword-exact-classification.json. Locally: lean --trust=0 (Lean 4.36.0, Mathlib fc4f59e, ArkLib 08dd9464) on the bundle source exits 0; #print axioms Contribution.rs_min_weight_codeword_exact_frontier gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "The classification is for plain (unfolded, multiplicity-one) Reed-Solomon codes ReedSolomon.code α n over a field, in the regime 1 ≤ n ≤ Fintype.card ι. It classifies only the minimum weight N - n + 1; higher weights and the full weight enumerator are not determined. The subset-product form is stated for the evaluation embedding α; generalized Reed-Solomon codes with column multipliers are not covered.",
+  "novelty": "First structural classification of the minimum-weight codewords of Reed-Solomon codes in every dimension: weight N - n + 1 holds if and only if the codeword is a scalar multiple of a subset-product codeword vanishing on exactly n - 1 positions. ArkLib proves the minimum distance value N - n + 1 (ReedSolomon.minDist_of_le, ReedSolomon.isMDS_code) but does not classify the codewords attaining it. The credited dimension-two weight spectrum (rs-dimension-two-weight-spectrum) counts minimum-weight codewords only for dimension 2 over a Finset domain and gives no structural form in general dimension. The credited folded Reed-Solomon frontier (t5-folded-rs-distance-unique-decoding-frontier) classifies minimizers of folded block weight by zero-block count, a different code and a different weight. The merit-rejected multiplicity-distance frontier (#1627) concerned multiplicity codes; this is the plain Reed-Solomon equality case with the exact subset-product form. The classification is a bidirectional iff with the boundary census (zero set exactly an (n-1)-subset) plus attainability.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ReedSolomon.minDist_of_le / ReedSolomon.isMDS_code (pinned library)",
+      "relationship": "Proves the minimum distance value N - n + 1 and that RS codes are MDS. It does not classify the codewords attaining the minimum weight. This submission proves the equality case: weight N - n + 1 iff scalar multiple of a subset-product codeword."
+    },
+    {
+      "reference": "rs-dimension-two-weight-spectrum (credited)",
+      "relationship": "Exact weight spectrum and minimum-weight count n(q-1) for dimension-two RS codes over a Finset domain. Dimension 2 only, counting form, no structural classification in general dimension. This submission classifies minimum-weight codewords for every n by their exact subset-product form."
+    },
+    {
+      "reference": "t5-folded-rs-distance-unique-decoding-frontier (credited)",
+      "relationship": "Folded Reed-Solomon block-weight frontier: minimizers classified by zero-block count (k-1)/m. Different code (folded, block weight) and different minimizer form. This submission is the plain RS Hamming-weight equality case."
+    },
+    {
+      "reference": "t5-multiplicity-distance-frontier (#1627, merit-rejected)",
+      "relationship": "Multiplicity-code distance frontier, rejected on merit. This submission concerns plain multiplicity-one Reed-Solomon codes and proves a bidirectional structural iff (subset-product form) plus attainability, not a multiplicity distance bound."
+    },
+    {
+      "reference": "t5-mult2-correlated-agreement-exact-frontier (#1742, checker-limit invalid)",
+      "relationship": "Correlated-agreement frontier for multiplicity-2 RS proximity. Different quantity (agreement of received words with codewords under multiplicity-2 evaluation) from the minimum-weight codeword classification proved here."
+    },
+    {
+      "reference": "exact Griesmer frontier for linear codes (open PR #783)",
+      "relationship": "Griesmer length bound for linear codes, attained with equality by Reed-Solomon codes. A bound on code length given distance; it does not classify which Reed-Solomon codewords attain the minimum weight, nor give the subset-product form proved here."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Three-gate prior-art search on 2026-12-18: (1) local novelty inverted index over merged pq-theory records - nearest rs-dimension-two-weight-spectrum (dimension 2 spectrum and count only), t5-folded-rs-distance-unique-decoding-frontier (folded block weight), rs-mds-list-size-every-agreement-up-to-dimension-parity-switch (list sizes); none classifies plain RS minimum-weight codewords in general dimension. (2) ArkLib ReedSolomon.lean at 08dd9464 proves minDist_of_le / isMDS_code (distance value) but no equality-case classification. (3) GitHub open-PR rescan of MuncleUscles/pq-theory for ReedSolomon weight / minimum-weight codeword: no open PR classifies RS minimum-weight codewords (#1724 is a miscorrection-shell count, #783 is the Griesmer frontier). Competitor #1627 (multiplicity-distance-frontier) was merit-rejected and concerns multiplicity codes, distinguished in novelty.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Introduces Reed-Solomon codes as polynomial evaluation codes. The minimum-weight codeword structure (scalar multiples of subset-product evaluations) is classical MDS-code theory; this submission formalizes the exact if-and-only-if classification in Lean over ArkLib's ReedSolomon.code, which states distance/MDS facts but no equality-case classification.",
+        "priority_evidence": "Published 1960 (J. SIAM 8(2):300-304). Track three-gate search 2026-12-18 (local novelty index over merged pq-theory records, ArkLib source, open PR sweep) found no Lean formalization of the equality-case classification."
+      }
+    ]
+  },
+  "research_direction": "Summit T5: Reed-Solomon proximity and distance structure - exact minimum-weight codeword frontier in every dimension",
+  "schema_version": 3,
+  "title": "Summit T5: exact minimum-weight Reed-Solomon codeword classification - subset-product frontier in every dimension"
+}

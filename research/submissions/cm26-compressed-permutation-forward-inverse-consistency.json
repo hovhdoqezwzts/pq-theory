@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact two-query laws of the CM26 permutation oracle: round-trip success ((N^2-N+1)/N^2)^2, distinct-input collision 2/N^2",
+  "research_direction": "T1.4 compressed-oracle library: exact behaviour of the CM26 compressed permutation oracle (VCVio#1547)",
+  "claim": "CMConsistency.cpPerm_two_query_laws gives two exact two-query laws for the pinned CM26 compressed permutation oracle (cpPermForward / cpPermInverse, VCVio#1547), each started from the empty database with basis inputs and measured answers, for any finite additive group S with N = |S|. (1) Forward query on |x,0> with x != 0, measure y, then inverse query on |y,0>: the inverse returns x with probability exactly ((N^2 - N + 1)/N^2)^2, so it errs with probability (N-1)(2N^2-N+1)/N^4 = 2/N - O(1/N^2); an ideal permutation never errs. (2) Forward query on |x1,0>, measure, then forward query on |x2,0> with x2 != x1, measure: the two answers coincide with probability exactly 2/N^2; an ideal permutation never collides. Both are stated as sums of squared amplitudes of matrix entries of the pinned unitaries.",
+  "novelty": "The compressed permutation oracle of VCVio#1547 (Carolan-Majenz, arXiv:2609.28469, Definitions 3.4-3.6) is the simulator behind every Wave 2 QRPM target, and its simulation guarantee is carried by the bound cm26SimError. Nothing in the pinned library or in pq-theory computes how far it actually is from an ideal permutation on a concrete experiment. This result gives exact answers for the two basic two-query patterns: a forward-then-inverse round trip, which fails with probability about 2/N, and two forward queries on distinct inputs, which collide with probability 2/N^2. Both events have probability 0 for an ideal permutation, so each gives an exact lower bound for any simulation error at q = 2. The proof computes the forward column (it is C_x(D', {x->y})/sqrt N), reduces the inverse amplitude to the single database {y->x} by an injectivity argument on partial permutations, collapses the remaining sum to the two databases empty and {x->y}, and uses that C_y is a Hermitian involution to sum the final column. The collision law expands the second query on the post-measurement state, shows the only surviving databases are {x2->y} and {x1->v, x2->y} for v != y (with amplitudes N^{-3/2} and -N^{-3/2}(N-1)^{-1/2}), and uses that C_x is an isometry on arbitrary vectors.",
+  "limitations": "Exact for the two stated two-query patterns on basis inputs. For the round trip x != 0 is required: at x = 0 the lookup convention (an absent entry reads as 0) gives a different value, which this statement does not cover. The experiment is written as matrix entries of the pinned cpPermForward / cpPermInverse unitaries rather than through QuantumRuntime.evalDistMap; the ideal-side probability 1 is not formalised here. It does not contradict cm26SimError, which is at least 1 at q = 2 for small N and 240*2/sqrt(N-1) otherwise.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of compressPermAt, cpPermForward, cpPermInverse, PermDatabase and cm26SimError; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2609.28469",
+      "relationship": "Carolan-Majenz two-sided compressed permutation oracle whose VCVio formalisation is analysed here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Simulated the pinned definitions exactly for N = 2..8, saw that the forward-then-inverse failure probability was (N-1)(2N^2-N+1)/N^4 for every nonzero x and the distinct-input collision probability was 2/N^2 for every pair, derived both closed forms by hand, and proved it in Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the closed forms and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cm26-compressed-permutation-forward-inverse-consistency.json",
+    "reproduce": "pnp check research/submissions/cm26-compressed-permutation-forward-inverse-consistency.json --lean"
+  }
+}

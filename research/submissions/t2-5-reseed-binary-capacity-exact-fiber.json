@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: binary-capacity sponge reseeding exact worst-case fiber r^m+(r-2)^m for m+1 fresh blocks",
+  "claim": "Theorem ReseedBinary.reseed_binary_capacity_exact_frontier (Lean 4.36.0, Mathlib only, no dependencies), stated baseline-only with zero submission-defined symbols: state R x Fin 2, R a finite additive group with r = |R| >= 2, public permutation P, known compromised state x, fresh blocks absorbed by folding z := P(z.1 + a_i, z.2) over List.ofFn a, squeezed rate the first component of the final state. For every P, x, output v and m >= 0, the fiber of m+1 fresh blocks is at most r^m + (r-2)^m, and this bound is attained by some P, x, v. Hence the exact worst-case fiber with two or more fresh blocks (m >= 1) at binary capacity c = 2 is r^m + (r-2)^m, strictly below the capacity cap 2*r^m of #1125/#1629. This is the post-compromise reseeding (sponge healing) frontier of credited #1125 / merged #1629, in the Wave 2 sponge territory (T1 duplex-sponge bounds; T2 sponge distinguishers). The proof prices the capacity-transition matrix [[r-k,k],[k,r-k]]: the capacity-count difference after m blocks is +-(r-2k)^m, and a final fiber can use that difference only when both target states lie in one capacity row, forcing 1 <= k <= r-1 and |r-2k| <= r-2; sharpness uses an explicit permutation with k = 1 whose initial row contains both targets.",
+  "novelty": "Merged #1629 proves the capacity cap is never attained with two or more blocks and states in its limitations that the r^s deficit is not tight, exhaustive search suggests r^(s+1)+(r-2)^(s+1) with s+2 blocks for c = 2, and the exact worst-case fiber is not determined. This record determines that exact value for c = 2, for every finite additive rate group and every block count, with a matching sharpness witness. It is not the next case of #1629: the strict-deficit argument gives only c*r^(s+1)-r^s, while the exact frontier needs the capacity-transition eigen-difference (r-2k)^m together with the row constraint 1 <= k <= r-1 forced by a fiber using the difference. Prior-art search over all 2,063 open+merged+closed-unmerged pq-theory PRs (2026-12-17) found no statement of this exact formula; closed #1969 only restates the old cap trichotomy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Credited reseed-healing frontier: fiber <= min(r^(s+1), c*r^s) for s+1 blocks, attained at one block. Same model; this record prices the exact c=2 worst case with two or more blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1629",
+      "relationship": "Merged strict-deficit result: cap never attained with two or more blocks; limitations explicitly leave the exact worst-case fiber undetermined and conjecture r^(s+1)+(r-2)^(s+1) for c=2. This record proves that exact value with sharpness."
+    }
+  ],
+  "research_direction": "T2.5/T1 sponge reseeding after state compromise: exact worst-case healing per fresh block",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "The limitations of merged #1629 conjecture the exact c=2 formula from exhaustive search. The capacity-transition matrix for c=2 is [[r-k,k],[k,r-k]], so the count difference is +-(r-2k)^m; a fiber attaining more than r^m must use that difference, forcing both targets into one row and 1<=k<=r-1. Brute force over all permutations for r=2,3,4 confirmed the formula before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-reseed-binary-capacity-exact-fiber.json",
+    "reproduce": "Run pnp check research/submissions/t2-5-reseed-binary-capacity-exact-fiber.json --lean and pnp preflight 2093 --wait on the pinned verifier. Selected theorem: ReseedBinary.reseed_binary_capacity_exact_frontier (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x49b84407d6a9a2434cc02b19811e5e8f16f93cad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the capacity-transition eigen-difference argument from the open exact-fiber question in #1629 limitations, verified the formula by brute force for small r, and formalized the upper bound and sharpness witness in Lean. Work done by an AI coding agent (Muse) operated by the account holder."
+  },
+  "limitations": "Binary capacity c = 2 only; the exact worst-case fiber for c >= 3 remains open. Worst case over the public permutation, as in #1125/#1629; nothing is claimed for Keccak-f itself and no milestone statement_hash is claimed. Fresh blocks uniform and unknown, compromised state known exactly; no partial leakage or quantum queries. The selected theorem statement is baseline-only (Init/Mathlib symbols only, iteration written as List.foldl over List.ofFn); auxiliary model definitions appear only inside the proof."
+}

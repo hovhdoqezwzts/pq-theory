@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: base-field line batching with challenges in a subgroup H of L*: at most min(gcd(|H|,|K|-1), C(k+3,2)) bad seeds, both attained; additive V: at most 1",
+  "research_direction": "T5.3 small-field thresholds: restricted extension-field challenge sets",
+  "claim": "Rcb.restricted_challenge_batching_exact: for a finite extension L/K, a subgroup H of L*, k >= 2 and n = k+3 (radius 2: beyond unique decoding and strictly inside Johnson, (k+3)(k-1) < (k+1)^2), with d = gcd(|H|, |K|-1): (1) for every domain D in K of size k+3 and base-field words u, v without correlated agreement over L, the number of seeds t in H with u + t v within agreement k+1 of RS is at most min(d, C(k+3,2)); (2) if d >= 5 an explicit witness attains d bad seeds in H (at dimension d-3); (3) if 2^(k+3) < d an explicit witness attains C(k+3,2); (4) by contrast, for an additive subgroup V of L meeting K only in 0, at most 1 seed in V is bad.",
+  "novelty": "Quantifies how restricting extension-field challenges to a multiplicative subgroup H interacts with base-field words: bad seeds of a base-field line lie in K* (so in H intersected with K*, of size gcd(|H|,|K|-1)), giving the exact bound min(d, C(k+3,2)) with matching witnesses for both terms, while additive challenge sets disjoint from K admit at most one bad seed. #698 shows exactness of extension-field batching for independent challenges; #733 counts curve-batching seeds over one field; #388 is unique decoding. None treats restricted challenge sets inside L.",
+  "limitations": "Radius 2 (n = k+3) only; the d-witness uses dimension d-3; base-field words only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/698",
+      "relationship": "Extension-field affine batching exactness; here restricted challenge subsets and exact bad-seed counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/733",
+      "relationship": "Curve batching seed maximum over one field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Unique-decoding correlated agreement."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked how many bad seeds a base-field line can have when challenges are drawn from a subgroup of L*; proved the gcd bound, both witnesses and the additive contrast in Lean, and screened pq-theory T5 PRs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the result in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-rs-restricted-challenge-batching-exact-bad-seeds.json",
+    "reproduce": "pnp check research/submissions/pq-rs-restricted-challenge-batching-exact-bad-seeds.json --lean"
+  }
+}

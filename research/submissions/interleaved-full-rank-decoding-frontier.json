@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact full-rank decoding frontier for interleaved Reed-Solomon/linear codes: unique up to weight d-2, fails at d-1 and without full rank",
+  "claim": "Theorem IFR.result (Lean 4.36.0, Mathlib, no dependencies; axioms propext, Classical.choice, Quot.sound). An l-fold interleaved error is E : Fin l -> Fin n -> F (l rows). wt E is the number of positions where some row is nonzero (the burst support T). FR E (full rank) says the row space of E contains the unit vector of every position of T, i.e. rank E = wt E.\n\n1. Unique decoding beyond half the distance. For every field F, every linear code C of length n with minimum distance at least d (stated as: every nonzero word of C has at least d nonzero entries) and every l: if E and E' are full rank, wt E + 2 <= d, wt E' + 2 <= d and every row difference E_i - E'_i lies in C (the two errors explain the same received interleaved word), then E = E'. For Reed-Solomon RS(n, k) (d = n - k + 1) this decodes every full-rank burst of up to n - k - 1 errors, against floor((n - k)/2) for ordinary unique decoding.\n2. Weight d - 1 is not enough. In the repetition code RS(F_3, 1) of length 3 (d = 3), two distinct full-rank errors with two rows and weight 2 = d - 1 differ by an interleaved codeword (a constant word in each row).\n3. Full rank cannot be dropped. In RS(F_5, 1) on four points (d = 4), two distinct rank-one errors of weight 2 = d - 2 differ by a codeword.\nSo for full-rank errors the decoding radius is exactly d - 2, and at radius d - 2 the rank condition is necessary.\n\nProof of 1. Take j0 in the support of E. Full rank gives coefficients c with sum_i c_i E_i equal to the unit vector at j0. The word v = sum_i c_i (E_i - E'_i) lies in C. It equals that unit vector minus a word supported on the support of E'. So v has at most wt E' + 1 <= d - 1 nonzero entries, hence v = 0. Its j0 entry then forces some E'_i to be nonzero at j0. The supports therefore coincide (by symmetry), and every row difference is a codeword supported on at most d - 2 positions, hence zero.",
+  "novelty": "New on this track: unique decoding of interleaved codes beyond half the minimum distance under a rank condition, with its exact frontier formalised. The argument uses unit-vector row combinations: a full-rank error lets one isolate each support position by a combination of rows, and that combination of row differences is a codeword of weight at most d - 1. The theorem is the classical Metzner-Kapturowski bound (1990, see prior_art), stated here over any field and any linear code, with both sharpness statements (weight d - 1, and rank deficiency at weight d - 2) proved in Lean. Credited interleaved records count close seeds of lines and curves. #723 and #926 treat two-row interleaved GRS with three checks at radius two; #723's rank-minor hypothesis there is the full-rank condition at d = 4, t = 2. #415 bounds close seeds at redundancy t + 1. None states which interleaved error patterns are uniquely decodable or a radius beyond (d - 1)/2. Checked 2026-12-15 against open and credited pq-theory PRs (searches: Metzner, full-rank error, collaborative decoding, interleaved burst, interleaved unique decoding, rank of the error matrix). Open #1294 (single locator rank test for lines) counts close seeds, not decodable error patterns.",
+  "limitations": "This formalises a classical theorem (Metzner-Kapturowski 1990) together with its sharpness. The proof is uniqueness only: no decoding algorithm or running time is formalised (the syndrome-space algorithm of Metzner-Kapturowski is not). Full rank is stated as unit vectors lying in the row space, which is equivalent to rank E = wt E; it needs l >= wt E. The sharpness examples use the repetition codes RS(F_3, 1) and RS(F_5, 1) (minimum distance n); membership of the row differences in those codes is a separate lemma (rep_check) and not part of the selected statement, which records the differences as constant words. No probability bound for random errors, no list decoding and no correlated-agreement seed count is claimed.",
+  "prior_art": [
+    {
+      "reference": "J. J. Metzner and E. J. Kapturowski, A general decoding technique applicable to replicated file disagreement location and concatenated code decoding, IEEE Trans. Inform. Theory 36(4), 911-917, 1990.",
+      "relationship": "Original theorem: errors whose nonzero columns are linearly independent are correctable up to d - 2 for any linear code. This record formalises it with a different proof (unit-vector row combinations instead of syndrome column spaces) and proves both sharpness statements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/723",
+      "relationship": "Credited sharp n-seed correlated-agreement threshold for two-row interleaved GRS with three checks at radius two under a nonzero rank-minor hypothesis. That hypothesis is the full-rank condition at d = 4, t = 2. #723 counts close seeds; this record settles unique decodability of full-rank interleaved errors for every code, row count and radius up to d - 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/926",
+      "relationship": "Credited removal of #723's per-seed rank hypothesis for seed counting (our earlier record). Not used. Part 3 here shows that for decoding, unlike seed counting, the rank condition cannot be dropped at radius d - 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/415",
+      "relationship": "Credited close-seed bound C(n,t) for interleaved lines at redundancy t + 1. That is a seed-counting statement and gives no decodability frontier."
+    }
+  ],
+  "research_direction": "Summit T5: interleaved Reed-Solomon decoding beyond half the distance, exact radius for full-rank errors",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Seen while comparing #723's rank-minor hypothesis with the Metzner-Kapturowski condition. The unit-vector combination proof was found for the Lean formalisation, and the two small sharpness examples were found by hand and checked by decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaved-full-rank-decoding-frontier.json",
+    "reproduce": "Run pnp check research/submissions/interleaved-full-rank-decoding-frontier.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier (Policy v7 image ba418ed1). Selected theorem: IFR.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalised the Metzner-Kapturowski bound with a unit-vector combination proof (supp_sub, unique) and proved the two sharpness examples and the combined theorem. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

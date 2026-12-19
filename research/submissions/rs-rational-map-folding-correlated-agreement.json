@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon folding correlated agreement along any rational map u/v, covering the Joukowski fold x+1/x and the circle-group doubling fold 2t/(1-t^2)",
+  "claim": "Theorem RatFold.rs_rational_map_folding_correlated_agreement (Lean 4.36.0; builds on credited PRs #17 and #26): one-round FRI folding soundness for Reed-Solomon codes along any rational map psi = u/v, over any field. Let u, v be polynomials of degree <= m = l+1 and D a finite set on which v has no zero and every fibre of psi has exactly m points (IsFoldDomain); D' = psi(D), n' = |D'|. For target degree k >= 1 the fold of a word f with challenge z is, at y in D', P_y(z), where P_y is the polynomial of degree < m interpolating the rescaled word f / v^(k-1) on the fibre of y; its coefficients are the components of f. The lift of g_0..g_l is sum_i X^i v^(k-1) g_i(u/v), a polynomial of degree < mk.\n\n1. |D| = m n', and the fold at z = x, y = psi(x) is f(x)/v(x)^(k-1).\n2. Lifting: if the components agree with g_i (deg < k) on S' inside D', f agrees with the lift on m|S'| points of D.\n3. If k <= n': every polynomial of degree < mk is the lift of exactly one family with deg g_i < k, and its fold is sum_i z^i g_i. So the fold maps RS[D, mk] onto RS[D', k].\n4. Unique decoding (l >= 1, k + 2e <= n'): if for more than l(n'+e) challenges z the fold agrees with a polynomial of degree < k on n'-e points of D', then f agrees with a lift on m(n'-e) points of D, the components agree with the g_i on a common set of n'-e points, and for every z each polynomial that close to the fold is sum_i z^i g_i (strong form).\n5. Johnson regime (finite F, k, t <= n', M >= 1, M t^2 > (M+1) k n'): if the fold has agreement t for more than errorBound n' k t M l (PR #17) challenges, f agrees with a lift on m t points.\n6. Instances with m = 2. (a) Joukowski fold psi = (X^2+1)/X on any D closed under x -> 1/x with x != 0, x^2 != 1. (b) Circle-group doubling in the stereographic coordinate, psi = 2X/(1-X^2), 2 != 0, on any D closed under t -> -1/t with t != 0, t^2 != 1, t^2 != -1. (c) v = 1: every polynomial map whose fibres in D have m points. The selected statement's initial let-bindings are plain abbreviations for the usual field/polynomial operations (documented in the theorem docstring), factoring repeated clauses so the canonical rendered statement is 24,430 bytes, under the 32,768-byte limit; the mathematical content is unchanged.",
+  "novelty": "Credited rs-polynomial-map-folding-correlated-agreement proves folding soundness along polynomial maps q only; its fold, lift and degree bookkeeping use powers of q and do not apply to a map with a denominator. No credited record and none of the other open PRs (443 open base research re-checked 2026-12-18; the only rational-map folding claim is this PR; merged folding neighbours since are additive-masking #1382 and m-ary FRI bad-seed #1514, different statements) folds along a rational map. New here:\n1. The rational fold itself: the word must be rescaled by v^(k-1) before interpolating on a fibre, so the fold depends on the target degree k, and the lift is the homogenisation v^(k-1) g(u/v). With this the fold of RS[D, mk] is exactly RS[D', k] (part 3) and the whole correlated-agreement analysis goes through (parts 4, 5).\n2. Unique decomposition for rational maps (part 3) is proved by a fibre argument plus a dimension count, not by expansion in powers of q; it needs k <= n' and no coprimality assumption on u, v.\n3. Instances 6(a) and 6(b). 6(b) is the doubling map of the circle group in the coordinate t = y/(1+x) in which our credited PR #1277 identifies the Circle-STARK circle code with a Reed-Solomon code: its fibres {t, -1/t} are the cosets of the point of order 2. 6(a) is the fold of inversion-closed multiplicative domains. Degree-2 rational maps are also the fold maps of ECFFT-style FRI over fields without smooth multiplicative subgroups.\n\nReused, not new: the correlated-agreement step is PR #26's curve theorem (with its strong form) and PR #17's Johnson theorem, called as the polynomial-map record calls them. The mathematics is the known FRI analysis; this is its first Lean proof for rational folding maps. Re-checked 2026-12-18: 418 open PRs, credited bricks generated 2026-12-18T19:55Z; only this PR claims rational-map folding or circle-doubling.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory record rs-polynomial-map-folding-correlated-agreement",
+      "relationship": "Folding correlated agreement along polynomial maps q (additive and coset FRI). Case v = 1 of this theorem (instance 6(c)); its definitions cannot express a map with a denominator, a k-dependent rescaling, or the Joukowski and circle-doubling folds. Not a dependency; the proof here is independent."
+    },
+    {
+      "reference": "Credited pq-theory PR #26: rs_unique_decoding_mca_and_affine_space_ca",
+      "relationship": "Dependency. Supplies correlated agreement for curves in the unique-decoding regime with the strong form; applied to the components of the rescaled word."
+    },
+    {
+      "reference": "Credited pq-theory PR #17: rs_johnson_correlated_agreement",
+      "relationship": "Dependency. Supplies correlated agreement for curves in the Johnson regime with the explicit errorBound; applied to the components of the rescaled word."
+    },
+    {
+      "reference": "Credited pq-theory PR #1277: circle code is a Reed-Solomon code under stereographic projection (ours)",
+      "relationship": "Identifies the Circle-STARK code with RS on the stereographic coordinate t. Instance 6(b) is the circle-group doubling map in that coordinate. No formal dependency."
+    },
+    {
+      "reference": "Closed, unmerged pq-theory PR #653: exact 2-step Circle-FRI quartet folding threshold",
+      "relationship": "Studies a specific two-step circle fold threshold for one target; does not treat general rational maps, lifting, decomposition, or unique-decoding/Johnson correlated agreement. No overlap in statements."
+    },
+    {
+      "reference": "E. Ben-Sasson, D. Carmon, S. Kopparty, D. Levit, Elliptic Curve Fast Fourier Transform (ECFFT) Part II, IACR ePrint 2022/1542",
+      "relationship": "Uses FRI-like folding along degree-2 rational maps (x-coordinate isogeny maps) with a denominator rescaling; source of the known mathematics, without machine-checked proof."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon proximity gaps and correlated agreement under FRI folding along rational maps",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/1542",
+        "title": "Elliptic Curve Fast Fourier Transform (ECFFT) Part II: Scalable and Transparent Proofs over All Large Fields",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Swastik Kopparty",
+          "David Levit"
+        ],
+        "relationship": "Source of FRI folding along degree-2 rational maps with denominator rescaling, which this theorem formalises for arbitrary degree and arbitrary rational maps.",
+        "priority_evidence": "The folding analysis is known from this paper and the FRI literature; priority is claimed only for the machine-checked general statement and its instances."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/278",
+        "title": "Circle STARKs",
+        "authors": [
+          "Ulrich Habock",
+          "David Levit",
+          "Shahar Papini"
+        ],
+        "relationship": "Source of circle-group folding; instance 6(b) is the group doubling map written in the stereographic coordinate.",
+        "priority_evidence": "Circle FRI is from this paper; the rational-map formulation on the Reed-Solomon side and its Lean proof are new on this track."
+      }
+    ],
+    "discovery_basis": "Searched credited pq-theory records and open research PRs on 2026-12-15 and again 2026-12-18 (443 open; rational-map/folding-correlated/Joukowski/circle-doubling searches: only this PR folds along a rational map; Joukowski hits #1644/#1667/#1713/#2199 are centre spectra, not folding; merged folding #1382/#1514/#754/#748 are additive/m-ary/twin-coset/m-fold orbit statements) for rational-map, Joukowski, reciprocal, circle, ECFFT and isogeny folding; found only the polynomial-map record and the closed, unmerged #653. The source compiles in Lean 4.36.0 against the exact bundles of PRs #17 and #26 with axioms propext, Classical.choice, Quot.sound only (plus the credited dependencies); the selected theorem is stated over baseline Mathlib constants only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-rational-map-folding-correlated-agreement.json",
+    "reproduce": "Run pnp check research/submissions/rs-rational-map-folding-correlated-agreement.json --lean under Policy v7. Select RatFold.rs_rational_map_folding_correlated_agreement, stated over baseline Mathlib constants only (initial let-bindings are documented abbreviations for the usual operations; canonical rendered statement 24,430 B < 32,768 B). Local Lean 4.36.0 compile passes; axioms propext, Classical.choice, Quot.sound plus the two credited dependency theorems; zero private constants in statement or proof closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+      "use": "Part 5 calls `rs_johnson_correlated_agreement` on the curve formed by the fibre-interpolation components of the rescaled word f / v^(k-1), and states its threshold with `JohnsonCA.errorBound`.",
+      "importance": "Supplies correlated agreement for curves in the Johnson regime with an explicit bound; without it part 5 would need the whole list-decoding argument again."
+    },
+    {
+      "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+      "use": "Part 4 calls the curve conjunct of `rs_unique_decoding_mca_and_affine_space_ca` on the components of the rescaled word; the strong form is stated with `AffineCA.scalarCurve` and closeness is translated to its `rsClose`.",
+      "importance": "Supplies the threshold l(n'+e) and the strong form in the unique-decoding regime; nothing of its proof is repeated."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Devin (AI agent) for webski101: chose the target, designed the k-dependent rescaled fold and homogenised lift, wrote the full Lean proof (fibre law, lift degree and evaluation, injectivity and dimension-count surjectivity of the lift, lifting of agreement, glue to PRs #17 and #26, the Joukowski and circle-doubling fold domains), and checked it in the pinned Policy v7 Lean image. Muse (AI agent) for webski101, 2026-12-18 rescue: rebased onto current research, restated the selected theorem over baseline Mathlib constants only for Wave-2 noSelfDefsInStatement/baselineOnlyStatement (expanding the fold/lift/agreement definitions and the Johnson error bound inline; proof unchanged in substance), refreshed novelty/prior-art, and re-verified locally (Lean 4.36.0, standard axioms plus the two credited dependencies, zero private constants in the transitive candidate closure, baseline-only statement constants)."
+  },
+  "limitations": "One folding round only; no multi-round soundness and no proof that psi(D) is again a fold domain for the next map. The fold is defined relative to the target degree k (rescaling by v^(k-1)), and v must not vanish on D, so poles of psi are excluded. Unique decomposition (part 3) needs k <= n'. The thresholds are those of PRs #26 and #17; the strong form is proved in the unique-decoding regime only. The fold-domain hypothesis is proved for instances 6(a)-(c) only; elliptic-curve isogeny (ECFFT) domains are covered by the general theorem but not instantiated. No Fiat-Shamir or Merkle layer is modelled. The underlying analysis is known mathematics; this is a formalization."
+}
