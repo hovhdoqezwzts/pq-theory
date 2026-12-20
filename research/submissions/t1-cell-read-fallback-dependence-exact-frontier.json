@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: compressed cell classical-read fallback dependence exact frontier, empty sector leaks (formal)",
+  "claim": "For a nonempty finite answer type Y and the pinned VCVio classical cell read (readBranch/readMass over cellCompress), the read is not fallback-independent, exactly: for fallbacks f, f', accepted set s and cell vector v, readMass f s v - readMass f' s v = ((if f in s then 1 else 0) - (if f' in s then 1 else 0)) * ||(cellCompress Y *v v) none||^2, so the empty sector masquerades as the fallback answer and leaks exactly its decompressed empty-sector mass into the accepted set; fallback-independence for all v holds iff f in s iff f' in s (sharp: a single occupied basis cell witnesses dependence whenever exactly one fallback is accepted); and that leakage mass is exactly (card Y)^-1 * ||sum_y v (some y)||^2, the squared occupied-amplitude sum. 0 extra hypotheses beyond nonempty Y.",
+  "novelty": "Upstream VCVio CellRead proves readMass_eq/readMass_univ/readMass_empty and the compressed-oracle branch identification at fallback 0, but never classifies the dependence on the fallback parameter itself: readMass_empty is fallback-independent only because the empty basis cell has zero decompressed empty-sector amplitude. This result closes that gap with the exact dependence formula, the iff independence criterion with sharp occupied witness, and the closed-form leakage mass, so classical-read arguments in compressed-oracle collision/preimage proofs can see precisely when changing the empty-cell convention changes accepted-answer mass.",
+  "prior_art": [
+    {
+      "reference": "compressed phase-cell character group law (closed PR #2383, merit-rejected)",
+      "relationship": "product law for phaseCell operators; no classical read or fallback dependence"
+    },
+    {
+      "reference": "standard-oracle exact order and trace frontier (open PR #2398)",
+      "relationship": "iterate/order/trace of standardOracle; no readBranch/readMass analysis"
+    },
+    {
+      "reference": "Fourier shift-modulation exact frontier (open PR #2414)",
+      "relationship": "fourierMatrix intertwining identities; no classical-read fallback law"
+    },
+    {
+      "reference": "exact outcome resolution of compressed checked reads (closed PR #2255)",
+      "relationship": "checked-read projectors with validity bit; different read (checked vs ordinary fallback read), no fallback-dependence formula"
+    },
+    {
+      "reference": "VCVio Quantum.readBranch/readMass/readMass_eq (pinned baseline)",
+      "relationship": "definitions and mass formula used as baseline; fallback dependence, independence iff and leakage closed form are new"
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle QROM classical cell-read fallback dependence",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-20 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t1-cell-read-fallback-dependence-exact-frontier, readMass, readBranch, cell-read fallback or empty-sector fallback; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib), live open-policy rechecked 2026-12-20; statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-cell-read-fallback-dependence-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-cell-read-fallback-dependence-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports VCVio.Quantum.Oracle.Compressed.CellRead, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.Positivity."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact fallback-dependence formula, independence iff with sharp witness and leakage-mass closed form for the pinned VCVio classical cell read in Lean 4.36.0, and swept credited slugs, bricks and open/closed PR titles for prior art before submission."
+  },
+  "limitations": "Exact fallback-dependence of the one-cell classical read only; no multi-cell, multi-query collision/preimage bound is claimed. Local verification used a shim replicating the pinned cellAmp/cellCompress/readBranch/readMass definitions and readMass_eq because VCVio is not built in the local lake cache; hosted verification imports the pinned modules directly."
+}

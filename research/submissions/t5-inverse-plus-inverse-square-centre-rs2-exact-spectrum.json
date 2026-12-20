@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: inverse-plus-inverse-square centre x^-1+x^-2 vs RS(q-1,2) exact agreement spectrum, char 2/3 corrections (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of RS(q-1,2), the dimension-2 Reed-Solomon code of affine lines u+v*x on the punctured domain F\\{0}, against the inverse-plus-inverse-square centre x |-> x^-1 + (x^2)^-1, with no characteristic or field-size restriction. The Lean statement is fully inlined (no local definitions in the statement): it quantifies over the agreement-count function f, defined in the statement by f(u,v) = #{x in F\\\\{0} : u+v*x = (x+1)/x^2} (the centre written as (x+1)/x^2, equal to x^-1+(x^2)^-1 on the punctured domain), over q = |F|, and over the correction counts c2, c3 pinned by c2 <= 1 with c2 = 1 iff 2 != 0 in F, and c3 <= 1 with c3 = 1 iff 3 != 0 in F. Every line agrees with the centre in at most 3 positions. Writing c2 = #{t : 2*t = 1} and c3 = #{t : 3*t = 1} (c2 = 1 iff 2 != 0 in F and c3 = 1 iff 3 != 0 in F, so (c2,c3) is (0,1) in characteristic 2, (1,0) in characteristic 3 and (1,1) otherwise), the numbers N3, N2, N1, N0 of lines at agreements 3, 2, 1, 0 satisfy exactly 6*N3 + 6*q = q^2 + 6 + 3*c2 + 2*c3, 2*N2 + 3*c2 + 2*c3 + 4 = 3*q, 2*N1 + 2*q = q^2 + 2 + 3*c2 + 2*c3 and 6*N0 + 3*c2 + 2*c3 = 2*q^2 + 3*q. The proof bounds agreement by the roots of the cubic v*X^3 + u*X^2 - X - 1 and determines the spectrum from the first three factorial moments: a line through two centre points is unique, and three distinct centre points x, y, z are collinear exactly when 1/x + 1/y + 1/z = -1. The ordered collinear-triple count is q^2 - 6*q + 6 + 3*c2 + 2*c3 by an exact pair-indicator identity whose three degeneracy loci (the third point escaping to infinity, or coinciding with one of the two given points) overlap precisely on the c2 and c3 counts.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(q-1,2). The top level is governed by collinear triples of centre points with reciprocal-sum condition 1/x+1/y+1/z = -1; the pair count's three degeneracy loci overlap exactly on the characteristic correction counts c2, c3, which then propagate through all four spectrum levels, most sharply 2*N2 = 3*q - 4 - 3*c2 - 2*c3. Characteristic-free, including characteristics 2 and 3 where neighbouring centre spectra split into regimes or exclude small fields. Re-swept 2026-12-19: 528 credited research slugs (no inverse-plus-inverse-square centre), GitHub PR search for inverse-plus-inverse / x^-1+x^-2 centre (no same-centre PR); nearest are the credited inverse centre spectrum, the closed inverse-square centre PR #2125, and the open Joukowski list, with different spectra.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2125 (closed 2026-12-19, proof/bundle failed), inverse-square centre x^-2 vs RS(q-1,2)",
+      "relationship": "Centre x^-2 alone, characteristic not 2 or 3 and q >= 5, collinearity xy+yz+zx = 0. Here the centre is x^-1+(x^2)^-1 in every characteristic, collinearity is 1/x+1/y+1/z = -1, and characteristic 2/3 corrections c2, c3 appear at every level."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (merged), inverse centre x^-1 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Centre x^-1 on the full domain, quadratic agreement bound with a characteristic-two gap at agreement 3. Adding the (x^2)^-1 term moves to the punctured domain, a cubic bound, and a different four-level spectrum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1644 (open), Joukowski centre x+1/x vs RS(p,2) exact list at agreement 3",
+      "relationship": "Laurent centre x+x^-1 over prime fields, top list (p-1)/2. Here the centre is x^-1+(x^2)^-1 over every finite field and the full spectrum, not only the top list, is determined."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2179 (open), quadratic-reciprocal centre x^2+1/x vs RS(q,2) exact frontier",
+      "relationship": "Same punctured domain but centre x^2+x^-1 and only the agreement-3 classification (product condition u*v*w=-1). The centre and triple condition here are different and all four levels are computed."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(q-1,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 punctured instance is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records cover inverse, cubic, quartic, Joukowski, monomial, trace, norm and Frobenius centres; re-swept 2026-12-19 against 528 credited research slugs and GitHub PR search (inverse-plus-inverse, x^-1+x^-2). No same-centre record; the reciprocal-sum collinearity condition yields closed forms at every level with characteristic corrections."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-inverse-plus-inverse-square-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the inverse-plus-inverse-square centre agreement-spectrum proof: cubic agreement cap, reciprocal-sum collinearity criterion, pair-indicator triple count with characteristic 2/3 correction counts, and the exact four-level spectrum in every characteristic, stated via the local definitions agr/sc; verified locally with exact axioms."
+  },
+  "limitations": "Dimension exactly 2, domain exactly the nonzero field elements; spectrum stated through correction counts c2, c3 rather than three split closed forms. Exact centre spectrum at agreement at most 3; no Johnson-regime, capacity, or general list-decoding claim."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: compressed phase cell character exact frontier - injective dual-group homomorphism, adjoint/inverse, trace dichotomy, order iff (formal)",
+  "claim": "Stated over the pinned VCVio compressed phase cell Quantum.phaseCell (VCVio de1c84d6, Compressed/Phase: the one-cell action of the compressed phase oracle, S diag(chi) S with S = Quantum.cellCompress, behind the T1.4 reusable compressed-oracle library), for every finite abelian answer group Y. Contribution.t1_phase_cell_character_exact_frontier proves: (1) phaseCell is a group homomorphism from the Pontryagin dual AddChar Y C: phaseCell Y (chi + psi) = phaseCell Y chi * phaseCell Y psi; (2) its adjoint and inverse are character negation: (phaseCell Y chi)^H = phaseCell Y (-chi), and phaseCell Y chi * phaseCell Y (-chi) = phaseCell Y (-chi) * phaseCell Y chi = 1, so every phase cell is unitary; (3) the map is injective with exact fibers: phaseCell Y chi = phaseCell Y psi iff chi = psi, recovered from the empty-to-filled entries cellAmp Y * chi u; (4) phaseCell Y chi = 1 iff chi = 0; (5) the trace is an exact dichotomy: tr(phaseCell Y chi) = |Y| + 1 if chi = 0 and = 1 for every nontrivial character, so the trace alone detects triviality of the character; (6) exact power and order laws: phaseCell Y (n . chi) = (phaseCell Y chi)^n and (phaseCell Y chi)^n = 1 iff n . chi = 0. Together this is the complete exact frontier of the character-to-phase-cell embedding: an injective homomorphism of the dual group into the one-cell unitaries, with adjoint, fiber, identity, trace and order all classified exactly.",
+  "novelty": "New structural axis: the exact operator algebra of the pinned one-cell phase operator as a function of the character. Upstream defines phaseCell, proves it is the identity at the trivial character and computes its entries at nontrivial characters (Lemma 4.5 form). It does not state that chi |-> phaseCell Y chi is a group homomorphism, that it is injective, that its adjoint/inverse is character negation, the exact trace dichotomy |Y|+1 versus 1, or the power/order iff laws proved here. Searches found no credited slug or PR title on phaseCell, phase-cell, AddChar or the character-to-phase-cell map.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.phaseCell, phaseCell_zero, phaseCell_none_none, phaseCell_some_none, phaseCell_none_some, phaseCell_some_some, cellCompress_mul_self, conjTranspose_cellCompress (VCVio de1c84d6, Compressed/Phase and Compressed/Basic).",
+      "relationship": "Upstream defines the phase cell as S diag(chi) S, proves the trivial-character identity and the entry formulas at nontrivial characters. It does not state the homomorphism law in chi, injectivity/fiber classification, adjoint = negation, the trace dichotomy, or power/order laws; the entry formulas are used here only to recover the character."
+    },
+    {
+      "reference": "Credited bricks using phaseCell: PR #333 adaptiveCapacity, PR #331 optimum, PR #308 sharp, PR #298 merkle, PR #275 adaptiveEdge (recording-mass optima for controlled compressed phase queries).",
+      "relationship": "Those are database-level recording-mass bounds that consume phaseCell entries as a query action. This result classifies the one-cell operator family itself as an injective dual-group homomorphism with exact trace/order, a different object and statement."
+    },
+    {
+      "reference": "Credited qrom-cell-compression-eigenspace-classification (cellCompress eigenspaces); local reserves t1-one-cell-binary-event-exact-frontier (binaryFlipSet/flipCell/cellDiag) and t1-consistency-projector / t1-collision-potential frontiers.",
+      "relationship": "Those classify the compression operator, the diagonal binary-event/potential operators, the consistency projector and the collision potential. Here the object is the off-diagonal phase cell indexed by a character of the answer group, not any of those operators."
+    },
+    {
+      "reference": "Closed PR #438 measured fresh compressed phase cells (Fiat-Shamir prefix replay); closed PR #436 coherent Fourier decoder in the compressed QROM.",
+      "relationship": "Those are protocol-level replay/decoder results mentioning phase cells/Fourier decoding. Neither states the one-cell character homomorphism, fiber, trace or order classification proved here."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact frontier of the character-to-phase-cell embedding of the compressed phase oracle.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 491 credited research-branch submission slugs and 491 artifact files and 2092 open+closed PR titles (433 open, 1659 closed) of MuncleUscles/pq-theory, plus the 491 indexed bricks, for phaseCell, phase-cell, phase cell, AddChar, fourier and cellCompress terms: phaseCell/phase-cell/AddChar/cellCompress 0 matches in slugs and PR titles; phase cell only closed PR #438 and fourier only Keccak chi / Fourier decoder cards, distinguished above; bricks symbol search phaseCell matched 5 recording-mass cards (#333/#331/#308/#298/#275), distinguished above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-phase-cell-character-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.Phase] (pinned VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, byte-identical local checkout): timeout 180 lean --trust=0 on the artifact source with that import exits 0 with no warnings; #print axioms Contribution.t1_phase_cell_character_exact_frontier gives [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search over credited slugs, bricks and PR titles, proved the exact character-to-phase-cell frontier over the pinned Quantum.phaseCell declaration (dual-group homomorphism, adjoint/inverse by negation, injective fibers, identity iff, trace dichotomy, power/order iff), and wrote the complete Lean proof with local kernel verification."
+  },
+  "limitations": "The result classifies the one-cell phase operator family itself; it does not reprove the phase-oracle Lemma 4.5 action on databases, any commutator/leak bound, or any T1.1 collision bound that consume it, and it does not improve any constants. The answer type must be a finite abelian group, as in the pinned phase-oracle definition."
+}

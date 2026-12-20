@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: tensor zero-evading generator exact frontier - error composes as eps+eps'-eps*eps' and scalar case attains it",
+  "claim": "Directly over the pinned ArkLib@08dd9464 declarations CoreDefinitions.TensorGenerator_Explicit and CoreDefinitions.IsZeroEvadingGenerator (ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean), Contribution.result proves the exact tensor composition law for zero-evading proximity generators: for finite nonempty seed types S, S' with uniform samplers, finite output index types, a field F, and generators G, G' that are zero-evading with errors eps, eps' in the unit interval, (1) every nonzero test vector v on the product index type is orthogonal to the tensor generator output with probability at most eps + eps' - eps*eps' over the uniform product seed, i.e. the tensor generator is zero-evading with error eps + eps' - eps*eps'; and (2) the composition law is sharp: for scalar (Unit-indexed) generators g, g' and any nonzero constant test value c, the tensor orthogonality probability equals exactly p + p' - p*p' where p, p' are the factor orthogonality probabilities, so no smaller function of (eps, eps') bounds the tensor error in general. Zero self-definitions in the statement; this is the exact frontier of how zero-evading error composes under the pinned tensor generator used for tensor/interleaved mutual correlated agreement on the T5 ladder.",
+  "novelty": "Upstream ArkLib@08dd9464 defines TensorGenerator_Explicit and IsZeroEvadingGenerator in ProximityGenerator/Basic.lean and proves MCA-generator tensor transport in ProximityGenerator/TensorGenerator.lean, but states no zero-evading composition law for the tensor generator. The exact eps+eps'-eps*eps' upper frontier and the scalar equality case showing it cannot be improved as a function of (eps, eps') are new. Dedup 2026-12-19: pq-theory research tree 553 submission slugs contain no zero-evading or tensor-generator slug; GitHub PR search (open+closed) TensorGenerator_Explicit 0 hits, zero-evading tensor 0 hits, IsZeroEvadingGenerator only open #2356 (zero-code MCA equals zero-evading error at radius 0), zero-evading monomial spectrum open #2315 is a single-generator spectrum, not a composition law.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean (Generator, IsZeroEvadingGenerator, TensorGenerator_Explicit, poly_gen_is_zero_evading)",
+      "relationship": "Pinned definitions under study. Upstream proves polynomial generators are zero-evading (Schwartz-Zippel) but no tensor composition law; this result adds the exact eps+eps'-eps*eps' frontier with scalar sharpness."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/TensorGenerator.lean (isMCAGenerator_tensorGenerator, isMCAGenerator_tensorGenerator_tight)",
+      "relationship": "Upstream tensor transport for MCA generators (mcaError bounds). This submission is about the zero-evading error of the same tensor generator, a different predicate with an exact composition law; no MCA bound is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2315 zero-evading monomial generator exact spectrum; open PR #2356 zero-code MCA error equals zero-evading error at radius 0",
+      "relationship": "Nearest zero-evading submissions: #2315 prices one monomial generator's spectrum, #2356 identifies zero-code MCA error with zero-evading error. Neither composes two generators under TensorGenerator_Explicit; the composition frontier here is disjoint."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged t5-curve-mca-error-exact-frontier (univariatePowersGenerator mcaError vanishing frontier)",
+      "relationship": "Same ProximityGenerator.Basic anchor module and exact-frontier style, but about mcaError of the powers curve. This result is about IsZeroEvadingGenerator under tensor product, not an MCA error value."
+    }
+  ],
+  "research_direction": "Summit T5 proximity generators: exact zero-evading error composition under the pinned ArkLib tensor generator",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-19: pq-theory research tree 553 submission slugs contain no zero-evading or tensor-generator slug; GitHub PR search (open+closed) TensorGenerator_Explicit 0 hits, zero-evading tensor 0 hits, IsZeroEvadingGenerator only open #2356. Read pinned ArkLib@08dd9464 ProximityGenerator/Basic.lean definitions (IsZeroEvadingGenerator, TensorGenerator_Explicit) and upstream ProximityGenerator/TensorGenerator.lean MCA transport to identify the missing zero-evading composition law."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-tensor-zero-evading-generator-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-tensor-zero-evading-generator-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact tensor composition frontier for pinned ArkLib zero-evading proximity generators: eps+eps'-eps*eps' upper bound for every nonzero test vector and scalar equality sharpness, with zero self-definitions in the statement."
+  },
+  "limitations": "Zero-evading composition only: no MCA/mcaError bound, proximity-gap or list-decoding claim. Seed types are finite nonempty with uniform samplers; sharpness equality is stated for scalar Unit-indexed generators, and the general upper bound need not be attained for arbitrary index types."
+}

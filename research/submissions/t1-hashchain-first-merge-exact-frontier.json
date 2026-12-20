@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact first-merge frontier for pinned VCVio hash chains - reaching iff same-start or unique first merge, failure dichotomy, last-step sharpness",
+  "claim": "Over the pinned VCVio HashChain.foldlM_eq_some_same_or_first_merge (VCVio@27feb655), for arbitrary addressed partial steps, labels, a settled honest trajectory and a candidate: (1) the candidate reaches the honest endpoint iff it starts at the honest value or has a first-merge witness (prefix value distinct from honest at step k, merging into honest (k+1), every earlier prefix distinct); (2) any two first-merge witnesses have the same index and the same value; (3) if the candidate run fails (none) then candidate != honest 0 and no merge witness exists; (4) on the empty chain, reaching is equivalent to starting at the honest value; (5) for every n the merge-index bound is sharp: an explicit settled chain of length n+1 whose candidate first merges exactly at the last step n and reaches the endpoint. Exact iff, uniqueness, failure dichotomy and attained boundary for the WOTS+C/leanXMSS chain-extraction core (Summit T1).",
+  "novelty": "The pinned upstream theorem gives only the forward extraction direction (reaching implies same-start or a first merge). This submission proves the exact converse (same-start or any merge witness reaches, via settled-suffix transport), uniqueness of the first-merge index and value, the failure dichotomy, and that the merge-index bound is attained at the last step for every length. No credited artifact or open PR uses HashChain.foldlM_eq_some_same_or_first_merge (searched 2026-12-19); the nearest hash-chain work is checkpoint traversal capacity, a different invariant.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HashChain/Extraction.lean, HashChain.foldlM_eq_some_same_or_first_merge",
+      "relationship": "Pinned upstream declaration anchoring this bundle; it proves the forward direction only. The converse, witness uniqueness, failure dichotomy and sharpness examples are proved here and do not restate the upstream statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1577 (closed), two-level hash-chain checkpoint traversal capacity",
+      "relationship": "Signer-state checkpoint traversal capacity for leanXMSS/WOTS. Different question (storage/traversal splits) from candidate-versus-honest first-merge extraction; neither statement implies the other."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory wotsc-antichain-extraction-frontier and tagged-winternitz-qrom-chain-inversion (credited)",
+      "relationship": "WOTS+C antichain extraction and tagged chain inversion at the signature level. This bundle isolates the addressed-chain first-merge core underneath such arguments as an exact iff with unique witness; no checksum, antichain or QROM claim is made."
+    }
+  ],
+  "research_direction": "Summit T1 extraction library: exact first-merge characterization of addressed hash chains over pinned VCVio for WOTS+C/leanXMSS forgery extraction.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "VCVio@27feb655 HashChain/Extraction.lean is a small pinned module (only Mathlib.Data.List.Basic imported) whose single theorem is one-directional. Scans on 2026-12-19 found no credited slug, bricks entry or PR using it, so the exact frontier (converse, uniqueness, failure, sharpness) was formalized.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HashChain/Extraction.lean",
+        "title": "VCVio HashChain Extraction (pinned)",
+        "relationship": "Pinned upstream module providing HashChain.foldlM_eq_some_same_or_first_merge, the anchor declaration of this bundle.",
+        "priority_evidence": "Upstream pinned declaration; no priority claim over it, only over the exact-frontier closure proved here.",
+        "authors": [
+          "Alexander Hicks"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory research ledger and pull requests",
+        "relationship": "Priority scan target: credited artifacts, bricks index and PR titles searched before choosing this target.",
+        "priority_evidence": "2026-12-19: research tree 562 artifacts grep hashchain/first-merge/foldlm 0 hits; bricks.json grep hashchain/foldlM_eq_some 0 hits; GitHub PR search foldlM_eq_some_same_or_first_merge 0, HashChain extraction 0 (only closed #1577 checkpoint traversal, different invariant).",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hashchain-first-merge-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-hashchain-first-merge-exact-frontier.json; hosted Lean verifies the bundle (imports [VCVio.CryptoFoundations.HashChain.Extraction]) over Lean 4.36.0. Locally the exact pinned module was compiled from VCVio@27feb655 source against Mathlib fc4f59e5 oleans and the assembled source compiled with lean --trust=0, exit 0, axioms [propext, Classical.choice, Quot.sound], no sorry/native_decide/decide; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unused pinned VCVio HashChain extraction module in the ledger/bricks/PR scan, formalized the exact first-merge frontier (iff, uniqueness, failure dichotomy, empty-chain case, last-step sharpness) with AI assistance."
+  },
+  "limitations": "Abstract addressed chains over arbitrary partial steps: no concrete hash function, checksum/antichain condition, tweak separation or QROM bound is claimed. The forward extraction direction is the pinned upstream theorem; the new content is the converse, uniqueness, failure dichotomy and sharpness."
+}

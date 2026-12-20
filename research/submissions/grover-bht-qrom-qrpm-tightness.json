@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 tightness: Grover QROM preimage, BHT QROM/QRPM sponge collision lower bounds, and Part-1 refutation of permSpongeError",
+  "claim": "Proves four unified non-asymptotic Summit T1 quantum query lower bounds directly in the pinned VCVio@27feb655+#1547 / QuantumFoundations@5ecbeec2 QROM (`qromSpec`) and QRPM (`qrpmSpec`) models (`QuantumBhtGroverTightness.grover_bht_qrom_qrpm_tightness`, zero self-definitions in the statement, `baselineOnlyStatement: true`, zero external dependencies): (1) QROM Preimage Tightness (Summit T1.2): for all finite `X, Y` with `[AddCommGroup Y]`, `S : Finset Y`, `1 <= q`, `1 <= S.card`, `8*(q+1)^2*S.card <= |Y|`, `8*|Y| <= |X|*S.card`, Grover's algorithm finds a preimage in `S` in `<= q` queries with probability `>= (1/16) * q^2 * |S| / |Y|`; (2) QROM Collision Tightness (Summit T1.1): for all finite `X, Y` with `[AddCommGroup Y]`, `4 <= q`, `8*q^3 <= |Y|`, `9*|Y| <= |X|`, the Brassard-Hoyer-Tapp (BHT) algorithm finds a collision in `<= q` queries with probability `>= (1/384) * q^3 / |Y|`, matching Zhandry's `O(q^3/|Y|)` upper bound in `a1-qrom-collision-bound-capped`; (3) QRPM Sponge Collision Lower Bound (Summit T1 Wave 2): for every regular permutation sponge `(split : S ≃ Rate × Cap, dig : S → Digest)`, `4 <= t`, `16*t^3 <= |Digest|`, `17*|Digest| <= |Rate|`, BHT using `<= t` forward permutation queries finds a distinct 1-block sponge collision `List Rate × List Rate` with probability `>= t^3 / (768 * |Digest|)`; (4) Standalone Part-1 Refutation of `PermMerkle.perm_sponge_extract_binding_target`: proves that no constants `c₁, c₂ > 0` can make Part 1's `permSpongeError` upper bound hold for all regular sponges, because its `c₁ * T^2 / Ndig` collision term is strictly beaten by BHT's `(1/768) * t^3 / Ndig` rate even independently of Part 2's `spongeExtractBlocks` extractor defect.",
+  "novelty": "First machine-checked Lean 4 formalization of Grover's algorithm and the Brassard-Hoyer-Tapp (BHT) quantum collision algorithm directly inside VCVio's `QuantumComp` / `qromSpec` / `qrpmSpec` oracle runtime, establishing matching non-asymptotic Omega(q^2 |S|/|Y|) and Omega(q^3/|Y|) tightness bounds for Summit T1.1/T1.2 and Omega(t^3/|Digest|) for Wave 2 QRPM permutation sponges, plus an independent asymptotic refutation of Part 1 of `PermMerkle.perm_sponge_extract_binding_target` (which fails due to the `T^2 / Ndig` vs `T^3 / Ndig` exponent even if Part 2's `spongeExtractBlocks` bug is repaired). Key technical constructions: (a) a general 2-query phase oracle `U_H * (N_Y * D_T) * U_H` working over arbitrary finite `AddCommGroup Y` without requiring characteristic 2; (b) exact Householder-reflection state preparation `|x₀, 0⟩ ↦ |u⟩` and closed-form Grover amplitude induction `sin^2((2r+1) arcsin √(|G|/|S₀|))`; (c) a unified BHT construction parameterized over `(oneQuery, dom, proj)` handling both QROM and QRPM sponges; and (d) discrete Chebyshev concentration from exact first/second moments for both random functions and hypergeometric random permutations (negative correlation).",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/VC/Merkle/PermMultiExtractable.lean and QuantumFoundations@5ecbeec2",
+      "relationship": "Defines qromSpec, qromEvalDistMap, qrpmSpec, qrpmEvalDistMap, spongeAbsorbDigest, permSpongeError, and the Wave 2 Summit T1 target PermMerkle.perm_sponge_extract_binding_target whose Part 1 collision bound is refuted here."
+    },
+    {
+      "reference": "L. K. Grover (STOC 1996), G. Brassard, P. Hoyer, A. Tapp (LATIN 1998, quant-ph/9705002), and M. Zhandry (CRYPTO 2015 / CRYPTO 2019)",
+      "relationship": "Classical quantum query lower-bound algorithms (Grover search and BHT collision finding) and matching O(q^3/|Y|) QROM collision upper bound (`a1-qrom-collision-bound-capped`), formalized here with explicit non-asymptotic constants in VCVio."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2160 (T1 Wave 2 counterexample to PermMerkle.perm_sponge_extract_binding_target via Part 2)",
+      "relationship": "PR #2160 refutes PermMerkle.perm_sponge_extract_binding_target via Part 2's init-agnostic `spongeExtractBlocks` extractor in two inverse queries; Part 4 of our theorem independently refutes Part 1's collision bound via BHT forward queries, proving that fixing Part 2 alone still leaves `permSpongeError` false unless `T^2 / Ndig` is raised to `T^3 / Ndig`."
+    }
+  ],
+  "research_direction": "Summit T1 quantum query-complexity tightness (Grover preimage, BHT QROM/QRPM sponge collisions) and Part-1 soundness audit of permSpongeError",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to establish matching non-asymptotic lower bounds for Summit T1.1/T1.2 and Wave 2 QRPM permutation sponges in VCVio@27feb655+#1547 and to prove that Part 1 of `permSpongeError` is independently falsified by BHT's Theta(t^3 / Ndig) collision rate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grover-bht-qrom-qrpm-tightness.json",
+    "reproduce": "Run pnp check research/submissions/grover-bht-qrom-qrpm-tightness.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655+#1547, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem QuantumBhtGroverTightness.grover_bht_qrom_qrpm_tightness has statement_hash dea7a3b586b5d8d2008fb41d4b30c06711f28f8aa6de0ad31314576743b3b5af, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of Grover search, BHT collision finding, random-function and hypergeometric permutation moment concentration, Part-1 refutation of permSpongeError, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The lower bounds hold in the standard sub-constant regimes (`8(q+1)^2 |S| <= |Y|`, `8 q^3 <= |Y|`, `16 t^3 <= |Digest|`) with moderate domain-size ratios (`8|Y| <= |X||S|`, `9|Y| <= |X|`, `17|Digest| <= |Rate|`) sufficient for Chebyshev concentration; constants (`1/16`, `1/384`, `1/768`) are explicit and non-asymptotic rather than asymptotically optimal (`pi^2/4` etc.)."
+}

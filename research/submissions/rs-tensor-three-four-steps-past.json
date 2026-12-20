@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "RS tensor batching three and four steps past k + 3t <= n: grid bound prod|S_i| - prod(|S_i| - L), exact, never attained once every |S_i| > L >= t+2",
+  "claim": "Selected theorem RSTensorDeep.result (Lean 4.36.0, Mathlib, dependencies: our credited #460 and #585; axioms propext, Classical.choice, Quot.sound). Setting (#352/#377): words u_b, b in {0,1}^m, seeds z in a heterogeneous grid S_0 x ... x S_{m-1}, tensor word sum_b (prod_i z_i^{b_i}) u_b; a seed is close when its word agrees with a polynomial of degree < k off at most t points of the n-point domain D; JC = one set of at most t points off which every u_b agrees with a polynomial of degree < k. Credited #377 settles k + 3t <= n + 2 and records as open: 'three or more steps past (n <= k + 3t - 3, where rectangular Hankel pencils permit quadratic z-kernels) ... remain open'. Here L_3 = max(t+1, floor((n-1)/(t-1))) (#460, n = k + 3t - 3, t >= 5) and L_4 = max(t+1, floor(n/(t-1))) (#585, n = k + 3t - 4, t >= 7) are the exact single-line counts.\nThe statement is written over Mathlib only, with the joint-fit predicate, the batched word, the good-seed condition, the grid volume prod(|S_i| - L) and the cap floor((n + s - 4)/(t - 1)) as local lets (no file-local declaration in the statement; pp.all 31.9 KB); s = 3 is three steps past (n = k + 3t - 3, t >= 5), s = 4 four steps past (n = k + 3t - 4, t >= 7).\n(1) Interleaved reduction (any field, k + 2t <= n, L >= t + 1): a cap of L close seeds for single lines without joint fit is a cap for interleaved lines. Proof: unique decoding forces each close seed's decoders onto the component fits, and the error sets outside one seed are disjoint, so |Z||B| <= |Z| t + |B|.\n(2) Grid bound, s = 3 and s = 4 (any field, k >= 1): without JC at most prod |S_i| - prod (|S_i| - L_s) seeds of the grid are close (interleaved caps from (1) and #460/#585, #377's heterogeneous induction).\n(3) Stripes (any field, k + 2t + 1 <= n, every |S_i| >= t + 1): words on t + 1 points whose batched word at x is prod_i (z_i - g_i(x)) have exactly prod |S_i| - prod (|S_i| - (t+1)) close seeds and no JC. With (2): when L_s = t + 1 the threshold prod |S_i| - prod (|S_i| - (t+1)) is exact on every grid with sides >= t + 1, over every field and domain.\n(4) Non-attainment: if L_s >= t + 2 and every |S_i| > L_s (m + 2 >= 2 coordinates), strictly fewer than prod |S_i| - prod (|S_i| - L_s) seeds are close: the bound is never attained (cross lemma and plane decomposition, for any interleaved cap).\n(5) Fibre lift: at every length n with L_s >= t + 1 there are a prime field, a domain of n points and L_s seeds Z such that, for all further sides T_1, ..., T_m, the line of #460/#585 lifted along the first coordinate makes every seed of Z x T_1 x ... x T_m close without JC: the bound (the whole grid, |S_0| = L_s) is attained.\n(0) Non-vacuity: #460's ZMod 29 witness (n = 29, k = 17, t = 5, L_3 = 7) and #585's ZMod 61 witness (n = 54, k = 37, t = 7, L_4 = 9) meet the hypotheses of (4) with every side the whole field.\nSummit T5: extends #143/#352/#377 to three and four steps past.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory records on the research branch and the ledger reports. The tensor/interleaved records stop at two steps past: #143 (k + 3t <= n), #352 (one step past, equal sets), #377 (two steps past, heterogeneous; it records three or more steps past as open). No record treats tensor or interleaved batching three or four steps past. New here: the reduction from single-line caps to interleaved caps (any k + 2t <= n, L >= t + 1), which turns every exact line count into a tensor bound; the bounds three and four steps past; the stripe family attaining prod |S_i| - prod (|S_i| - (t+1)) on every grid (any field, k + 2t < n), which makes the threshold exact in the survival regime; attainment by fibre lift at every length in the failure regime; non-attainment when every side exceeds L >= t + 2.",
+  "limitations": "Three steps past needs t >= 5 and four steps past t >= 7 (the hypotheses of #460 and #585; at t = 4 three steps past #460 shows the line count is larger). Exactness: survival regime (L = t + 1) on every grid with sides >= t + 1 and every domain; failure regime (L >= t + 2) only through the fibre lift (|S_0| = L, the whole grid close), over some prime field (Dirichlet primes, as in #460/#585), not over a prescribed field; when every side exceeds L >= t + 2 the bound is strict and the exact value is not determined. Five or more steps past is not treated (#460 is in the closure, and the five-steps record would bring its own tree). The cross-lemma part and #377's het_aux/hcomb are copied (from our open #1146/#1243 and from #377, where they are private), so no further dependency is declared. Hamming correlated agreement over Mathlib polynomials; no mutual or Johnson form, no protocol soundness, not ArkLib.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Credited (another contributor): heterogeneous tensor batching up to two steps past; its open question 'three or more steps past ... remain open' is settled here for three and four steps past (t >= 5, t >= 7). Its heterogeneous induction (tensor_prod_grid_aux, private there) is copied as het_aux."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/460",
+      "relationship": "Our credited dependency: exact single-line count three steps past and its attaining lines at every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/585",
+      "relationship": "Our credited dependency: exact single-line count four steps past and its attaining lines at every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Credited (another contributor): equal-set tensor batching one step past."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1243",
+      "relationship": "Our open PR: plane decomposition and non-attainment for any interleaved cap; reused (copied) here for three and four steps past."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1146",
+      "relationship": "Our open PR: cross lemma for bilinear batches, copied."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement and tensor batching; this record gives exact tensor thresholds three and four steps past its unique-decoding regime.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Unique decoding forces the decoders of an interleaved line once each component fits jointly, and the misfit points are counted by the same double counting as the cross lemma; so the exact single-line counts of #460 and #585 become interleaved caps, and #377's induction gives the tensor bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-tensor-three-four-steps-past.json",
+    "reproduce": "Run pnp check research/submissions/rs-tensor-three-four-steps-past.json --lean, or submit a claim for hosted Lean. Selected theorem: RSTensorDeep.result (dependencies pr-460, pr-585)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-460-3457a9b5492d-411b5c4a477d",
+      "use": "Its selected theorem RSLineThreePast.result: component 1 (single-line count max(t+1, floor((n-1)/(t-1))) three steps past, t >= 5) is the line cap (scap3, cap3); component 4 (attaining line at every length) is lifted in Fibre3Stmt; component 5 (ZMod 29 witness) gives the non-vacuity instance.",
+      "importance": "Supplies the three-steps-past line count and its attaining lines."
+    },
+    {
+      "id": "pr-585-e5173686131a-42ada4a02934",
+      "use": "Its selected theorem RSLineFourPast.result: component 1 (single-line count max(t+1, floor(n/(t-1))) four steps past, t >= 7) is the line cap (scap4, cap4); component 4 (attaining line at every length) is lifted in Fibre4Stmt; component 5 (ZMod 61 witness) gives the non-vacuity instance.",
+      "importance": "Supplies the four-steps-past line count and its attaining lines."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the reduction from single-line to interleaved caps and the stripe family, combined them with #377's heterogeneous induction, our line counts three and four steps past and our cross-lemma plane bound, and formalized everything in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

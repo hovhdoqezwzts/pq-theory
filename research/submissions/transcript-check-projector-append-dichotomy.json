@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact append dichotomy of transcript check projectors: P_l P_m = P_(l++m), compressed append law, zero iff inconsistent, absorption frontier",
+  "claim": "For the pinned VCVio compressed-oracle transcript check projector (VCVio de1c84d6, Quantum.checkProjector, Quantum.compressedCheckProjector, Quantum.Database) and prescribed query logs l m over a finite key type with nonempty finite answer type: (1) Quantum.checkProjector Y l * Quantum.checkProjector Y m = Quantum.checkProjector Y (l ++ m); (2) the compressed conjugates obey the same append law, Quantum.compressedCheckProjector l * Quantum.compressedCheckProjector m = Quantum.compressedCheckProjector (l ++ m); (3) the product is zero iff the appended prescription l ++ m is inconsistent (OracleSpec.QueryLog.Consistent fails); (4) absorption frontier: Quantum.checkProjector Y l * Quantum.checkProjector Y m = Quantum.checkProjector Y l iff every database satisfying every prescription in l already satisfies every prescription in m. So composing transcript checks is exactly appending prescriptions, in both the database basis and the compressed basis, with an exact inconsistency dichotomy and an exact redundancy criterion for the second check.",
+  "novelty": "Upstream VCVio proves only single-log facts: checkProjector idempotence, the empty-log identity, vanishing for an inconsistent log and non-vanishing for a consistent log, plus the compressed conjugate's idempotence and the P P-hat P angle identity. No product of two different transcript projectors, no append law in either basis, no zero-iff-inconsistent dichotomy for a composed check, and no absorption/redundancy characterization is stated upstream. This is a reusable compressed-oracle library theorem on the T1 ladder: sequential transcript checks in a QROM proof compose by appending query logs, the compressed (superposition-oracle) checks compose the same way, and a second check is redundant exactly when the first prescription already implies it on every database. It is a different family from the collision flip-set dichotomy (which answers flip a database event), from the subset-compression group law (how subset compression operators multiply), and from transcript-consistent dimension counts (the rank of one projector); this result is the exact composition algebra of two transcript checks, with no probability or dimension bound claimed.",
+  "prior_art": [
+    {
+      "reference": "VCVio de1c84d6 Compressed/Consistency.lean: checkProjector_mul_self, checkProjector_nil, checkProjector_eq_zero_of_not_consistent, checkProjector_ne_zero, compressedCheckProjector_mul_self, checkProjector_mul_compressedCheckProjector_mul_checkProjector",
+      "relationship": "Upstream single-log idempotence, empty-log, vanishing/non-vanishing and the P P-hat P angle identity; this result adds the two-log append product law in both bases, the composed zero-iff-inconsistent dichotomy and the absorption frontier in one theorem."
+    },
+    {
+      "reference": "Closed pq-theory PR #1425 transcript-consistent dimension exactly (|Y|+1)^(|X|-d) if consistent else 0",
+      "relationship": "Rank/dimension of a single transcript-consistent projector; this result is about composing two transcript checks (append product, compressed append, redundancy criterion), not the dimension of one projector."
+    },
+    {
+      "reference": "Closed pq-theory PR #1181 semi-classical QROM oracle projector algebra and exact query-magnitude frontier (invalid, 0 points in evidence index)",
+      "relationship": "Semi-classical oracle projector algebra for query magnitude; this result is the exact append algebra of the pinned VCVio checkProjector/compressedCheckProjector over prescribed query logs, anchored to those upstream declarations."
+    },
+    {
+      "reference": "Same-account pq-theory #1648 compressed-oracle collision flip-set exact dichotomy and #1899 compressed-oracle subset-compression group law",
+      "relationship": "Different families: #1648 classifies answers flipping the collision event of a database, #1899 classifies how subset compression operators multiply; this candidate classifies how two transcript check projectors compose by appending prescriptions."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact append dichotomy of compressed-oracle transcript check projectors over pinned VCVio",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-16: pq-theory research tree 964 paths (not truncated), 477 submissions, slug hits check-projector/checkprojector/append/projector zero, transcript only qrom-freeze-classical-transcript and sponge-adaptive-prefix-transcript-law, no bricks paths; evidence index 1181 entries (476 credited) with checkProjector/compressedCheckProjector/transcript projector/append dichotomy/check projector/consistency projector zero title hits; GitHub search on MuncleUscles/pq-theory: checkProjector total 1 (closed #1425 dimension), compressedCheckProjector total 1 (closed #1425), slug total 0, consistency projector total 1 (closed #1425), nearest neighbours distinguished in prior_art. Pinned VCVio de1c84d6 definitions of checkProjector, compressedCheckProjector, Database and lemmas checkProjector_apply, checkProjector_ne_zero, checkProjector_eq_zero_of_not_consistent, compressAll_mul_self verified in local pinned checkout text."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/transcript-check-projector-append-dichotomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/transcript-check-projector-append-dichotomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the transcript check-projector append-dichotomy family after the three-gate check (avoiding the occupied instability frontier, truncated-dimension, one-cell eigenspace, collision flip-set and subset-compression families), formulated the anchored four-clause exact classification over pinned VCVio Quantum.checkProjector/compressedCheckProjector/Database with zero self-defined wrappers in the root statement, and assembled the anchored proof from upstream public lemmas checkProjector_apply, checkProjector_ne_zero, checkProjector_eq_zero_of_not_consistent and compressAll_mul_self. AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "Finite key and answer types with decidable equality and nonempty answer type Y (needed for the compressed conjugate append law via compressAll_mul_self); the statement is the exact composition algebra of transcript check projectors only, with no probability, instability, potential, dimension or query-bound estimate claimed. Anchored source compiled locally against pinned VCVio de1c84d6 (Lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound); hosted Lean is the deciding check."
+}

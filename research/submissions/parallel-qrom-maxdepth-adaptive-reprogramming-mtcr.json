@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Parallel-QROM (MAXDEPTH) adaptive reprogramming (GHHM21), tight multi-user s-stage adaptive-CMA M-TCR, and matching k-wide parallel tightness",
+  "claim": "Proves a unified three-part theorem in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 parallel QROM (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromAdaptiveReprogramming.parallel_qrom_maxdepth_adaptive_reprogramming_and_mtcr`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): For arbitrary finite types `AuxDom, Tag, Rand` (`[Nonempty Rand]`), `Msg`, finite hash group `Y` (`[AddCommGroup Y]`), and combined oracle domain `Dom = AuxDom ⊕ (Tag × Rand × Msg)`: (1) General `s`-Stage Parallel-QROM (`MAXDEPTH`) Adaptive Reprogramming (`GHHM21` in `MAXDEPTH`): for any number of adaptive signing stages `s`, any per-stage parallel depth/work budgets `(q k, Q k)` (`IsTotalQueryBound (q k)` and `IsPointBound (Q k)`), any reply function `replyFn`, any initial state `ρ`, and any winning predicate `win`, the Real `s`-stage adaptive game probability `realProb` and the Pre-Sampled-Digest Reprogrammed game probability `reprogProb` satisfy two-sided square-root indistinguishability `realProb^(1/2) ≤ reprogProb^(1/2) + err` and `reprogProb^(1/2) ≤ realProb^(1/2) + err`, where `err = (4 * (∑ k, q k) * (∑ k, Q k) / |Rand|)^(1/2)` — with zero multiplicative loss in `s` or `|Tag|`; (2) Tight Multi-User `s`-Stage Adaptive-CMA Parallel-QROM (`MAXDEPTH`) `M-TCR`: for any `s`-stage adaptive parallel adversary with stage budgets `(q k, Q k)` (`qTot = ∑ q k`, `QTot = ∑ Q k`) and final stage budget `(q_f, Q_f)` receiving `(r (tag_k), extraReply H_aux tag_k (r tag_k) m_k (H (inr (tag_k, r tag_k, m_k))))` at every adaptive signing query, the real probability `p` of outputting a valid target collision `(tag*, R*, m*)` against any signed `(tag*, r₀, m₀)` with `(R*, m*) ≠ (r₀, m₀)` satisfies `p ≤ 1` and `p^(1/2) ≤ (1 + (4 * (qTot + q_f) * (QTot + Q_f))^(1/2)) / |Y|^(1/2) + (4 * qTot * QTot)^(1/2) / |Rand|^(1/2)` (equivalently `p ≤ min 1 (((1 + 2 * ((qTot + q_f) * (QTot + Q_f))^(1/2)) / |Y|^(1/2) + (4 * qTot * QTot / |Rand|)^(1/2))^2)`) — with zero multiplicative loss in `s` or `|Tag|`; (3) Matching 1-Round `k`-Wide Parallel Tightness Witness: for `AuxDom = Tag = Msg = Unit` and every `k ≤ |Rand|`, an explicit 1-round `k`-wide (`q = 1, Q = k`) parallel distinguisher attains exact `realProb = k / |Rand|` and `reprogProb = k / (|Rand| * |Y|)`, matching the `(4 q Q / |Rand|)^(1/2)` rate of Part 1 up to a universal constant factor for `|Y| ≥ 2`.",
+  "novelty": "First machine-checked Lean 4 formalization of `s`-stage adaptive reprogramming (`GHHM21`) and tight multi-user adaptive-CMA multi-target collision resistance (`M-TCR`) in the parallel (`MAXDEPTH`, `q * Q`) Quantum Random Oracle Model, together with a matching 1-round `k`-wide parallel tightness witness. All prior verified results in `pq-theory` (including PRs #1037, #1326, #1692, #1703) treat only sequential QROM/QRPM (`q^2`), while parallel-QROM XMSS/WOTS reductions so far use non-adaptive signing schedules. The proof establishes: (i) a vertical-Kraus post-instrument square-root hybrid bound for parallel batch queries (`qromBatchSpec`), (ii) a `(s + 1)`-stage adaptive telescoping hybrid via Cauchy-Schwarz over `Fin s` (eliminating any `s` or `|Tag|` factor) plus an exact `H`/`H_fresh` involution and pre-sampled-digest bijection `dStar`, (iii) an adaptive-CMA `M-TCR` reduction combining Part 1 with a `Safe × (CombDom → Y)` constant-fiber coupling (`avg_mixSafe`), `(s + 1)`-stage marked-output telescoping over `Fin (s + 1)`, and valid-history reachability, and (iv) an explicit 1-round `k`-wide classical-register parallel distinguisher with exact closed-form real and reprogrammed probabilities.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Parallel.lean, VCVio/Quantum/Comp/Hybrid.lean, VCVio/Quantum/Foundations/Hybrid.lean, VCVio/Quantum/Comp/ChargeWeight.lean, VCVio/Quantum/Comp/RoundBound.lean, and QuantumFoundations@5ecbeec2",
+      "relationship": "Provides the parallel QROM runtime (`qromBatchSpec`, `parallelOracleRuntime`, `IsTotalQueryBound`, `IsPointBound`), square-root hybrid machinery, and charge/weight primitives built on directly here."
+    },
+    {
+      "reference": "A. Grilo, K. Hövelmanns, A. Hülsing, C. Majenz (ASIACRYPT 2021, GHHM21: Tight Adaptive Reprogramming in the QROM) and A. Hülsing, M. Kudinov, E. Kirshanova, C. Majenz (CRYPTO 2022)",
+      "relationship": "Establishes sequential QROM adaptive reprogramming and tight adaptive-CMA M-TCR; here lifted to the parallel MAXDEPTH QROM (`q * Q` instead of `q^2`) with explicit non-asymptotic constants, zero `s` or `|Tag|` loss, and a matching `k`-wide parallel tightness witness."
+    },
+    {
+      "reference": "Merged pq-theory sequential QROM/QRPM reprogramming and M-TCR proofs (PRs #1037, #1326, #1692, #1703) and parallel second-preimage lower bound (PR #1348)",
+      "relationship": "Closest prior formalizations in pq-theory; those cover sequential QROM adaptive reprogramming / M-TCR (`q^2`) or single-stage non-adaptive parallel second-preimage, whereas this theorem proves multi-stage adaptive reprogramming, adaptive-CMA M-TCR, and matching parallel tightness directly in parallel MAXDEPTH QROM."
+    }
+  ],
+  "research_direction": "Summit T1 parallel-QROM (MAXDEPTH) adaptive reprogramming (GHHM21) and tight multi-user adaptive-CMA M-TCR",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to lift Summit T1 QROM adaptive reprogramming (GHHM21) and multi-user adaptive-CMA M-TCR from sequential QROM (`q^2`) to the parallel `MAXDEPTH` QROM (`q * Q`) with explicit non-asymptotic constants, zero `s`/`|Tag|` loss, and a matching `k`-wide parallel tightness witness directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-adaptive-reprogramming-mtcr.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-adaptive-reprogramming-mtcr.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromAdaptiveReprogramming.parallel_qrom_maxdepth_adaptive_reprogramming_and_mtcr has statement_hash 776b6eebccaca8ed610c245f53792bb6c50b5ae5d5f0426dd1a825958bb6d3d7, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the vertical-Kraus parallel hybrid engine, s-stage parallel-QROM adaptive reprogramming theorem, tight multi-user s-stage adaptive-CMA M-TCR reduction, matching 1-round k-wide parallel tightness witness, unified baseline-only top-level theorem, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Each tag is signed at most once across the `s` adaptive stages (repeat queries to an already-signed tag are ignored in the history update, matching stateful/tag-indexed multi-user signatures such as XMSS/SPHINCS+ randomized hashing). Part 3 instantiates the matching tightness witness for `AuxDom = Tag = Msg = Unit` and `s = 1`, `q = 1`, `Q = k ≤ |Rand|`."
+}

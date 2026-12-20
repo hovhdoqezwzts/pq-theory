@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: DeterminedByAgreement exact threshold, interleaving dichotomy and zero classification",
+  "claim": "Summit T5 Reed-Solomon proximity / correlated-agreement direction, anchored to pinned ArkLib@08dd9464 Code.DeterminedByAgreement and the interleaved module code C^⋈κ (ArkLib.Data.CodingTheory.InterleavedCode.ExactAgreement, the Wave-2 exact-agreement transfer underlying interleaving stability of MCA). One theorem proves the exact frontier of agreement determination for an arbitrary module code C of length n over any field and alphabet module: (1) threshold classification: C is determined by a agreements iff every nonzero codeword has support weight wt with n < a + wt, i.e. the least such a is exactly n - d + 1 for minimum weight d, with both directions sharp; (2) interleaving dichotomy: the interleaved code C^⋈κ is determined by a agreements iff κ is empty or C itself is, so interleaving never lowers the determination threshold for a nonempty row type and collapses it exactly when there are no rows; (3) zero-threshold classification: C is determined by 0 agreements iff C is the zero code. These are the exact boundaries the exact-agreement / projection-bad transfer (uniformExactAgreement_iff_encard_le) is stated under.",
+  "novelty": "DeterminedByAgreement has zero hits in credited slugs (research tree 1156 entries untruncated, 573 submission slugs, determined/module-code slug hits 0 at 2026-12-19 rescan), bricks (3521, generated 2026-12-19T11:33Z, determinedbyagreement/exactagreement/isprojectionbad hits 0) and GitHub open+merged+closed PR search (DeterminedByAgreement 0, interleaving determined 0). Open #2452/#2438 state MCA/caError quantization frontiers and open #2356 the zero-code MCA value; credited exact-agreement slugs are Reed-Solomon centre/pencil spectra. None states the determination-threshold classification, the empty/nonempty interleaving dichotomy, or the zero-threshold classification of pinned Code.DeterminedByAgreement. Upstream proves only the forward interleaving transfer; the converse, the weight threshold iff and the zero classification are new here.",
+  "limitations": "This does not prove any MCA bound, list-size bound or milestone estimate; it classifies exactly when the DeterminedByAgreement hypothesis of the pinned exact-agreement transfer holds, in terms of minimum support weight, interleaving row type and the zero code. Local verification is in assembled form against pinned ArkLib@08dd9464 ExactAgreement with lean --trust=0, axioms propext, Classical.choice, Quot.sound only, triviality probe fallen 0/3.",
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact agreement, interleaving stability and MCA transfer.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Code.DeterminedByAgreement.moduleInterleavedCode and Code.uniformExactAgreement_iff_encard_le (pinned upstream)",
+      "relationship": "Upstream proves determination passes from C to C^⋈κ and, under determination, uniform exact agreement iff projection-bad seeds are few. This submission proves the converse interleaving direction with the empty-row dichotomy, the exact weight threshold iff, and the zero-threshold classification; no uniform-agreement count is restated."
+    },
+    {
+      "reference": "pq-theory PR #2452 ArkLib affine/scalar MCA errors quantization bounds (open)",
+      "relationship": "States when affine/scalar MCA errors attain quantization bounds. Distinct object: no mcaError value is claimed here; the quantity classified is the agreement-determination threshold of an arbitrary module code."
+    },
+    {
+      "reference": "pq-theory PR #2438 exact quantization and saturation frontier of pinned ArkLib caError (open)",
+      "relationship": "States caError is zero or at least 1/|S| and equals 1 iff a non-joint stack exists. Here there is no probability or caError; determination is classified by support weight and interleaving row type."
+    },
+    {
+      "reference": "pq-theory PR #2356 zero-code MCA error equals zero-evading error at radius 0 (open)",
+      "relationship": "Computes an MCA error value for the zero code. The zero code appears here only as the exact class of codes determined by 0 agreements, for arbitrary codes and thresholds; no MCA error is computed."
+    },
+    {
+      "reference": "credited t5-affine-scalar-mca-error-exact-frontier and arklib-subspace-design-profile-frontier-exact (research branch)",
+      "relationship": "Credited MCA-error and subspace-design profile frontiers. Neither mentions DeterminedByAgreement, its weight threshold, or the interleaving dichotomy proved here."
+    },
+    {
+      "reference": "credited rs-affine-pencil-all-degrees-exact-agreement and char2-additive-coset-fri-folding-exact-agreement-threshold (research branch)",
+      "relationship": "Credited Reed-Solomon centre/pencil exact-agreement spectra for concrete RS codes. Here the code is an arbitrary module code over any alphabet module and the result is the general threshold classification, not an RS agreement spectrum."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/InterleavedCode/ExactAgreement.lean",
+        "title": "ArkLib ExactAgreement: DeterminedByAgreement, IsProjectionBad, UniformExactAgreement",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned pq-theory Wave-2 library anchor (ArkLib@08dd9464 in policy 45d4a230). Imports ArkLib.Data.CodingTheory.InterleavedCode.ExactAgreement; statement cites Code.DeterminedByAgreement and the interleaved code C^⋈κ.",
+        "priority_evidence": "ArkLib commit 08dd9464 (pq-theory open-policy.json libraries, changelog 2026-12-18)"
+      }
+    ],
+    "discovery_basis": "Independent derivation from the pinned ArkLib ExactAgreement definitions after the 2026-12-18 Wave-2 milestone announcement; collision search covered credited research-tree slugs (1156 entries, 573 submissions), bricks.json (3521, 2026-12-19) and GitHub open/merged/closed PR titles by theorem and family keywords, which cannot exclude differently-worded statements in unindexed venues."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-determined-by-agreement-threshold-interleaving-frontier.json",
+    "reproduce": "Assemble import ArkLib.Data.CodingTheory.InterleavedCode.ExactAgreement plus artifact source (no import line in source), compile with Lean 4.36.0 lean --trust=0 against ArkLib@08dd9464, check #print axioms Contribution.result is within propext, Classical.choice, Quot.sound, then pnp format and pnp check the submission record."
+  },
+  "attribution": {
+    "wallet": "0xD5FF8152f3B7A878007EDe74F71862338C233698",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Threshold classification, interleaving dichotomy, zero-threshold classification, Lean proof and collision search."
+  }
+}

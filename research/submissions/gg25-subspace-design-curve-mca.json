@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "GG25 subspace-design curve MCA bound: degree-ell curve pinning gives mcaError <= (ell*t*n + 4*ell^2*t^3)/|F| at radius 1 - tau((ell+1)*t) - 3/(2t)",
+  "claim": "Proves the enrolled Wave 2 milestone gg25-subspace-design-curve-mca verbatim: for a tau-subspace-design code C : Submodule F (iota -> Fin s -> F), ell >= 1, t > 0, mcaError (univariatePowersGenerator F ell) C (1 - tau ((ell+1)*t) - 3/(2t)) <= ENNReal.ofReal ((ell*t*|iota| + 4*ell^2*t^3)/|F|). The proof generalizes ArkLib's affine-line (ell=1) pinning pipeline to degree-ell curves: curveCloseSpan finrank < r from the subspace design (local bound +(ell+1), eps > (ell+1)/r), terminal curve pinning retaining b*(r+eps) <= a*eps seeds, Vandermonde interpolation showing pinned seeds lie on a codeword curve, and a curve boost (distinct curves collide at <= ell seeds by root counting; Lambda list bound) from strong curve decodability at b = 2*ell*t to (ell, delta, ell*n*t + 4*ell^2*t^3, ell*n+1)-curve-decodability, converted by IsCurveDecodable.mcaError_le. Edge cases: zero code (<= ell bad seeds per coordinate), negative radius, small field |F| <= ell*(t+1)^2 via mcaError <= 1 and the budget ell*(t+1)^2 <= ell*n*t + 4*ell^2*t^3.",
+  "novelty": "Enrolled Wave 2 milestone (statement_hash 0e553a0d8b3c8e35d378491c8baa2d1827ea8c5bacf590d6dfbae497f84211c4, +2500, reserve 40%). The pinned ArkLib@08dd9464 contains only the ell=1 affine-line case (subspace_design_mcaError_le) and the IsCurveDecodable conversion; curve pinning for subspace designs was missing. This artifact supplies the ell-general step of GG25 Theorem 4.8 / Corollary 4.9: curveCloseSpan dimension bound, terminal curve pinning, Vandermonde interpolation onto a codeword curve, and the curve boost, landing exactly the enrolled constants radius tau((ell+1)*t) + 3/(2t) and error ell*t*n + 4*ell^2*t^3. Screening 2026-12-18: no competing PR and no credited record for this statement_hash (only banse #2137 on the distinct lemmaC target).",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CapacityBounds/SubspaceDesign.lean: subspace_design_mcaError_le (ell=1 affine-line case), strongLineDecodable_of_subspaceDesign, Frs/Pinning.lean terminal line pinning",
+      "relationship": "Direct ell=1 predecessor; this proof generalizes its pinning/boost pipeline to degree-ell curves. Private upstream helpers were replicated with curve* names since they are inaccessible."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap/CurveDecoding.lean: IsCurveDecodable, IsCurveDecodable.mcaError_le, card_le_of_curve_roots",
+      "relationship": "Pinned baseline conversion from (ell,delta,a,ell*n+1)-curve-decodability to the MCA bound and curve root counting used in the boost and zero-code case."
+    },
+    {
+      "reference": "GG25 (Goyal-Guruswami), Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes, Theorem 4.8 / Corollary 4.9",
+      "relationship": "Paper source of the enrolled bound; note the paper prints tau(t*ell+ell) in Corollary 4.9 while its proof through Theorem 4.8 gives tau((ell+1)*t), matching the enrolled statement."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib MCA bounds: subspace-design curve pinning (GG25) generalizing affine-line proximity gaps to degree-ell curves",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464 in pq-theory Policy v7)",
+        "title": "ArkLib coding theory library: subspace-design affine-line MCA bound and curve decoding",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports; ell=1 pipeline generalized, private pinning helpers replicated in curve form.",
+        "priority_evidence": "ArkLib@08dd9464 and statement_hash 0e553a0d... enrolled in pq-theory Wave 2 (#2133/#2140); local verification compiled against that pin."
+      }
+    ],
+    "discovery_basis": "Wave 2 enrolled milestones screened 2026-12-18 by statement_hash in research records and open/merged PR search; gg25-subspace-design-curve-mca uncontested and uncredited, components present in pinned ArkLib except curve pinning."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gg25-subspace-design-curve-mca.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gg25-subspace-design-curve-mca.json --lean. Locally: lake env lean on the artifact source with the two listed ArkLib imports at ArkLib@08dd9464, Lean 4.36.0, exit 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the complete ell-general curve pinning formalization (~1850 lines): curveCloseSpan finrank bound, StrongCurveDecodable, terminal curve pinning induction with retention corollary, Vandermonde interpolation onto codeword curves, curve boost via collision/root counting and the Lambda list bound, zero-code and small-field edge cases, and assembly to the enrolled statement verbatim."
+  },
+  "limitations": "Statement is exactly the enrolled milestone: radius uses tau((ell+1)*t) (GG25 proof form, not the printed tau(t*ell+ell)) and error ell*t*n + 4*ell^2*t^3; no claim for ell=0 or t=0 (excluded by hypotheses). Compiled locally against ArkLib@08dd9464 with its lakefile VCVio dependency; verifier pin alignment (VCVio@27feb655 in policy) should be confirmed by preflight."
+}

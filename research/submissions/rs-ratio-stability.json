@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: exact puncturing defect and ratio stability for affine RS lists at the centre x² − a/x",
+  "claim": "Let D be any n nonzero points of a finite field and a nonzero. Let L count affine decoders mx+b agreeing with x²−a/x in at least three positions of D. Lean uses the equivalent cleared equation x³=mx²+bx+a. Write R for the number of ordered pairs x,y in D with x²y=a and C for the number of cube roots of a in D. Let M count ordered pairs x,y in D with a/(xy) outside D. Then\n6L+3R+M = n²+2C.\nFor every u,v in D, Lean directly bounds the number of x in D with ux/v outside D by M. Consequently the same left side with M replaced by the number of x in D with ux/v outside D is at most n²+2C. Thus even one poorly preserved ratio certifies a list loss. In particular at M=0 every such dilation preserves D. For D the full nonzero field the identity gives 6L=n²−3n+2C. Three agreements are below the degree-one sqrt(n) benchmark when n>9.\n\nEach ordered distinct product triple specifies a split monic cubic, hence a decoder with an ordered pair of its hits. Conversely two hits force the residual root, which must be the third hit. This gives six markings per decoder. Inclusion-exclusion corrects the three repeated-root diagonals. For stability, if ux/v escapes, either a/(ux) already escapes or its completion against v escapes. Tag those failures by u and v respectively to keep the injection disjoint.",
+  "novelty": "The extra quantitative constraint controls every ratio simultaneously at a fixed seed, without subgroup assumptions or averaging over a. The defect is computable from pairs without scanning decoders. Cubic factorization and diagonal inclusion-exclusion are classical. The proposed step is to combine this exact puncturing correction with the two-stage injection into missing completions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+      "relationship": "The proper rational pole sieve interpolates on the poles. Here x² is outside the affine code and cannot be removed by a decoder translation. We obtain a multiplicative stability inequality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/534",
+      "relationship": "Studies extremal lists via subset sums on a punctured cyclic domain. Our domain is arbitrary, and the defect bounds every internal ratio displacement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+      "relationship": "The full-domain cubic centre produces a prescribed sum of roots. Clearing the pole here fixes their product instead, and we control the effect of arbitrary puncturing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1319",
+      "relationship": "Our earlier result counted four hits across all shifted quadratic seeds. Here we bound a single three-hit list and quantify near equality by an injection into missing completions."
+    }
+  ],
+  "research_direction": "T5.2. Determine how much a three-agreement list below Johnson loses when the evaluation domain lacks multiplicative symmetry.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/42",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "title": "Summit T5.2: Exact Reed-Solomon lists and extremal list mass for rational received words (formal)",
+        "relationship": "The proper rational pole sieve interpolates on the poles. Here x² is outside the affine code and cannot be removed by a decoder translation. We obtain a multiplicative stability inequality.",
+        "priority_evidence": "Public pull request on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/534",
+        "authors": [
+          "amzar1st"
+        ],
+        "title": "Summit T5 — Exact two-level pole-residue lists on two-punctured cyclic domains",
+        "relationship": "Studies extremal lists via subset sums on a punctured cyclic domain. Our domain is arbitrary, and the defect bounds every internal ratio displacement.",
+        "priority_evidence": "Public pull request on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+        "authors": [
+          "fretheimkariotis340387-hash"
+        ],
+        "title": "Summit T5.2/T5.4: cubic centre x^3 vs RS(q,2) exact agreement spectrum in every characteristic, characteristic-three gap at agreement 2",
+        "relationship": "The full-domain cubic centre produces a prescribed sum of roots. Clearing the pole here fixes their product instead, and we control the effect of arbitrary puncturing.",
+        "priority_evidence": "Public pull request on pq-theory."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1319",
+        "authors": [
+          "pavan20006"
+        ],
+        "title": "Summit T5.2: exact four-hit list mass and additive coset rigidity for quadratic block shifts in RS(q,2)",
+        "relationship": "Our earlier result counted four hits across all shifted quadratic seeds. Here we bound a single three-hit list and quantify near equality by an injection into missing completions.",
+        "priority_evidence": "Public pull request on pq-theory."
+      }
+    ],
+    "discovery_basis": "Compared public rational and cubic centre results and our earlier marked decoder count. Derived the ratio bound by composing two product completions. No exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-ratio-stability.json",
+    "reproduce": "Run pnp check research/submissions/rs-ratio-stability.json --lean in the Policy v7 environment. Selected theorem PoleList.rigidity."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex derived the identity and dilation bound, wrote the Lean proof, checked 1952 finite examples and prepared the submission for pavan20006."
+  },
+  "limitations": "Only affine decoding on distinct nonzero evaluation points and the stated family at threshold three. The statistic R still depends on the domain. The bound controls displacement but gives no general reconstruction algorithm or solution to the T5 summit."
+}

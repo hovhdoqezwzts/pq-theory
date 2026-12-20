@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak 3-round core-orbit trail frontier 32/33 with weight-33 attainability",
+  "claim": "Theorem Contribution.result (Lean 4.36.0, self-contained over the FIPS 202 bit-state model with rho offsets read from the pinned VCVio.Algorithms.Keccak.rhoLUT table) proves three facts about 3-round Keccak-f[1600] differential trails, where the weight of a trail is the sum over rounds of the chi row weights (each row weight is the base-2 logarithm of the number of compatible output rows). (1) Weight-33 attainability: there exists a nontrivial 3-round trail of weight exactly 33. (2) Exact core-orbit frontier: for every z-shift k and every trail whose round-1 and round-2 states are the k-shifts of the two core states (core A1 with bits (3,1,0),(3,4,0); core A2 = lam A1 with bits (1,4,55),(4,3,56)), the weight is at least 32; the weight equals 32 if and only if both core rows of lam (a 0) at slice k are the row code 8; the weight equals 33 if and only if one core row is code 8 and the other is one of the weight-3 codes 10, 12, 13, 26. (3) Pinned-table agreement: VCVio.Algorithms.Keccak.rhoLUT[x + 5y] equals the FIPS 202 triangular-walk offset for every lane (x, y) and VCVio.Algorithms.Keccak.piLUT[x + 5y] = y + 5 * ((2x + 3y) mod 5), so the trail model is the pinned library's Keccak permutation. Policy v7 restatement: the root theorem binds every model predicate (rows, row weight, the theta-rho-pi step, compatibility, trails, trail weight, z-shifts, core states, row codes) as let-bound expressions over baseline constants and reads rho offsets from VCVio.Algorithms.Keccak.rhoLUT.",
+  "novelty": "First exact classification of the weight-32/33 frontier over the core orbit of 3-round Keccak-f[1600] differential trails, together with a weight-33 attainability witness. Credited work proves the global minimum weight 32 for nontrivial 3-round trails; it does not classify which core-orbit trails attain 32, does not determine the second frontier value 33 over the core orbit, and does not exhibit a weight-33 trail. The classification is an exact if-and-only-if at the level of the two core rows of lam (a 0): weight 32 exactly for the row-code pair (8, 8), weight 33 exactly for one code 8 paired with a weight-3 code in {10, 12, 13, 26}, with the core-orbit lower bound 32 proved internally. The pinned VCVio.Algorithms.Keccak rhoLUT/piLUT tables are proved to agree with the FIPS 202 triangular-walk offsets and pi lane map, tying the trail model to the pinned Keccak implementation.",
+  "prior_art": [
+    {
+      "reference": "PR #92 keccak_three_round_trail_weight (credited brick pr-92-c3036d38492c-226234d37f41)",
+      "relationship": "Proves the exact minimum 32 and existence of a weight-32 trail. It does not determine the second-smallest weight or classify weight-33 trails. This submission uses it as a brick dependency for the lower bound and proves the gap and the core-orbit classification on top."
+    },
+    {
+      "reference": "Credited three-round lower-bound submissions (bounds 13, 24, 26, 28, 29)",
+      "relationship": "Lower bounds only, all superseded by PR #92's exact minimum; none attains or classifies weight 33."
+    },
+    {
+      "reference": "keccak-f1600-2round-diff-weight (credited, exact two-round minimum 8)",
+      "relationship": "Two rounds, not three; gives no three-round gap or classification."
+    },
+    {
+      "reference": "PR #675 two-round single-orbit trail spectrum",
+      "relationship": "Restricted single orbit and two rounds; no three-round second-smallest weight."
+    },
+    {
+      "reference": "PR #1234 wide-trail active-row spectrum",
+      "relationship": "Counts active rows of trails, a different quantity from trail weight; no exact gap or weight-33 classification."
+    },
+    {
+      "reference": "Open PR #826 (unclaimed): Keccak-f[1600] kernel differential trails - two-step charge W(a)+W(Nd) >= 8 with equality classification, three-step total >= 26.",
+      "relationship": "A two-step charge lower bound (three-step total at least 26) proved by singleton-anchor/rectangle arguments. That bound is superseded by the credited exact three-round minimum 32 (PR #92) and says nothing about the second-smallest weight. This result determines the exact gap above the minimum: weight 33 is attainable and its minimizers are classified, a frontier statement #826 does not approach."
+    },
+    {
+      "reference": "PR #1597 T2.4 Keccak theta-kernel lambda restriction-weight gap (open)",
+      "relationship": "A gap for the restriction weight of lam on the theta kernel, a different quantity from the three-round trail weight; it does not determine the second-smallest trail weight or classify weight-33 trails."
+    },
+    {
+      "reference": "VCVio.Algorithms.Keccak (pinned library)",
+      "relationship": "Provides the pinned rhoLUT/piLUT tables and the f1600 permutation. This submission proves the tables agree with the FIPS 202 triangular-walk offsets and pi lane map and classifies the 3-round core-orbit trail frontier, which the library does not state."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak differential trail weights - exact gap and minimizer structure of three-round trails",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search on 2026-12-15: (1) credited ledger of the pq-theory research branch (362 slugs scanned); (2) bricks index (71 pq-theory bricks); (3) GitHub open+merged PR titles and theorem names (1320 PRs). The search found the three-round exact minimum 32 already credited by PR #92, with only lower bounds below it and no determination of the second-smallest weight or of weight-33 row patterns; the gap and the core-orbit classification were unoccupied. A competing rho-offset family (PR #1302/#1320) was avoided as a different structure."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-3round-trail-minimizers-gap.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t2-keccak-3round-trail-minimizers-gap.json. Locally: lean --trust=0 (Lean 4.36.0, Mathlib fc4f59e, VCVio 27feb655) on the bundle source exits 0; #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by the three-gate search; computed the exact row-compatibility inverse of the core row code 8 (weight-2 code {8}, weight-3 codes {10,12,13,26}, weight-4 codes {14,15,30,31}) and proved it by kernel decision; proved lam coreA1 = coreA2 and chiWeight (lam coreA2) = 24 from the explicit twelve-bit form; constructed the weight-33 witness (core rows 10 and 8) and assembled the trail via surjectivity of lam; proved the exact iff classification of weights 32 and 33 over every z-shift of the core."
+  },
+  "limitations": "The weight-33 value (the gap) is global: it follows from the brick minimum 32 and the exhibited weight-33 trail. The row-pattern classification is proved for trails over the core orbit (a 1, a 2 equal to a z-shift of (coreA1, coreA2)); weight-33 trails whose middle states lie outside the core orbit are not classified here, and global uniqueness of the weight-32 minimizer orbit is not claimed. Four-round and higher trail weights are outside this result."
+}

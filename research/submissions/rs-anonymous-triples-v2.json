@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Exact four-position recovery of unlabeled ArkLib RS(n,2) triples with ambiguity on every prescribed three positions",
+  "claim": "On any injective ArkLib evaluation domain over a field, compare two lists of affine messages via their actual encoder outputs. At each position only the multiset of symbols is observed. If more positions than the second list length give equal multisets, the message lists are permutations, including when messages repeat. For any prescribed three distinct positions there exist two inequivalent triples whose symbol multisets agree precisely on those positions. Thus four positions suffice for triples and every three-position choice admits ambiguity.",
+  "novelty": "Resubmission of #1841 after an import failure. The equality being tested is local permutation at each position, with a different permutation allowed each time. A missing line can match each competing line at most once. Once a shared message is forced, cancelling one copy at every coordinate allows induction with multiplicities. For the converse, choose two affine basis functions vanishing at two chosen nodes and equal at the third. Two opposite cyclic pairings of three coefficients give the same three observations. The upper bound then rules out even one extra matching position. No special domain geometry or characteristic is needed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Uses the linear evaluation map on an affine polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/109",
+      "relationship": "Studies individual candidate membership among options. Here two entire lists must match with multiplicities at every selected position."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1210",
+      "relationship": "Uses a pairwise agreement cap for tracing. Here local observations retain the complete multiset and the extremal construction interpolates any three nodes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1741",
+      "relationship": "Reuses the two-symbol encoder bridge adapted from #1650. The current proof does not assume additive centres or full domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1841",
+      "relationship": "My original submission closed before merit review. This revision migrates the same result to the current verifier."
+    }
+  ],
+  "research_direction": "Summit T5.2 Reed–Solomon list recovery with per-position multiplicities and unknown matching across positions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the linear evaluation map on an affine polynomial.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/109",
+        "title": "Codeword options and mixers",
+        "authors": [
+          "PR 109 contributors"
+        ],
+        "relationship": "Studies individual candidate membership among options. Here two entire lists must match with multiplicities at every selected position.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1210",
+        "title": "Collusion tracing",
+        "authors": [
+          "PR 1210 contributors"
+        ],
+        "relationship": "Uses a pairwise agreement cap for tracing. Here local observations retain the complete multiset and the extremal construction interpolates any three nodes.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1741",
+        "title": "Additive list punctures",
+        "authors": [
+          "kirilaa"
+        ],
+        "relationship": "Reuses the two-symbol encoder bridge adapted from #1650. The current proof does not assume additive centres or full domains.",
+        "priority_evidence": "Earlier public research."
+      }
+    ],
+    "discovery_basis": "Looked for cyclic re-pairings of affine coefficients invisible at three evaluation points. At the third node the pairing is reversed and commutativity gives the matching multiset."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-anonymous-triples-v2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-anonymous-triples-v2.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the multiset cancellation bound and constructed and verified the arbitrary-node triple collision. Encoder bridge adapted from my prior work."
+  },
+  "limitations": "Dimension two. The exact lower construction is for triples only. Assumes complete local multisets including multiplicities, with no symbol errors. This is a T5 contribution on a restricted list recovery problem."
+}

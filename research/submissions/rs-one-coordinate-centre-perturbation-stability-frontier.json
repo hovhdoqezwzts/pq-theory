@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact one-coordinate centre-perturbation stability frontier for Reed-Solomon lists (formal)",
+  "claim": "For a Reed-Solomon code of dimension k>=1 on any domain D in any finite field, any centres f and f' agreeing at every position except possibly one domain coordinate x0, and any agreement level a>=k, Contribution.result proves in one theorem, stated entirely over baseline Mathlib declarations (Finset.filter, Polynomial.eval/natDegree, Nat.choose; no candidate-defined symbols in the statement): (1) the codewords lost from the agreement-a list when the centre moves from f to f' obey the exact packing budget C(a-1,k-1)*|lost| <= C(|D|-1,k-1); (2) every lost codeword lies exactly on the agreement-a shell for f and exactly one below, at agreement a-1, for f'. Swapping f and f' budgets the gained codewords, so the symmetric difference of the two lists is at most twice the same budget.",
+  "novelty": "Closest prior cards bound one list at one centre (agreement-a packing, PR #782), count a list at a special centre (agreement k-1 maximum, PR #524), or classify the common list of two centres at distance twice the radius (PR #1909). None compares the lists of two centres differing in one coordinate. This is the exact stability frontier for that move: lost codewords are classified onto the exact-a shell with a one-step agreement drop, and budgeted by C(a-1,k-1) packing through agreement (k-1)-subsets avoiding the perturbed coordinate, at every level a>=k for arbitrary centres. Dedup 2026-12-19: 562 credited slugs, 552 pq-theory bricks, GitHub open+closed title search; centre-perturbation/perturbation-stability zero hits.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #782: RS(D,k) list at agreement a>=k has |S|*C(a,k)<=C(n,k), equality iff Steiner-rigid",
+      "relationship": "Whole-list packing at a single centre and level. Here two centres differing in one coordinate are compared: the lost set is classified onto the exact-a shell and packed by (k-1)-subsets avoiding the perturbed coordinate, giving C(a-1,k-1)*|lost|<=C(n-1,k-1), which the single-centre bound does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1909: exact law for the common list of two Reed-Solomon centres at Hamming distance twice the radius",
+      "relationship": "Intersection of two lists at a fixed large centre distance. Here the centres differ in one coordinate and the object is the directed difference of the lists at every agreement level a>=k, with an exact shell classification of the lost codewords."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1994: exact one-coordinate hint frontier for Reed-Solomon lists (closed, not credited)",
+      "relationship": "Revealing one coordinate value of a codeword (hint retention). Here the centre itself is perturbed at one coordinate and list membership stability is measured; different mechanism and different budget."
+    },
+    {
+      "reference": "Johnson-regime and Guruswami-Sudan list decoding for Reed-Solomon codes (standard literature)",
+      "relationship": "Classical bounds estimate list size by radius for a fixed centre. The one-coordinate centre-perturbation stability budget and exact shell classification formalized here are not quoted classical statements."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact stability of the agreement-a list under a one-coordinate centre perturbation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier found by stratifying the directed list difference under a one-coordinate centre move: lost codewords must sit on the exact-a shell and match the old centre at the perturbed coordinate, so their agreement (k-1)-subsets away from that coordinate pack disjointly into the (k-1)-subsets of the remaining domain. Prior-art search 2026-12-19: credited slug ledger (562), bricks index (552), and GitHub open+closed PR title search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-one-coordinate-centre-perturbation-stability-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-one-coordinate-centre-perturbation-stability-frontier.json --lean; locally the source compiles in assembled form (import Init + bundle imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 exit 0, axioms only propext/Classical.choice/Quot.sound, imports in the bundle imports array."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x557232ea598CcA1Ae955cA6aa286536c5CE39D60",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-way dedup, stated the exact one-coordinate centre-perturbation stability frontier over baseline Mathlib declarations only (no candidate-defined symbols in the root statement, per Policy v7 noSelfDefsInStatement/baselineOnlyStatement), and proved it in Lean 4.36 (directed-difference shell classification plus (k-1)-subset packing avoiding the perturbed coordinate)."
+  },
+  "limitations": "The budget is the packing budget for the directed difference; a matching lower-bound construction for every parameter regime and multi-coordinate perturbation profiles are not claimed. This is a list-stability frontier on the T5 ladder, not a full proximity-gap or correlated-agreement theorem. The root statement uses baseline Mathlib declarations rather than ArkLib RS declarations, which are not compiled locally."
+}

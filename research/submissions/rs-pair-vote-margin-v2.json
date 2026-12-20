@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Exact worst-case vote margin for a missing ArkLib RS(n,2) symbol with simultaneous attainment for every wrong value",
+  "claim": "Fix any injective ArkLib domain, true affine message, unobserved index z, disjoint observed sets G,R of sizes g>0,r away from z, and any prescribed rival symbol y distinct from the encoded truth at z. Each ordered pair of distinct observations votes for a candidate when its two slopes from that candidate at z agree. Any received word correct on G gives the truth at least g(g−1) votes and y at most r(r+1). For each y a single word correct on G and wrong on all of R attains both endpoints simultaneously. Hence the worst true-minus-rival margin is (g+r)(g−r−1) and strict victory is guaranteed exactly when g>r+1.",
+  "novelty": "Resubmission of #1954 after an import failure. Proves an exact decoder score gap including simultaneous attainment on arbitrary prescribed locations. At a wrong target, honest slopes are all distinct, so each erroneous point can contribute at most one mixed partner per orientation. Choose one honest anchor and place every corrupted observation on its line to the chosen wrong target. Wrong slopes then coincide across errors and the anchor. Relative to the true target the same errors have distinct slopes, all different from the honest slope, attaining the true lower bound at once. The result gives more than the distance threshold by identifying both extremal scores for each rival.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Uses the linear evaluation map on an affine polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/902",
+      "relationship": "Studies adaptive query patterns for dimension three. Here the decoder aggregates all pairs and sharpness holds for any chosen incorrect target."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Counts all collinear triples. The present score fixes a missing evaluation position and compares two rival symbols there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1741",
+      "relationship": "Reuses the coefficient reconstruction bridge adapted from #1650. Here the received values on error positions are arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1954",
+      "relationship": "My original submission closed before merit review. This revision migrates the same result to the current verifier."
+    }
+  ],
+  "research_direction": "Summit T5 Reed–Solomon local correction by pair interpolation under adversarial errors",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the linear evaluation map on an affine polynomial.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/902",
+        "title": "Adaptive local correction",
+        "authors": [
+          "PR 902 contributors"
+        ],
+        "relationship": "Studies adaptive query patterns for dimension three. Here the decoder aggregates all pairs and sharpness holds for any chosen incorrect target.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+        "title": "Line test triple mass",
+        "authors": [
+          "PR 1173 contributors"
+        ],
+        "relationship": "Counts all collinear triples. The present score fixes a missing evaluation position and compares two rival symbols there.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1741",
+        "title": "Additive list punctures",
+        "authors": [
+          "kirilaa"
+        ],
+        "relationship": "Reuses the coefficient reconstruction bridge adapted from #1650. Here the received values on error positions are arbitrary.",
+        "priority_evidence": "Earlier public research."
+      }
+    ],
+    "discovery_basis": "Compared the two slope partitions seen from a correct and incorrect candidate. A single alternate line through one good anchor maximizes the rival class and separates all errors from the true class."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-pair-vote-margin-v2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-pair-vote-margin-v2.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the score decomposition, sharp bounds, and simultaneous extremal construction on arbitrary prescribed supports. Encoder bridge adapted from my prior work."
+  },
+  "limitations": "Dimension two. Scores count ordered pairs, with diagonal terms subtracted. Uses all pairs of observed coordinates. Attaining words may depend on the chosen rival and are not claimed to maximize every rival simultaneously. This is an ordinary T5 result."
+}

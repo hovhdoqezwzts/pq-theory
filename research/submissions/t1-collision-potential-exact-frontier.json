@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: charged collision potential exact frontier - growth tight iff c in {n,n+1}, exact idle drop, zero classification (formal)",
+  "claim": "Stated over the pinned VCVio declaration Quantum.collisionPotential (VCVio de1c84d6, the charged quadratic population potential Phi_n(c) calibrating the T1.1 compressed-oracle collision-event bound of ePrint 2025/2166 section 9.3, Lemma 9.6), for all call budgets t, call indices n and populations c. Contribution.t1_collision_potential_exact_frontier proves: (1) for n < t the growth inequality c + Phi_{n+1}(c+1) <= Phi_n(c) + t/2 has exact slack (c(c-1)+t)/2 at the first call and t(n-c)(n+1-c)/(2n(n+1)) afterwards, and it is tight iff n >= 1 and c is n or n+1, exactly the populations the call count has reached, so the first call is always strict; (2) for n < t the idle drop Phi_n(c)-Phi_{n+1}(c) is exactly (c^2+(2t-1)c)/2 at the first call and t c(c-1)/(2n(n+1)) afterwards, with equality iff (n = 0 and c = 0) or (n >= 1 and c <= 1); (3) Phi_n(c) = 0 iff t = 0, t <= n, c = 0, or (n >= 1 and c = 1); (4) the population difference Phi_n(c+1)-Phi_n(c) is exactly t(c+1) at n = 0 and (t-n)c/n for n >= 1. This is the complete exact frontier of the calibration: where its charging inequalities are tight, where it vanishes, and how it grows in the population.",
+  "novelty": "New structural axis: the exact tightness frontier of the pinned collision-potential calibration itself. Upstream proves the growth, stay and idle inequalities one-sidedly; here every slack is computed exactly, the growth/stay inequalities are shown tight exactly at c = n and c = n+1 (and always strict at the first call), the idle drop is exact with its equality cases, and the vanishing and strict-monotonicity loci of Phi_n(c) are classified completely. Searches found no credited slug, bricks card or PR title on collisionPotential, population potential, charged potential or slack.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.collisionPotential_growth, collisionPotential_stay, collisionPotential_idle, collisionPotential_mono, collisionPotential_nonneg, sum_collisionRate (VCVio de1c84d6).",
+      "relationship": "Upstream gives the one-sided charging inequalities, monotonicity and the rate sum. It does not state the exact slacks as a frontier package, the tightness iff c in {n,n+1}, the first-call strictness, the idle equality cases, or the zero/strict-growth classification proved here."
+    },
+    {
+      "reference": "Open PR #2018 exact k-fold collision flip population; closed PR #1648 exact flip-set dichotomy of the collision event.",
+      "relationship": "Those concern which answers flip the collision label of a database. Here the object is the charged population potential that pays for that event in the T1.1 bound: its slack, tightness, vanishing and growth, a different quantity."
+    },
+    {
+      "reference": "Open PR #2043 exact power, order and spectrum of the compressed phase-oracle cell; open PR #1734 exact commutator constants for classical/checked reads.",
+      "relationship": "Operator-level exact results for the phase cell and read commutators. This result is the scalar potential calibration consumed by the collision certificate, not an operator spectrum or commutator constant."
+    }
+  ],
+  "research_direction": "Summit T1.1 compressed-oracle collision bound: exact frontier of the charged population potential calibration.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 485 credited research-branch submission slugs and 485 artifact files and 2067 open+closed PR titles (428 open) of MuncleUscles/pq-theory for collisionPotential, population potential, charged, slack, potential and collision-free/collision flip terms: collisionPotential/population-potential/charged/slack 0 matches everywhere; potential only the unrelated T5 Welch frame-potential #1272; collision flip only #2018/#1648, distinguished above. Proved by exact rational-function identities for the three slacks/drops plus sign analysis of the factored forms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-collision-potential-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.CollisionPotential] (pinned VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, byte-identical local checkout; target module built with lake build): timeout 180 lake env lean --trust=0 on the artifact source with that import exits 0; #print axioms Contribution.t1_collision_potential_exact_frontier gives [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact collision-potential frontier over the pinned Quantum.collisionPotential declaration (exact growth slack and tightness iff, exact idle drop, zero classification, exact population difference), and wrote the complete Lean proof with local kernel verification."
+  },
+  "limitations": "The result characterises the scalar potential calibration Phi_n(c) itself; it does not reprove the operator drop/leak positivity, the commutator bound, or the T1.1 collision bound that consume it, and it does not change the calibration constants a_h = 1, b_h = t/h or the resulting (7t+5)t min(w,t)/(4N) bound."
+}

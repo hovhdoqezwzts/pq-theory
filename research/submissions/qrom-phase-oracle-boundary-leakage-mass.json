@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact boundary leakage mass of the compressed phase oracle across size truncation",
+  "claim": "For finite address set X, finite additive answer group Y and truncation t, the total squared Frobenius mass of Quantum.phaseOracle X Y from input databases of size at most t to output databases of size more than t, summed over all query registers and databases, is exactly |X| * (|Y| - 1) * C(|X| - 1, t) * |Y| ^ t.",
+  "novelty": "Leakage is concentrated entirely on boundary columns: a column leaks if and only if the character is nontrivial, the queried cell is empty and the database size is exactly t, and then it leaks with total mass exactly 1 because every output database has size t + 1. Trivial-character columns are fixed, occupied-cell columns never increase size, and below-boundary columns cannot cross. Counting the boundary columns gives the closed form for every t, including the saturating regime where the binomial coefficient vanishes. This is the exact one-query leakage calibration for truncated phase-oracle arguments on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase (pinned Wave 2 stack)",
+      "relationship": "Uses Quantum.phaseOracle and its entry formula Quantum.phaseOracle_apply, Quantum.phaseCell and Quantum.Database.size directly. The proof derives the per-column leakage dichotomy and counts boundary columns."
+    },
+    {
+      "reference": "pq-theory #2212",
+      "relationship": "Gives the commutator leakage mass of the size projector under one-cell compression on the database register. Here the operator is the full phase oracle on the joint query-database register and the invariant is one-sided truncation leakage, not a commutator."
+    },
+    {
+      "reference": "pq-theory #2131",
+      "relationship": "Gives the one-cell size-transition mass split for a basis database under recording. Here those transitions are summed over the whole phase-oracle register against the truncation boundary."
+    },
+    {
+      "reference": "pq-theory #1802",
+      "relationship": "Counts the truncated register dimension. Here the count is the single boundary layer of columns and the invariant is leaked Frobenius mass, not dimension."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact phase-oracle truncation boundary leakage",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived the per-column leakage dichotomy (nontrivial character, empty queried cell, size exactly t, mass exactly 1) and counted boundary columns. Screened pq-theory open and credited titles on 2026-12-19 for phase-oracle leakage, truncated phase oracle and boundary mass; nearest neighbours are the size-projector commutator mass and the one-cell size-transition law, neither stating this joint-register leakage total. No global priority claim or credited proof import."
+  },
+  "limitations": "One phase query and Frobenius (not operator-norm) leakage across a single size truncation; multi-query accumulation, state-restoration soundness and concrete signature security bounds are not claimed. The result is a library calibration for truncation arguments.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-phase-oracle-boundary-leakage-mass.json",
+    "reproduce": "Run pnp check research/submissions/qrom-phase-oracle-boundary-leakage-mass.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}

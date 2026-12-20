@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Johnson list bound for common agreement with exact gcd pairwise budget, no degree hypothesis",
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: Johnson-regime list bound for common agreement over pinned ArkLib, pairwise budget given by gcd degree.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (module ArkLib.Data.CodingTheory.ReedSolomon.Agreement), for every field F, finite coordinate type of n points, evaluation domain, received words f g, finset T of explanation pairs (P,Q) of polynomials (no degree hypothesis), and naturals L r such that every pair in T common-agrees with (f,g) in the pinned ReedSolomon.commonPolynomialAgreementSet on at least L coordinates and every two distinct pairs in T have natDegree (gcd (P1-P2) (Q1-Q2)) <= r, the Johnson list bound #T * (L*L - n*r) <= n * (L - r) holds with natural subtraction. The exact pairwise budget is algebraic, not the degree bound: at a shared common-agreement coordinate both component differences vanish, so by Bezout their gcd vanishes there, and shared coordinates are roots of the gcd. Coprime differences (r = 0) give disjoint common agreement sets. The root cites the pinned commonPolynomialAgreementSet declaration directly with zero new definitions in the statement.",
+  "novelty": "Dedup 2026-12-19 live: GitHub search in MuncleUscles/pq-theory for commonPolynomialAgreementSet returns only own open #2246/#2257 (seed-budget dichotomies, different skeleton: no seeds, no supports, no relation between components here); coprime differences returns 0; gcd Johnson returns two unrelated closed items (subgroup batching, projective residues). Research-branch submission slugs (512) contain no gcd/coprime/Bezout common-agreement result (nearest slug rs-rational-common-agreement-rank, different object). The pinned ArkLib Johnson bound charges every pair the full degree bound d; here the pairwise budget is the gcd degree of the component differences, which needs no degree hypothesis and strictly improves the denominator whenever differences are coprime or share only a small factor.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean",
+      "relationship": "Pinned ReedSolomon.commonPolynomialAgreementSet, mem_commonPolynomialAgreementSet and the degree-budget Johnson bound card_mul_sq_sub_card_mul_le_of_commonPolynomialAgreementSet used as anchor and comparison; the gcd budget replaces the degree budget and drops the degree hypothesis."
+    },
+    {
+      "reference": "Own open PR #2246 derivative-coupled and #2257 quadratic-relation common agreement",
+      "relationship": "Same pinned common-agreement set, but mismatched-seed support-counting dichotomies for a coupled second component; here there are no seeds or supports, the object is a Johnson list of independent explanation pairs and the step is Bezout vanishing of the gcd of differences."
+    },
+    {
+      "reference": "Credited slug rs-rational-common-agreement-rank (research branch)",
+      "relationship": "Rational common-agreement rank statement; different family, no gcd pairwise budget and no Johnson list bound."
+    },
+    {
+      "reference": "Credited Johnson-regime correlated agreement (PR #17, bricks index)",
+      "relationship": "Line correlated agreement in the Johnson regime via seed counting; here the list is of explanation pairs for two received words and the pairwise intersection budget is algebraic (gcd degree), not a seed bound."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The pinned pairwise intersection bound charges the full degree bound; observing that shared coordinates are common roots of both component differences, hence roots of their gcd by Bezout, gives the exact smaller budget and removes the degree hypothesis entirely."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gcd-budget-common-agreement-johnson-list-bound.json",
+    "reproduce": "Run pnp check research/submissions/t5-gcd-budget-common-agreement-johnson-list-bound.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned commonPolynomialAgreementSet/mem lemma and Johnson incidence lemma shapes locally, axioms propext/Classical.choice/Quot.sound only. Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: Johnson list bound for common agreement with exact gcd pairwise budget over pinned ArkLib. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The bound is the division-free Johnson count under a pairwise gcd-degree budget r; it does not claim a capacity or beyond-Johnson bound, and when r is at least the degree bound it recovers the pinned degree-budget form rather than improving it."
+}

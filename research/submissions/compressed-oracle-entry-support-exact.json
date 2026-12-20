@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact entry formula and support classification of the VCVio compressed oracle, singleton recording defect (formal)",
+  "claim": "Theorem CompressedOracleEntry.compressedOracle_entry_support_exact: for finite X with DecidableEq X, finite Y with DecidableEq Y and AddCommGroup Y, query indices x x2 : X, responses y y2 : Y and databases D D2 : Quantum.Database X Y, the pinned compressed oracle entry Quantum.compressedOracle X Y ((x2, y2), D2) ((x, y), D) is exactly the two-step one-cell amplitude cellCompress Y (D2 x) (some (y2 - y)) * cellCompress Y (some (y2 - y)) (D x), plus cellCompress Y (D2 x) none * cellCompress Y none (D x) when y2 = y, when x2 = x and D2 agrees with D at every cell other than x, and is 0 otherwise. The entry is nonzero iff x2 = x, D2 agrees with D off x, and it is not the case that Fintype.card Y = 1 with exactly one of D x, D2 x equal to none: in the singleton regime recording and erasing transitions vanish through the diagonal defect 1 - 1/1 = 0, while every other occupancy combination has nonzero amplitude in every regime. Under agreement off x the four occupancy values are exact: none/none gives (Fintype.card Y : Complex)^-1; none to some u gives cellAmp Y * ((if u = y2 - y then 1 else 0) - (Fintype.card Y : Complex)^-1); some w to none gives cellAmp Y * ((if y2 - y = w then 1 else 0) - (Fintype.card Y : Complex)^-1); some w to some u gives ((if u = y2 - y then 1 else 0) - (Fintype.card Y : Complex)^-1) * ((if y2 - y = w then 1 else 0) - (Fintype.card Y : Complex)^-1) + (if y2 = y then (Fintype.card Y : Complex)^-1 else 0). The boundary is sharp: a single attained recording pair (empty database to a one-cell update) has nonzero entry iff 2 <= Fintype.card Y. The root statement is anchored on the pinned VCVio declarations Quantum.compressedOracle, Quantum.cellCompress and Quantum.cellAmp.",
+  "novelty": "Pinned VCVio@27feb655 defines Quantum.compressedOracle (Quantum/Oracle/Compressed/Oracle.lean) as the standard oracle conjugated by the compression of every cell, proves Zhandry controlled form, unitarity, and in Action.lean the basis-state action compressedOracle_mulVec_single with its empty/nonempty specializations, and in Size.lean one-directional support facts (eq_update_of_compressedOracle_apply_ne_zero, size_le_of_compressedOracle_apply_ne_zero). Nowhere does upstream state the entry closed form or a support iff. This submission extracts the exact entry: the response shift y2 - y forces the intermediate cell value some (y2 - y), with the empty intermediate value contributing exactly when y2 = y, and classifies vanishing completely. The new frontier content is the singleton defect: at |Y| = 1 exactly the recording/erasing transitions (exactly one side empty) vanish, because the some/some factor 1 - |Y|^-1 collapses, while none/none and some/some transitions keep nonzero amplitude in every regime, the some/some case through the extra empty-intermediate term |Y|^-1 at unchanged response. The four occupancy amplitudes and both sharpness witnesses (attained vanishing at |Y| = 1, attained recording at |Y| >= 2) make the classification exact rather than a bound. Nearest neighbours are distinguished in prior_art: credited compressAll amplitudes (#2148) are all-cell product entries, the merged size-transition law (#2131) is size-class masses of compressAt, and the open two-query frontier (#2324) is compressAt composition masses; none states compressed-oracle query entries or their support.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library (VCVio@27feb655). Quantum/Oracle/Compressed/Oracle.lean defines Quantum.compressedOracle and proves compressedOracle_eq_controlled and unitarity; Action.lean proves compressedOracle_mulVec_single and its none/some basis-action specializations; Size.lean proves eq_update_of_compressedOracle_apply_ne_zero and size_le_of_compressedOracle_apply_ne_zero (one-directional). No entry closed form and no support iff is stated upstream; this submission derives both from the basis action."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+      "relationship": "Credited 475 (merged 2026-12-19): exact amplitude frontier of Quantum.compressAll (closed form, diagonal dichotomy, sign and mass laws). Distinguished: all-cell compression product entries, not one-query compressed-oracle entries; the response-shift intermediate value and the singleton recording defect do not appear there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2131",
+      "relationship": "Merged 2026-12-19: exact one-cell size-transition law for compressed-oracle recording (size-class masses of compressAt basis action). Distinguished: aggregated size masses of the one-cell compression, not the compressed oracle entry formula or its support classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2324",
+      "relationship": "Open: exact two-query frontier for compressAt compositions (collision dichotomy, joint recording masses, commutation). Distinguished: two-query operator compositions and joint masses, not single-query compressedOracle entries; the entry formula here is the one-query object its compositions iterate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/150",
+      "relationship": "Closed unmerged: exact squared transition operator norm of the truncated compressed oracle across binary database partitions. Distinguished: truncated-oracle operator norms for recording events, not untruncated entry amplitudes or support."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2139",
+      "relationship": "Rejected on merit 2026-12-19 (0 pts, jury-rejection): exact support frontier of Quantum.cellCompress and Quantum.compressAll (cell zero iff shared empty cell or singleton same-value case). Distinguished: cell-level and all-cell-product support only; it states no compressed-oracle entry formula, no two-step amplitude product, and no occupancy entry values. This submission classifies the one-query oracle entry itself."
+    }
+  ],
+  "research_direction": "T1.4 compressed-oracle library theorems: exact one-query entry and support specifications for quantum query recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/Action.lean and Oracle.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.compressedOracle, Quantum.compressedOracle_mulVec_single, Quantum.cellCompress and Quantum.cellAmp, whose basis action is proved upstream but whose entries and support are not classified.",
+        "priority_evidence": "Pinned checkout VCVio@27feb655 inspected 2026-12-19: compressedOracle at Oracle.lean lines 291-296, compressedOracle_mulVec_single at Action.lean lines 107-119, one-directional support facts at Size.lean lines 100-118; no entry formula or support iff present.",
+        "authors": [
+          "Quang Dao (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2324",
+        "title": "Exact two-query frontier: compressed-oracle composition collision dichotomy",
+        "relationship": "Nearest open neighbour; distinguished in prior_art: two-query compressAt compositions and joint masses, not one-query oracle entries.",
+        "priority_evidence": "Open PR #2324 on MuncleUscles/pq-theory, identified in the 2026-12-19 GitHub search for compressedOracle (3 PRs, none on entries/support) and one-query compressed (13 PRs).",
+        "authors": [
+          "pq-theory contributor (PR #2324)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+        "title": "Exact amplitude frontier: compressAll closed form, diagonal dichotomy, sign and mass laws",
+        "relationship": "Nearest credited amplitude neighbour; distinguished in prior_art: all-cell compressAll entries, not compressed-oracle query entries.",
+        "priority_evidence": "PR #2148 merged 2026-12-19T06:24:17Z on MuncleUscles/pq-theory (credited 475); artifact imports VCVio.Quantum.Oracle.Compressed.Basic only.",
+        "authors": [
+          "pq-theory contributor (PR #2148)"
+        ]
+      }
+    ],
+    "discovery_basis": "Three-gate search on 2026-12-19 (pq-theory wave 5 production): (a) credited ledger via state/novelty_index.db (5,400 rows): compressedOracle 1 hit (blueprints unitarity restatement), oracle_entry/entry_support/oracle_support 0 hits; (b) pq-theory research/ has no bricks index file (artifacts/ and submissions/ only), recorded as no-data; (c) GitHub PR search: compressedOracle 3 PRs (#1878 truncated threshold, #3/#4 preimage bounds), compressedOracle_apply 0, compressedOracle+support 0; nearest #2324 (open two-query compositions) and #150 (closed unmerged truncated transition norms) distinguished in prior_art. A phaseCell support candidate was rejected in the same search because open PR #2270 already claims that family. Pinned VCVio Action.lean/Oracle.lean/Size.lean inspected directly: basis action and one-directional support facts only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compressed-oracle-entry-support-exact.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.Action and Mathlib.Tactic in the VCVio@27feb655 lake env (lean --trust=0): exit 0 and #print axioms CompressedOracleEntry.compressedOracle_entry_support_exact = [propext, Classical.choice, Quot.sound]. Assembled-form proof gate (B_gatecheck wrap) PASS. pnp check syntax-pass, estimatedStatementBytes 9420, diagnostics warnings [], bundle hash f19df82b8c32f0e51ccc78b7c52f15cc89e2903dbb78b2f24681e0a4f4d9305e."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the entry/support gap over pinned VCVio Quantum.compressedOracle (upstream proves basis-action sums and one-directional support facts but no entry closed form and no support iff), extracted the exact entry by collapsing the basis-action double sum onto the response-shift intermediate value some (y2 - y) plus the empty intermediate value at unchanged response, classified vanishing completely (singleton exactly-one-empty defect; some/some always nonzero through the empty-intermediate term), proved the four occupancy amplitudes and both sharpness witnesses, and verified the assembled artifact at the current pin (compile exit 0, clean axioms, proof gate PASS, pnp syntax-pass)."
+  },
+  "limitations": "Finite cell set X with DecidableEq X and finite value type Y with DecidableEq Y and AddCommGroup Y (needed for Quantum.compressedOracle, the response shift y2 - y and Quantum.cellCompress). The specification covers a single compressed-oracle query; multi-query entries follow by composing the entry formula, and truncated-oracle entries by gating on database size. The singleton regime Fintype.card Y = 1 is the trivial group, where the response shift is always 0; the classification is stated uniformly so the defect appears as the exact vanishing condition rather than an excluded case."
+}

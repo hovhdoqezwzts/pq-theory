@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Heterogeneous RS tensor grids one and two steps past: #377's bound is never attained once every |S_i| > L_2 >= t+2 (refined plane bound)",
+  "claim": "Selected theorem RSHetCross.result: the four parts (4) ∧ (1) ∧ (3) ∧ (2) below, stated over Mathlib only, with the joint-fit predicate, the interleaved line cap, the plane cap, the two caps and the grid volume written out as local lets (no file-local declaration in the statement; pp.all 32.2 KB). Lean 4.36.0, Mathlib, dependencies credited #377 and #352; axioms propext, Classical.choice, Quot.sound. Setting (#352/#377): words u_b, b in {0,1}^(m+2), seeds z in a heterogeneous grid S_0 x ... x S_{m+1}, tensor word sum_b (prod_i z_i^{b_i}) u_b; a seed is close when its word agrees with a polynomial of degree < k off at most t points; JC = joint fit of all u_b. Credited #377 (two steps past, k + 3t <= n + 2, t >= 2, cap L_2 = n or n-1 at t = 2, max(t+1, floor((n+1)/t)) at t >= 3) proves at most prod |S_i| - prod (|S_i| - L_2) close seeds without JC, attains it along one coordinate on fibre domains, and leaves open: 'when S_0 strictly contains a larger superset of size > L_2 on a fiber domain, constructing a genuinely multi-directional fiber family attaining (prod |S_i|) - (prod (|S_i| - L_2)) > L_2 * prod_{i > 0} |S_i| is left open.'\n(1) Generic refined bound (any field, k + 2t <= n, any interleaved line cap L, i.e. a pair without joint fit has at most L jointly close seeds): without JC, |A| + prod_{i >= 2}(|S_i| - L) * (|S_0||S_1| - planeCap) <= prod |S_i|, where planeCap = max(L|S_1| + |S_0| - L, L|S_0| + |S_1| - L, min(L|S_0| + (t+1)(|S_1| - L), L|S_1| + (t+1)(|S_0| - L))). Proof: slice the grid into planes S_0 x S_1 x {w}; the four plane words form a bilinear batch; planes whose four words jointly fit number at most prod_{i>=2}|S_i| - prod_{i>=2}(|S_i| - L) unless JC (#377's heterogeneous induction, copied as het_aux); every other plane has at most planeCap close seeds by the cross lemma (t+2 jointly fitting rows and 2 jointly fitting columns force JC; needs only k + 2t <= n) and the line cap for heavy rows and columns.\n(2) Two steps past: two steps past, if L_2 >= t+2 and every |S_i| > L_2, then |A| < prod |S_i| - prod (|S_i| - L_2): #377's bound is never attained on any domain, so the multi-directional family asked for in #377 does not exist in this regime (cap from #377's exported interleaved line bound).\n(3) One step past: the same one step past (k + 3t <= n + 1, floor(n/t) >= t+2) with #352's cap max(t+1, floor(n/t)) on heterogeneous grids (cap from #352's iline).\n(4) Non-vacuity: #352's ZMod 11 fibre domain (n = 10, t = 2, k = 5, L = 5) and #377's ZMod 29 fibre domain (n = 23, t = 4, k = 13, L_2 = 6) satisfy the hypotheses of (3) and (2) with every S_i the whole field.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory records on the research branch and the ledger reports. #377 (credited, another contributor) attains its bound only along one coordinate and leaves the multi-directional case open; no record proves a bound below prod |S_i| - prod (|S_i| - L) for heterogeneous grids one or two steps past, or non-attainment. Our open #1146 (cross lemma, bilinear unequal grids one step past) and #1214 (equal grids S^m one step past) are the closest; new here: the cross lemma under k + 2t <= n only (so two steps past), plane bounds for an arbitrary interleaved line cap, the plane decomposition on heterogeneous grids through #377's own induction, and non-attainment of #377's bound two steps past and of the heterogeneous one-step-past bound.",
+  "limitations": "Upper bound and non-attainment only: no exact value is claimed when every side exceeds L (the refined bound is not claimed sharp). Non-attainment needs every |S_i| > L >= t + 2 (when some |S_i| <= L, #377's bound is the whole grid). At t = 2 two steps past L_2 is n or n - 1, so the sides must exceed it. The cross lemma part (rows, columns, count_gen, arithmetic) is copied from our open #1146 and #377's het_aux/comb_succ are copied (private in #377), so no uncredited dependency is declared. Hamming correlated agreement over Mathlib polynomials; no mutual/Johnson form, no protocol soundness, not ArkLib.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Dependency (credited, another contributor): two-steps-past interleaved line bound L_2 (exported in its main theorem), its heterogeneous induction tensor_prod_grid_aux (copied, private there) and its ZMod 29 fibre domain; its open multi-directional attainment question is answered negatively when every side exceeds L_2 >= t+2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Dependency (credited, another contributor): the one-step-past interleaved line count iline, fattain and its ZMod 11 fibre domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1146",
+      "relationship": "Our open PR: cross lemma for bilinear batches (settles #484); generalized here to k + 2t <= n and copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1214",
+      "relationship": "Our open PR: equal grids S^m one step past; this record covers heterogeneous grids and two steps past."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/484",
+      "relationship": "Credited bilinear unequal-grid bound one step past (another contributor)."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement and tensor batching; this record bounds close seeds of heterogeneous tensor batches one and two steps past its unique-decoding regime.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "The double-counting proof of the cross lemma only needs n - 2t >= k, so it holds two steps past; combined with any interleaved line cap it bounds the planes of a heterogeneous grid, and #377's own induction counts the jointly fitting planes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-tensor-heterogeneous-grid-bound-not-attained.json",
+    "reproduce": "Run pnp check research/submissions/rs-tensor-heterogeneous-grid-bound-not-attained.json --lean, or submit a claim for hosted Lean. Selected theorem: RSHetCross.result (dependencies pr-377, pr-352)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-377-227497991e4d-6deebc66f6d6",
+      "use": "Its selected theorem RSTensorTwoPast.rs_tensor_two_steps_past_exact: component 2.1 (interleaved two-steps-past line bound L_2 for any index type) is the line cap two steps past (cap_two); component 1.2 supplies the ZMod 29 fibre domain of the non-vacuity instance. Its bound is the one shown never attained.",
+      "importance": "Supplies the two-steps-past line cap, the setting and the open question answered here."
+    },
+    {
+      "id": "pr-352-ca5fe288958e-ff60d64a720a",
+      "use": "Its iline is the one-step-past line cap (cap_one); its selected theorem RSTensorStep.result (last component) and fattain supply the ZMod 11 fibre domain of the non-vacuity instance.",
+      "importance": "Supplies the one-step-past line cap."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Extended the cross lemma to k + 2t <= n, proved plane bounds for any line cap, combined them with #377's heterogeneous induction, and formalized non-attainment one and two steps past in Lean on top of #377 and #352. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}

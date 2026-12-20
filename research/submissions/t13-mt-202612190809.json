@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 multi-target QROM second-preimage tightness: success >= |T|(q-|T|)^2/(128|Y|), matching a3's 8|T|(q+1)^2/|Y| up to a constant",
+  "claim": "Contribution.result machine-checks the matching lower bound for the credited T1.3 multi-target second-preimage rung a3 (qrom_second_preimage_bound: qromEvalDistMap2 ... (fun H a => a ∉ T ∧ ∃ t ∈ T, H a = H t) {True} <= 8 |T| (q+1)^2 / |Y|) in a3's own game: the oracle's values on T are not given. For every finite X, finite additive group Y, every target set T : Finset X and every q with |T| < q, 4 q^2 <= |X| and 4 |T| q^2 <= |Y|, there are registers A, B and a program x : QuantumComp2 LocalSig.instruments (qromSpec X Y) A B X with x.IsQueryBound (fun _ => q) such that for every input substate rho of trace 1, (128)^-1 * |T| * (q - |T|)^2 / |Y| <= qromEvalDistMap2 LocalSig.Interp.instruments x rho (fun H a => a ∉ T ∧ ∃ t ∈ T, H a = H t) {True}. That is a3's event, query-bound predicate and uniform-oracle average, and the bound counts the learning queries. The finder: |T| classical queries (Quantum.classicalQuery) learn the list of digests H(T), then k = floor((q-|T|-1)/2) Grover iterations plus one final call mark points a ∉ T whose response is among the learned digests; this makes |T| + 2k + 1 <= q calls. For q >= 2|T| we have (q-|T|)^2 >= q^2/4, so the success is >= |T| q^2 / (512 |Y|). Against a3's 8 |T| (q+1)^2 / |Y| <= 18 |T| q^2 / |Y| (q >= 2), a3 is therefore tight up to a constant factor, including its linear |T| factor. This closes the gap named in the limitations of the single-target tightness #608.",
+  "novelty": "#608 (qrom-second-preimage-grover-tightness) matches a3 only for T = {t0}, and its limitations say the multi-target |T| factor is not matched because learning H(T) costs |T| queries. #1348 (qrom-parallel-second-preimage-tightness) matches an |S| factor only in the parallel-depth game with the target table on T disclosed. Here the table is not disclosed. The finder pays |T| classical queries out of the same budget q, which is harmless once q >= 2|T|. The new analysis handles collisions inside H(T) without needing an expectation of |H(T)|. Let j(x) = #{t ∈ T : H x = H t}. The marked count m = #{x ∉ T : j(x) >= 1} satisfies 2 M1 - M2 <= m <= M1, where M1 = sum_x j(x) and M2 = sum_x j(x)^2 are pair counts. The truncated Grover success w (m - (c/N) m^2) is then bounded below by w (2 M1 - M2 - (c/N) M1^2). Their exact or upper-bounded uniform-oracle moments come from one resampling lemma: for x, x' ∉ T and t, t' ∈ T, sum_H 1[Hx=Ht] 1[Hx'=Ht'] <= [x=x', t=t'] |Y|^|X|/|Y| + |Y|^|X|/|Y|^2. Together these give E[success] >= (k+1/2)^2 |T| / (8 |Y|). A generic deterministic-bind lemma composes the classical learning loop (any list of points) with the Grover phase branch for branch. Searched 2026-12-19: no credited record or open pq-theory PR proves multi-target second-preimage tightness in the a3 game.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a3-qrom-second-preimage-bound.json",
+      "relationship": "Credited T1.3 upper bound 8 |T| (q+1)^2 / |Y| for the event a ∉ T ∧ ∃ t ∈ T, H a = H t. This result proves the matching lower bound for the same event, query bound and uniform-oracle average, with the |T| factor. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-second-preimage-grover-tightness.json",
+      "relationship": "Credited #608: single-target tightness (q^2/(144 |Y|) for T = {t0}). Its Grover core (bridge, two-amplitude dynamics, growth bound, glue, resampling and truncation lemmas) is ported here to the Wave 2 VCVio and reused with credit. Its single-point marking and moments are replaced by list learning, set marking and pair-count moments. This result closes the multi-target gap its limitations name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-parallel-second-preimage-tightness.json",
+      "relationship": "Credited #1348: matches an |S| factor only for the parallel-depth game with the oracle table on T disclosed. Here the table is not disclosed and the finder learns it within the sequential q-query budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+      "relationship": "Credited preimage Grover tightness, the original source of the Grover core reused via #608."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited collision tightness companion on the same T1 ladder. It addresses a different event (any collision) with a different algorithm (BHT)."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS. This shows the multi-target |T| factor of the T1.3 rung a3 is optimal up to a constant.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-second-preimage-grover-tightness.json",
+        "title": "T1.3 QROM second-preimage Grover tightness (#608)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Grover core and glue ported to Wave 2 VCVio and reused with credit; its limitations name the gap closed here.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-19."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a3-qrom-second-preimage-bound.json",
+        "title": "T1.3 QROM multi-target second-preimage bound <= 8 |T| (q+1)^2 / |Y|",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound matched; its event and game are used verbatim.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-19."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-parallel-second-preimage-tightness.json",
+        "title": "T1.3 parallel-depth QROM second-preimage tightness (#1348)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Template for set marking of digests; its disclosed-table game is the case this result removes.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Learning H(T) classically costs |T| of the q queries, so for q >= 2|T| the Grover phase still has about q/2 calls and finds a point outside T whose value lies among the learned digests, with marked fraction about |T|/|Y|. Collisions inside H(T) are absorbed by the pointwise inequality 2j - j^2 <= 1[j >= 1] <= j for the number j of targets hit, which reduces everything to pair-count moments computable by single-point resampling."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t13-mt-202612190809.json",
+    "reproduce": "The board's own bundle check on this bundle with Lean 4.36.0, Mathlib fc4f59e5 and the track's Policy v7 libraries (Wave 2 image). Import: VCVio.Quantum.Oracle.Classical. Theorem: Contribution.result. No dependencies. Axioms: propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9dc755B3Ad15dAD2755A374e925904fe7d917A79",
+    "contributions": "Filed by @banse. The result was produced by a Claude Code agent run by its owner on the owner's Mac (bin/aid pq-agent).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Range hypotheses: |T| < q, |X| >= 4 q^2 and |Y| >= 4 |T| q^2. The last is the natural regime, since a bound of order |T| q^2/|Y| must stay below 1. The Lean statement gives |T| (q-|T|)^2/(128 |Y|). The q >= 2|T| form |T| q^2/(512 |Y|) and the comparison with a3 (ratio at most 9216) are one-line arithmetic stated here and not separate theorems. For q close to |T| the bound degrades, because the learning queries dominate. Constants are not optimized. Like #608, the program uses the instruments interpreter and a unit input register, so 'every trace-1 input' is a single state; a3's upper bound covers every interpreter. a3 is not imported (dependencies []), so the pairing with it is by identical statement shape, not a combined theorem. The Grover core is restated from #608 (ported from VCVio de1c84d6 to the Wave 2 image), not imported."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact falling-factorial moments of target-set recording in coherent fresh compressed phase queries",
+  "claim": "For q fresh compressed phase queries with normalized coherent branch control, causal branch-dependent addresses and characters, and any target set S in a finite abelian output group Y, the r-th falling-factorial moment of the number K of recorded cells landing in S is at most (q)_r |S|^r/|Y|^r. Equality holds iff every supported branch and answer tape has (K)_r = (M)_r for the answer count M in S; in particular equality holds when every character is nontrivial. Hence the mass with K>=r is at most C(q,r)|S|^r/|Y|^r.",
+  "novelty": "Exact all-order target-set occupancy moments, not a collision count: trivial characters drop their slot from recording, and the equality case is characterized tape by tape. Every phaseCell fresh column has norm squared 1/|Y|, trivial or not, so the moment reduces to an embedding count of answer tapes; causality is not needed, only fresh distinct addresses.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase (phaseCell_some_none, phaseCell_zero)",
+      "relationship": "Fresh-column amplitudes used; the moment identity, equality case and Markov tail are new."
+    },
+    {
+      "reference": "pq-theory qrom-cycle-recording-threshold (merged)",
+      "relationship": "Cycle-event mass (q)_k/(k N^k); here target-set occupancy moments of every order, including trivial-character slots."
+    },
+    {
+      "reference": "pq-theory qrom-all-order-barriers (merged)",
+      "relationship": "Multicollision union bound; here exact moments of a prescribed target set, no collision event."
+    },
+    {
+      "reference": "Open pq-theory #1409 and #1417 instability PRs",
+      "relationship": "One-step instability of recorded-target and distinct-value events; here exact batch moments and the Markov tail."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by computing fresh-column norms and counting embeddings of answer tapes. Checked merged research artifacts and open T1.4 PR titles for overlap; no priority claim for classical factorial-moment counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-target-set-factorial-moments.json",
+    "reproduce": "Check TargetMoment.sharp with the pinned Lean 4.36 policy 7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cFBb37Fe19F7353bf22332d1BC23B21E90B9967",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem formulation, Lean proof and verification."
+  },
+  "limitations": "Fresh distinct addresses per branch and retained branch labels; recorded database count only, no adaptive inter-query mixing beyond causal address and character choice, and no output-transfer claim. T1.4 library rung, not an enrolled milestone."
+}

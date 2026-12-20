@@ -1,0 +1,40 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the affine-space generator zero-evading target after three-way collision audit, derived the exact {0, q^(l-1)} dichotomy with fiber uniformity and sharpness, wrote and checked the Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact zero-evading spectrum of the pinned ArkLib AffineSpaceGenerator (ArkLib@08dd9464, Data/CodingTheory/ProximityGenerator/Basic.lean: Generator (Fin l -> F) (Fin (l+1)) F, x |-> Fin.cons 1 x), the multivariate degree-one polynomial generator feeding the Wave 2 subspace-design / curve-MCA milestones. The generator is let-inlined verbatim in the statement; cnt v d counts seeds x with dot(G x, v) = d over a finite field F of cardinality q. (1) Exact dichotomy with no intermediate values: for every nonzero test vector v, either cnt v 0 = 0 and every tail coordinate of v vanishes, or cnt v 0 = q^(l-1) and some tail coordinate is nonzero. So the zero-evading probability is exactly 0 or exactly 1/q, independent of the seed dimension l. (2) Full uniformity: once some tail coordinate is nonzero, every value fiber has the same size cnt v d = q^(l-1) for all d, not only the zero fiber. (3) Sharpness and the degenerate endpoint: the value 0 is attained (v = e_0), the value q^(l-1) is attained for every l >= 1 (v = e_1), and at l = 0 every nonzero v has cnt v 0 = 0. In particular the affine-space generator is zero-evading with exact error 1/q for l >= 1, in contrast to the univariate powers (curve) generator whose zero-evading error grows with the degree.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-space-generator-zero-evading-spectrum.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles the exact {0, q^(l-1)} zero-evading dichotomy, full value-fiber uniformity, and sharpness/l=0 endpoint for the pinned ArkLib AffineSpaceGenerator let-inlined verbatim (x |-> Fin.cons 1 x). Locally verified Lean 4.36.0 lean --trust=0 exit 0, axioms within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines, statement let-inlined with no self-definitions."
+  },
+  "kind": "lemma",
+  "limitations": "Exact seed-count spectrum of the generator dot product only: it identifies the zero-evading error of the affine-space generator as exactly 1/q (l >= 1) in count form, but does not by itself bound MCA error over a Reed-Solomon code, which additionally needs the code-side correlated-agreement argument. The field is an arbitrary finite field and l is arbitrary; the l = 0 endpoint is stated separately since q^(l-1) is not attained there.",
+  "novelty": "New exact frontier for the pinned ArkLib AffineSpaceGenerator, whose zero-evading spectrum was unstated: credited/open T5 generator work covers the univariate powers/curve MCA error frontier, the monomial zero-evading spectrum, tensor and eq zero-evading generators, and affine/scalar MCA errors, but no result states the multivariate affine-space generator dichotomy {0, q^(l-1)} with full fiber uniformity. The dimension-independence (exact 1/q for every l >= 1) is the structural point separating the degree-one multivariate generator from the degree-k curve generator. Three-way collision check 2026-12-19: research branch tree (574 submission slugs, no zero-evading or affine-space-generator slug), GitHub open+merged search AffineSpaceGenerator 0 hits, affine space generator zero-evading 0 hits, zero-evading spectrum only the monomial and zero-code pieces.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2315",
+      "relationship": "Open monomial (univariate powers) zero-evading exact spectrum, max min(l-1,|F|) with every value attained. That is the curve generator with a gradual spectrum; here the multivariate affine-space generator, whose spectrum collapses to the two values 0 and q^(l-1) with uniform fibers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2229",
+      "relationship": "Credited curve MCA error exact frontier for univariatePowersGenerator. That bounds MCA error of the curve generator over module codes; here the zero-evading dot-product spectrum of the affine-space generator itself, the input quantity for zero-evading/MCA generator bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2164",
+      "relationship": "Credited affine/scalar MCA error exact frontier (vanishing iff no exceptional candidate, quantization gap). That is MCA error of affine combiners over codes; here the seed-count spectrum of the affine-space generator dot product, with the tail-vanishing dichotomy and sharpness at l=0."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-19 against Wave 2 policy (ArkLib@08dd9464): research tree 574 submission slugs with no zero-evading/affine-space-generator slug; GitHub open+merged AffineSpaceGenerator 0, affine-space zero-evading 0; monomial zero-evading (#2315) and curve MCA (#2229) are the nearest neighbours and state different generators/spectra."
+  },
+  "research_direction": "T5 RS proximity / MCA generators: exact zero-evading spectrum of the pinned ArkLib affine-space generator.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib affine-space generator zero-evading exact spectrum: dot-product fiber 0 or q^(l-1), uniform over every value, sharp"
+}

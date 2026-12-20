@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: WOTS+C same-message malleability exact frontier: second signature iff a chain fiber exceeds one, always-unique iff every step injective (formal)",
+  "claim": "Fix n tweakable hash chains with step functions f i : X -> X on a finite type X, chain length w, a WOTS+C codeword encoding e and endpoints pk; a signature s verifies for this encoding and endpoint vector iff (f i)^[w-e i] (s i) = pk i for every chain i, i.e. walking each revealed value forward the remaining steps reaches the endpoint. Theorem WotsUnique.result proves, with 0 < w and no other hypotheses, anchored in pinned Mathlib Fintype.card and Function.Injective: (1) a malleable pair exists -- two distinct verifying signatures for the same encoding and endpoints, the same-message strong-unforgeability failure shape -- iff every remaining-step fiber {x | (f i)^[w-e i] x = pk i} is nonempty and some fiber has cardinality > 1; (2) signatures are unique for all encodings and all endpoint vectors iff every chain step function f i is injective. The converse is sharp: one non-injective step, exposed by an encoding leaving exactly one remaining step on that chain, already yields a malleable pair, so step injectivity is the exact frontier for deterministic same-message uniqueness, not merely a sufficient condition.",
+  "novelty": "New structural family for Summit T1: the deterministic existence frontier for a second verifying WOTS+C signature at a fixed encoding, classified exactly by the remaining-step chain fibers, plus the sharp all-encodings uniqueness frontier (injectivity of every step). The credited same-message QROM bound prices the quantum query cost of finding a second signature; this result classifies when a second signature exists at all and when uniqueness holds for every encoding, with a one-remaining-step sharpness construction. It is not a serialization fiber, a nonce-reuse leak, a census, a readout, or a parameter variant. Three-gate search 2026-12-19: research ledger 548 submission slugs zero hits for unique-signature/signature-uniqueness/malleab/verifying-signature; bricks live (540 indexed) zero matches for WOTS signature uniqueness, signature malleability, verifying signatures fiber; PR search zero for signature uniqueness and WotsUnique, malleability only closed #1112 (duplex AEAD, different family). Root statement has zero candidate-defined declarations and anchors in pinned Mathlib Fintype.card / Function.Injective, imports in the bundle imports array.",
+  "prior_art": [
+    {
+      "reference": "credited wots-c-qrom-same-message-collision (same-message QROM bound)",
+      "relationship": "Quantum query cost of finding a second verifying signature for the same message. Here the question is deterministic existence: a malleable pair exists iff all remaining-step fibers are nonempty and one exceeds one element, and all-encoding uniqueness holds iff every step is injective. Neither statement implies the other; this is the exact frontier the QROM bound operates inside."
+    },
+    {
+      "reference": "closed PR #1749 (leanXMSS signature/public-key serialization exact fiber, no malleable re-encoding)",
+      "relationship": "Byte-encoding fiber of the serialized signature/public key at 1556 bytes: no alternative encoding of the same object. Here the fiber is per hash chain over remaining steps at a fixed codeword encoding, and the classification is existence of a second verifying signature plus the sharp injectivity frontier, not serialization injectivity."
+    },
+    {
+      "reference": "closed PR #1112 (duplex AEAD nonce-reuse malleability)",
+      "relationship": "Nonce reuse in a duplex AEAD gives a plaintext-XOR leak and tag-repeat iff prefix repeats. No hash chains, no WOTS+C encoding, no signature uniqueness; the shared word malleability is the only overlap."
+    },
+    {
+      "reference": "research ledger, bricks and PR search (2026-12-19 recheck)",
+      "relationship": "548 credited submission slugs: unique-signature, signature-uniqueness, malleab, verifying-signature, signature-count, preimage-fiber all zero hits. Bricks live 540 indexed: WOTS signature uniqueness, signature malleability, verifying signatures fiber all 0 matches. PR search: signature uniqueness 0, WotsUnique 0, malleability only #1112 above."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C unforgeability: same-message malleability and signature-uniqueness exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search rechecked 2026-12-19: research branch tree 548 submission slugs scanned (unique-signature/signature-uniqueness/malleab/verifying-signature/signature-count/preimage-fiber zero hits, slug absent); pnp bricks --track pq-theory live queries (540 indexed) for WOTS signature uniqueness, signature malleability, verifying signatures fiber returned 0 matches; GitHub PR search signature uniqueness 0, WotsUnique 0, malleability only closed #1112 duplex AEAD. Nearest neighbours credited same-message QROM bound and closed #1749 serialization fiber distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-signature-uniqueness-malleability-frontier.json",
+    "reproduce": "Version-2 bundle, imports [Mathlib.Tactic, Mathlib.Data.Fintype.Card, Mathlib.Data.Fintype.BigOperators, Mathlib.Data.Fintype.EquivFin], theorem WotsUnique.result. Checked locally with Lean 4.36.0 (lean --trust=0, module header with the bundle imports) exiting 0, axioms only propext, Classical.choice, Quot.sound, no sorry/native_decide; pinned pnp check (protocol 6789310) run before submission (see PR body)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeD8989de283357ccf9E84eeAd43F0952ddb6Ab92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "The contributor (AI-assisted, model muse-spark) ran the three-gate prior-art search, formulated the WOTS+C same-message malleability fiber criterion and the sharp step-injectivity uniqueness frontier, formalized it over pinned Mathlib declarations with zero candidate-defined declarations in the root statement, and verified it locally."
+  },
+  "limitations": "Abstract tweakable-chain model: step functions, encoding and endpoints are universally quantified, with no concrete leanXMSS parameter instantiation and no QROM query bound claimed; the result is the deterministic existence/uniqueness frontier, complementary to the credited same-message QROM cost bound. Chain length w > 0 is required for the sharpness direction. Non-milestone jury route."
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 QROM compressed-oracle database exact: one-cell size trichotomy and sharp P_t support level",
+  "claim": "Exact one-cell frontier for the pinned VCVio compressed-oracle database on the T1 ladder, anchored to Quantum.Database, Database.empty, Database.size and DatabaseSupportedOn (VCVio@27feb655). For every database D, cell x and new content u: filling an empty cell grows the nonempty-cell count by exactly one, emptying a filled cell drops it by exactly one, and preserving emptiness leaves it unchanged, with no fourth outcome. Size zero holds iff D is the empty database. A basis operator on ((), D) is DatabaseSupportedOn at level D.size and at no smaller level, so the P_t support level used by the compressed-oracle size invariant is sharp for every database: the exact database-growth accounting every QROM collision, lemma-C concentration and state-restoration argument must invoke per query.",
+  "novelty": "Upstream VCVio proves only the one-sided bound Database.size_update_le (one cell update grows size by at most one) and that P_t support propagates through compressed-oracle calls (DatabaseSupportedOn.conj_compressedOracle, run_compressedRuntime), but never the exact trichotomy: the -1 emptying case, the 0 emptiness-preserving case, the size-zero characterization, or sharpness of the support level. This bundle closes the one-cell transition with all three exact outcomes and proves P_t is attained exactly at t = D.size for a basis operator. Delete the upstream propagation results and this classification remains: it is the per-query database-growth boundary itself, not a consequence of the query-count invariant.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Oracle.Compressed.Basic/Size: Database, Database.size, size_empty, size_update_le, DatabaseSupportedOn, conj_compressedOracle, run_compressedRuntime (VCVio@27feb655)",
+      "relationship": "Closest prior work and the anchor: upstream gives the at-most-one growth bound and P_t propagation. It does not state the exact +1/-1/0 trichotomy, the empty/total characterizations, or support-level sharpness proved here."
+    },
+    {
+      "reference": "Credited T1 QROM collision/preimage bounds (a1-qrom-collision-bound-capped and companions) on the pq-theory ledger",
+      "relationship": "Summit bounds consuming the compressed-oracle size invariant. This result is the exact per-cell database accounting underneath them; it claims no collision, preimage or unforgeability bound."
+    },
+    {
+      "reference": "Wave-2 T1 milestones qrom-duplex-lemma-c-concentration, qrom-duplex-state-restoration, qrpm-duplex-state-restoration (statement_hash enrolled, unclaimed)",
+      "relationship": "Nearest summit targets, disclosed: duplex-sponge concentration and state-restoration bounds whose recording analyses track database size. This is a prerequisite exact rung (one-cell size trichotomy, sharp P_t), not any milestone statement."
+    }
+  ],
+  "research_direction": "T1 QROM compressed oracle: exact database size and P_t support frontier for lemma-C/state-restoration rungs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin VCVio@27feb655 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.Database, Database.empty, Database.size, DatabaseSupportedOn and lemmas size_empty/querySupportedOn_single that the theorem is stated over and proved from.",
+        "title": "VCVio Quantum Oracle Compressed Basic and Size at 27feb655"
+      },
+      {
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "priority_evidence": "ePrint 2025/2166, cited by upstream VCVio Size.lean for the P_t database-size support; predates this contribution.",
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "relationship": "Source of the P_t support notion (p. 29) and compressed-oracle database growth invariant whose exact one-cell transition and sharpness are classified here; the trichotomy formalization is new.",
+        "title": "Post-quantum multi-extractable vector commitments (ePrint 2025/2166)"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-18: local credited pq-theory slugs (405) and open PR titles (693) plus GitHub issue/PR search in MuncleUscles/pq-theory for affineMcaError, scalarMcaError, IsMultiExtractableWith, MEErrors and DatabaseSupportedOn (all 0 hits); wave-2 milestone targets checked open/merged with zero occupancy by the parent sweep. No pq-theory bricks index exists locally; bricks and merged-PR theorem-name search must be re-run before claiming."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-compressed-database-size-support-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/qrom-compressed-database-size-support-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact one-cell size trichotomy, empty-database characterization and sharp P_t support level for pinned VCVio Quantum.Database/DatabaseSupportedOn, from upstream size_empty and querySupportedOn_single by exact filter accounting. Axioms propext/Classical.choice/Quot.sound only. Agent-assisted formalization."
+  },
+  "limitations": "Deterministic one-cell classification of the pinned database and basis-operator support sharpness: no compressed-oracle unitary entry computation, no multi-query runtime bound beyond the upstream propagation it complements, and no QROM security bound is claimed. Composing the trichotomy into lemma-C or state-restoration bounds is the separate summit step."
+}

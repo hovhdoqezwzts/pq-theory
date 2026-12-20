@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon beyond-Johnson proximity breakdown, universal capacity cliff, and list-to-MCA / coset-list transfers across all characteristics",
+  "claim": "Proves five unified non-asymptotic lower bounds, sharp capacity cliff, and transfer theorems for Reed-Solomon proximity gaps (`epsPg`), correlated agreement (`epsCa`), and mutual correlated agreement (`mcaError` over `univariatePowersGenerator F ℓ` for all `ℓ >= 1`, subsuming `AffineLineGenerator F` at `ℓ = 1`) directly in pinned `ArkLib@08dd9464` (theorem `RsBeyondJohnsonBreakdown.rs_beyond_johnson_proximity_breakdown`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Exact Full-Domain All-Characteristic Beyond-Johnson Breakdown: for every finite field `F` of prime characteristic `p`, `1 <= s`, `2 <= r <= m`, `q = p^s`, `|F| = q^m`, and full-domain code `C = RS(F, q^(m-r))` (rate `ρ = q^{-r}`), at fold distance `d1 = 1 - q^{-(r-1)} = 1 - q*ρ` (strictly beyond Johnson `1 - sqrt(ρ)` for all `r >= 3`, at Johnson for `r = 2`) and capacity `d2 = 1 - q^{-r} = 1 - ρ`, with `lb = (|F| - 1) / ((q - 1) * |F|)` (equals `1 - 1/|F|` in char 2): for every `δ < d2`, `lb <= epsCa C d1 δ` and (`d1 <= δ -> lb <= epsPg C δ`), and for every `δ >= d1` and `ℓ >= 1`, `lb <= mcaError (univariatePowersGenerator F ℓ) C δ`; (2) Large-Field Arbitrary-Exponent Beyond-Johnson Breakdown (`|F| >> n`): for every prime `p`, `b >= 1`, `c >= 1`, and explicit field threshold `p^(b+c) + 2 * p^((2*c+1)*b) <= |F|`, there exists `domain : Fin (p^(b+c)) ↪ F` such that for `C = RS(domain, p^(b-1))` (rate `ρ = p^{-(c+1)}`), fold distance `d1 = 1 - p^{-c}` (strictly beyond Johnson for all `c >= 2`), and capacity `d2 = 1 - p^{-(c+1)}`, all three of `epsCa`, `epsPg`, and `mcaError (univariatePowersGenerator F ℓ)` (`∀ ℓ >= 1`) are `>= p^(c*b) / |F| = (n / p^c)^c / |F|`; (3) Universal Sharp Capacity Cliff: for every finite field `F`, `domain : ι ↪ F`, `k <= |ι|`, and `δ >= 1 - k/|ι|`, `epsPg C δ = 0` and `∀ δ_fld, epsCa C δ_fld δ = 0` (establishing an exact discontinuity and separation from `mcaError` at capacity); (4a) General List-Size to Affine-Line / Power-Curve MCA Transfer: lifts `Code.Lambda (RS(domain, k+1)) (f/n) >= L >= 2T+1` under `n + 2*k*T <= |F|` to `ENNReal.ofReal (T / |F|) <= mcaError (univariatePowersGenerator F ℓ) (RS(domain, k)) (f/n)` for all `ℓ >= 1`; (4b) Smooth Multiplicative-Subgroup Coset-List MCA Lower Bound: combines `ReedSolomon.CosetList` with (4a) across all characteristics (including large prime fields) for `C = RS(primitiveRootDomain hω, k)`.",
+  "novelty": "First machine-checked Lean 4 formalization of beyond-Johnson proximity-gap, correlated-agreement, and mutual-correlated-agreement breakdown across all positive characteristics and arbitrary codimensions `r >= 2` / `c >= 1`, together with the universal capacity cliff and coset-list MCA transfer directly in `ArkLib@08dd9464`. Part (1) generalizes the characteristic-2 small-field failure to every prime power `q = p^s` and every `r >= 2`, yielding exact constant-order breakdown `(1 - 1/|F|)/(q - 1)` all the way up to capacity `1 - ρ` using `F_q`-linearized subspace vanishing polynomials and exact `F_q`-hyperplane counting. Part (2) generalizes `ArkLib`'s `JohnsonLower.lean` (BCHKS25 Cor 1.7: char 2, rate `1/16`, Johnson radius `3/4`, exponent `2`, opaque `q0`) to every prime `p`, every `b, c >= 1`, and strictly beyond-Johnson radii `1 - p^{-c}` (`c >= 2`) with explicit closed-form field threshold `p^(b+c) + 2 * p^((2*c+1)*b) <= |F|` and arbitrary-exponent error `p^(c*b) / |F|` via a self-contained `MvPolynomial` Schwartz-Zippel avoidance construction over generic `F_p`-subspaces and subspace-graph `p`-linearized vanishing polynomials. Part (3) proves via Lagrange interpolation that `epsPg = epsCa = 0` for all `δ >= 1 - k/n`, giving a sharp cliff against the positive `mcaError` lower bounds of (1)-(2). Parts (4a)-(4b) close the open list-decoding-to-MCA transfer noted in `ArkLib`'s `CertificateWitnesses.lean` across all characteristics, including prime fields.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory/Connections/ListDecodingAndCA/CS25.lean, ReedSolomon/ListDecodability/CosetList.lean, and GrandChallenges/CertificateWitnesses.lean",
+      "relationship": "Defines epsPg, epsCa, mcaError, univariatePowersGenerator, le_rs_epsCa_of_le_Lambda, and CosetList.exists_le_encard_closeCodewordsRel; our theorem extends CS25 to arbitrary-degree power-curve MCA, closes the open CosetList-to-MCA transfer, and proves general all-characteristic beyond-Johnson breakdown and the sharp capacity cliff."
+    },
+    {
+      "reference": "E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty, S. Saraf (FOCS 2020) and Ben-Sasson, Chiesa, Haböck, Kopparty, Saraf (BCHKS25 Cor 1.7 / ArkLib JohnsonLower.lean)",
+      "relationship": "Establishes the Johnson-radius proximity gap and a char-2 rate-1/16 exponent-2 counterexample with opaque q0; our Parts (1) and (2) generalize this to all primes p, all exponents c >= 1 strictly beyond the Johnson bound 1 - sqrt(rho), explicit field threshold, and all three error metrics epsCa, epsPg, and power-curve mcaError."
+    },
+    {
+      "reference": "B. Chen and A. Srinivasan (CS25) and E. Ben-Sasson, S. Kopparty, S. Saraf (Worst-Case to Average-Case / Coset List Decoding)",
+      "relationship": "Establishes the list-size to correlated-agreement reduction and multiplicative coset list-decoding lower bounds; our Parts (4a)-(4b) lift these directly to affine-line and power-curve MCA across all characteristics."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon beyond-Johnson proximity breakdown, universal capacity cliff, and list-to-MCA / coset-list transfers in ArkLib",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to establish sharp non-asymptotic counterexamples and lower bounds beyond the Johnson bound for Reed-Solomon proximity gaps, correlated agreement, and mutual correlated agreement across all characteristics directly in ArkLib@08dd9464, complementing the positive Summit T5 curve/folding MCA bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-beyond-johnson-proximity-breakdown.json",
+    "reproduce": "Run pnp check research/submissions/rs-beyond-johnson-proximity-breakdown.json --lean under pq-theory Wave 2 Policy v7 (ArkLib@08dd9464, VCVio@27feb655, Lean 4.36.0). Theorem RsBeyondJohnsonBreakdown.rs_beyond_johnson_proximity_breakdown has statement_hash 9af7f445ce01d10222a52aae764dd83f4e7ba62fac745928b8def75e02318fae, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the all-characteristic full-domain and large-field beyond-Johnson Reed-Solomon breakdown theorems, multivariate Schwartz-Zippel generic-subspace construction, universal Lagrange capacity cliff, list-to-MCA and coset-list transfers, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Parts (1) and (2) use F_q-linearized / F_p-linearized vanishing polynomials over additive subspaces, hence require positive characteristic p (the standard finite-field setting of ArkLib; note Part (2) yields |F| >> n over extension fields of any fixed prime p, while Part (4b) covers arbitrary prime fields F_p with smooth multiplicative subgroups via CosetList). Part (2)'s explicit field threshold p^(b+c) + 2 * p^((2*c+1)*b) <= |F| is sufficient and non-asymptotic though not claimed tight in the constant factor 2."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: gap-two centre list size depends only on chi of the depressed invariant, with exact quartic evaluation",
+  "claim": "Full-field Reed-Solomon top-level list at gap two. Let F be a finite field, k>=1, and h a centre polynomial of degree exactly k+2 against dimension-k codewords, with depressed invariant Delta(h)=(k+1)h_{k+1}^2-2(k+2)h_{k+2}h_k. (A) If 2 and k+2 are nonzero in F, there is a function f from integers to naturals such that every such centre has top-level list size (codewords agreeing in exactly k+2 positions) equal to f(chi(Delta(h))), where chi is the quadratic character: the list size depends only on whether Delta is zero, a nonzero square, or a nonsquare. No condition on k+1 is needed. (B) For k=2 and characteristic not 2 or 3, with q=|F| and d=Delta(h), the list size L satisfies 24L=q^2-6q+5-6chi(-2)(q-1) if d=0, and 24L=q^2-6q+11+q chi(-d)+6chi(-2)+3chi(d)+8chi(3d) if d is nonzero. The d=0 case is the previously credited monomial spectrum value; the new content is the general trichotomy and the d nonzero evaluation for an arbitrary quartic centre.",
+  "novelty": "Credited gap-one work evaluates prescribed-sum fibres; credited gap-two work characterises the decoder set or treats the monomial centre x^4, whose invariant vanishes. This is the first evaluation of the gap-two list size for an arbitrary centre: the two simultaneous power-sum conditions on (k+2)-subsets have fibres transported by affine maps, so only the square class of the depressed invariant survives, for every k with 2(k+2) invertible. At k=2 the ordered-quadruple count is a Jacobi character sum q^2+q chi(-Delta), and inclusion-exclusion over the six equality patterns (pair, pairing, triple and diagonal counts, themselves quadratic character sums) gives the closed form. The Delta nonzero terms chi(-Delta), chi(Delta) and chi(3Delta) do not occur in any credited record; Delta=0 is explicitly not claimed as new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/703",
+      "relationship": "Open, uncredited finite instance of the trichotomy: RS(13,3) degree-five centres classified by depressed-invariant square class with list sizes 3/9/7; its evidence report was invalid for statement size. The present result is general in q and k and adds the k=2 closed form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/669",
+      "relationship": "Credited spectrum of the monomial centre x^4 against RS(q,2), characteristic not 2 or 3. This is exactly the Delta=0 slice of part (B) and is acknowledged, not claimed; arbitrary centres have Delta nonzero, which is evaluated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1343",
+      "relationship": "Credited characterisation of the agreement-4 list for an arbitrary monic quartic centre as a pair-join, with no list-size evaluation. Part (B) evaluates that list on the full field by character sums."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1362",
+      "relationship": "Credited general-gap characterisation of top-level decoders via locator coefficients, without evaluating the conditioned-subset fibre. The present result evaluates the gap-two fibre: trichotomy in general, closed form at k=2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2069",
+      "relationship": "Credited arbitrary-word radius-3 formula governed by a discriminant and quadratic character in characteristic not 2 or 3. Closest in shape; different regime (redundancy 5, list about q/6) from dimension 2, agreement 4, list about q^2/24 here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Credited gap-one full-field equidistribution qL=C(q,d+1) when the characteristic does not divide d+1. Part (A) is the gap-two analogue, where two power sums leave the depressed invariant and only its square class matters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/435",
+      "relationship": "Credited gap-one characteristic-divides dichotomy closing the case left open by #419. The excluded characteristics here (2 or k+2 vanishing in (A); 2 or 3 in (B)) are stated as limitations, not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/689",
+      "relationship": "Credited exact gap-one list size on the punctured domain F_q^*. Different gap and domain; no gap-two arbitrary-centre evaluation is stated there."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact gap-two top-level list sizes for arbitrary centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A top-level codeword forces h-p to be the leading coefficient times the locator product of its agreement set; comparing the top two coefficients gives prescribed first and second power sums for (k+2)-subsets. Affine maps transport these fibres and scale the invariant mC-A^2 by a square, giving the trichotomy. At k=2, ordered quadruples are counted by splitting into two pairs and evaluating the resulting Jacobi sum; inclusion-exclusion over equality patterns, with pair, pairing, triple and diagonal counts evaluated as quadratic character sums, gives 24L in closed form."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-gap-two-centre-depressed-invariant-trichotomy-quartic-list.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Contribution.result compiles with no sorry and #print axioms reports exactly [propext, Classical.choice, Quot.sound]. The root statement uses only Mathlib/baseline constants (no self-defined constants); a local canonical Expr-renderer estimate is about 28,018 bytes, under the 32,768-byte limit. The k=2 formula was also checked by brute force over all quartic centres for q=5,7,11,13 with no mismatch (verification aid only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent Aira for the contributor wallet; the statement, trichotomy, character-sum evaluation and Lean proof were produced in this contribution."
+  },
+  "limitations": "Full field only; part (A) excludes characteristics dividing 2(k+2) and part (B) excludes characteristics 2 and 3, and no closed form is claimed for general k beyond the trichotomy or for punctured domains. The Delta=0 value in (B) reproduces the credited monomial spectrum and is included only to state the complete formula. Preparation only: no PR, claim, or submission has been made from this staging copy."
+}

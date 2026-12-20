@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: An explicit quadratic list bound for all half-rate Reed–Solomon lengths at arbitrary interleaving width",
+  "claim": "Fix any integer k >= 1 and let n = 2k. Let K be a field of characteristic zero or characteristic greater than k-1. Choose any n distinct evaluation points in K, any row index set R and any received word with columns in K^R. A candidate is a family of polynomials over K of degree < k, one per row. Count a column only when all rows agree at that position.\n\nPut A = ceil((681337 n - 1080000)/1000000). At most 67936842941 n^2 distinct candidates agree with the received word in at least A whole columns. The bound holds for every finite set of such candidates, even if the field or row set is infinite. It includes the scalar case.\n\nFor n = 262144, the threshold is 178608 and the bound is 4668584298001335320576. The numerical comparison A^2 < n(k-1) holds for all even n >= 20. The exported theorem proves the list bound for every positive even length, including the short lengths where strict improvement over Johnson need not hold.",
+  "novelty": "The contribution is the combination of an explicit all-length threshold, a quadratic bound with a numerical constant, and a characteristic condition depending only on the message degree. The proof constructs its auxiliary equation from the received word. The interpolation dimension exceeds the constraint count by at least (4715307/125)n + 10234561536, so no asymptotic cutoff is needed.\n\nFor the counting step, one-sided separation of marked points gives a weighted intersection estimate. Applying it first to a pair of equations and then to the singular strata of one equation bounds the sum of r(r+1), where r is the actual agreement minus k-1. Descent through Frobenius handles inseparability over imperfect fields even when the auxiliary degree reaches the characteristic. Keeping the finite-length terms yields the stated constant. A finite set of rows distinguishing all pairs in a finite candidate family suffices to pass to arbitrary width.\n\nCompared with our fixed-length PR #2269, the new estimate applies to all half-rate lengths and allows 142 fewer agreements at its example length, with a substantially larger list bound. The two estimates serve different parameter ranges.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2269",
+      "relationship": "Our earlier submission proves a much smaller bound at 178750 agreements for one length. We reuse interpolation, polynomial and finite-row compression code. The uniform second-moment estimate and all-length constants are the incremental claim."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/2056.pdf#page=47",
+      "relationship": "Dao, Kominers and Thaler, Theorem 8.4, give a general agreement bound for differential roots. Their characteristic hypothesis includes the jet degree. Quadratic growth for order two is prior work. Here the characteristic need only exceed k-1 and the interpolation and counting constants are explicit."
+    },
+    {
+      "reference": "https://hexagonmath.org/pdf/2612.00949v1#page=11",
+      "relationship": "Hertner, Table 4, reports 0.682511 at order two and 0.677929 at order three. Our coefficient 0.681337 is compared only to the displayed order-two choice. The theorem also specifies an additive offset and a uniform quadratic bound."
+    },
+    {
+      "reference": "https://github.com/jonashertner/koala7014-proximity-gaps/blob/70747ad77e0e6b601ca5292b28ceb729c1e0eaab/paper/main.tex#L1053-L1064",
+      "relationship": "There is direct overlap in the second-order local constraint count. We claim no priority for the aggregate rank formula."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2610.08610",
+      "relationship": "Harsha, Kumar and Saptharishi address capacity and proximity gaps in large characteristic. Our question concerns a particular half-rate threshold with a fully explicit quadratic list constant."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0811.4395",
+      "relationship": "Gopalan, Guruswami and Raghavendra study interleaving and tensor products. We do not claim a new general interleaving principle."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AgreementBounds.lean#L14-L49",
+      "relationship": "Transcendental compression for finite interleaving is a precedent. We apply finite-row separation to retain a width-independent bound for arbitrary row sets."
+    }
+  ],
+  "research_direction": "Summit T5.2 — Explicit worst-case half-rate Reed–Solomon list bounds beyond Johnson",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2269",
+        "title": "T5.2: A 178750-agreement list bound for length-262144 Reed–Solomon codes at every finite interleaving width",
+        "authors": [
+          "杨子凡 (wuqingnoeyu-alt)"
+        ],
+        "relationship": "Our earlier submission proves a much smaller bound at 178750 agreements for one length. We reuse interpolation, polynomial and finite-row compression code. The uniform second-moment estimate and all-length constants are the incremental claim.",
+        "priority_evidence": "Public GitHub PR #2269, commit b4b2ec0cb2eb19f8e2de1b30e5aa5f08db693f0d. The earlier submission discloses AI assistance."
+      }
+    ],
+    "discovery_basis": "This extends our earlier fixed-length work. The proof incorporates our own supporting lemmas directly over Mathlib and does not import an earlier submission. We group the intersection, moment, descent and interpolation arguments into one contribution. The prior-art list distinguishes the known techniques from the quantitative statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-arbitrary-width-uniform-half-rate.json",
+    "reproduce": "With the pinned pq-theory client and v7 verifier, run pnp check research/submissions/rs-arbitrary-width-uniform-half-rate.json --lean. Inspect PrimeList.arbitrary_width_half_rate35. The agreement condition uses 681337*(2*k) <= 1000000*|T| + 1080000 for a set T of simultaneous matches."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "杨子凡 (GitHub: wuqingnoeyu-alt) directed the research and provided the earlier mathematical work and objectives. OpenAI Codex assisted with developing the proof, Lean formalization, numerical checks, literature comparison and drafting. The bundle reuses our code from #2269 and uses Mathlib."
+  },
+  "limitations": "The rate is fixed at one half. The result excludes positive characteristic at most k-1. It gives an upper bound without sharpness, an efficient decoding algorithm or a matching lower bound. The example at n = 262144 exceeds the concrete KoalaBear list budget. We do not combine this threshold with the smaller constant from #2269. No affine-line MCA bound, protocol score, milestone completion or general capacity result is claimed."
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: table-oracle translation exact frontier - injective read homomorphism, adjoint, powers, trace, standard-oracle identity/self-adjoint iff (formal)",
+  "claim": "Stated over the pinned VCVio table oracle Quantum.tableOracle and standard oracle Quantum.standardOracle (VCVio de1c84d6, Compressed/Oracle: the purified-QROM translation operators behind the T1.4 compressed-oracle equivalence, Lemma 4.4 of ePrint 2025/2166), for finite query, answer and table types with Y a finite abelian group. Contribution.t1_table_oracle_translation_exact_frontier proves, in three bundled components: (1) read addition is operator multiplication, tableOracle (r+r') = tableOracle r * tableOracle r', and the read is exactly recoverable, tableOracle r = tableOracle r' iff r = r', so the read-to-oracle map is an injective group homomorphism and all table oracles commute; (2) the adjoint is negation, (tableOracle r)^H = tableOracle (-r), tableOracle r = 1 iff r = 0, powers are scalar multiples, (tableOracle r)^n = tableOracle (n • r) (hence (tableOracle r)^n = 1 iff n • r = 0, and involution iff every read value is 2-torsion), and the trace is exact, the number of pairs (t,x) with r t x = 0 times |Y|, with full trace iff r = 0; (3) the standard oracle is the identity iff Y is trivial or X is empty, and is self-adjoint iff every y : Y satisfies y + y = 0 or X is empty (its square is tableOracle (2 • Database.lookup) by the power law). The statement avoids matrix multiplication and powers over the database register and repeats no power term: an earlier seven-component formulation stopped in independent verification on rendered-statement resource limits without a merit judgement, and this bundled form renders at about 20.6 KB under pp.all against about 46.6 KB before.",
+  "novelty": "New structural axis: the exact operator algebra of the pinned table oracle as a function of the table read. Upstream defines tableOracle/standardOracle, proves the isometry property and the diagonal-block conjugation law, and proves the analogous addition law only for the single-function oracleUnitary. It does not state that reads add under operator multiplication for a table register, that the read is recoverable from the operator, the power law and identity criterion, the exact trace as a vanishing-read count, or the identity/self-adjoint classification of the standard oracle. This is the translation-group structure consumed by the purified-runtime side of the T1.4 compressed-oracle equivalence.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.tableOracle, tableOracleEquiv, tableOracle_apply, conjTranspose_tableOracle_mul_self, submatrix_conj_tableOracle, standardOracle, conjTranspose_standardOracle_mul_self (VCVio de1c84d6, Compressed/Oracle); Quantum.oracleUnitary_add, conjTranspose_oracleUnitary (QuantumFoundations).",
+      "relationship": "Upstream defines the table/standard oracles as permutation matrices, proves they are isometries and computes diagonal-block conjugation; the addition/adjoint laws are stated only for oracleUnitary of a single function, not for a table register. The injective homomorphism, fiber, power/order, trace and standard-oracle classifications here are new."
+    },
+    {
+      "reference": "Credited/local-reserve compressed-oracle operator cards: t1-phase-cell-character-exact-frontier (phaseCell), t1-one-cell-binary-event-exact-frontier (binaryFlipSet/flipCell/cellDiag), t1-collision-potential-exact-frontier (collisionPotential), t1-consistency-projector-exact-frontier (checkProjector), and the in-judging t1-compressed-oracle-instability-exact-frontier (Database.instability).",
+      "relationship": "Those classify the one-cell phase/diagonal operators, the collision potential, the consistency projector and database instability. None concerns the table-register translation operators tableOracle/standardOracle or read recoverability."
+    },
+    {
+      "reference": "PR-title neighbours mentioning table/translation: open #1702/#1807 and closed #1261/#1175 (Keccak table-matching, rho table, Hellman chain-table), open #1901/#1908/#1875 and closed #1658/#1595 (Reed-Solomon translation), closed #324 (purified trace distance), closed #131 (partial-table concentration).",
+      "relationship": "Those are Keccak/RS/Hellman table or translation results, a purified trace-distance bound and a concentration bound. None states the table-oracle read homomorphism, its fibers, trace formula or the standard-oracle identity/involution frontier."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact frontier of the table-register translation operators.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 492 credited research-branch submission slugs and 492 artifact files and 2096 open+closed PR titles (436 open, 1660 closed) of MuncleUscles/pq-theory for tableOracle, standardOracle, table-oracle, standard-oracle, oracleUnitary and purified-oracle terms: 0 matches in slugs and PR titles; table/translation title hits are Keccak, Reed-Solomon and Hellman cards distinguished above; GitHub code search for tableOracle in the repository returned 0 items. Local reserves/in-judging pq-theory cards use phaseCell, flipCell/cellDiag, collisionPotential, checkProjector and instability, none tableOracle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-table-oracle-translation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.Oracle] (pinned VCVio de1c84d6a948a3f7f6b379d94dd4358904188b34, byte-identical local checkout): timeout 180 lean --trust=0 on the artifact source with that import exits 0 with no warnings; #print axioms Contribution.t1_table_oracle_translation_exact_frontier gives [propext, Classical.choice, Quot.sound]; pp.all rendering of the root statement is about 20.6 KB (earlier seven-component form about 46.6 KB). No sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search over credited slugs, artifacts and PR titles, proved the exact table-oracle translation frontier over the pinned Quantum.tableOracle/standardOracle declarations (injective read homomorphism, adjoint by negation, powers, exact trace, standard-oracle identity/self-adjoint classification), and wrote the complete Lean proof with local kernel verification."
+  },
+  "limitations": "The result classifies the table-register translation operator family itself; it does not reprove the compressed-oracle equivalence (Lemma 4.4), any commutator/leak bound, or any T1.1 collision bound that consume it, and it does not improve any constants. The answer type must be a finite abelian group, as in the pinned table-oracle definition."
+}

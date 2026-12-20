@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Subfield rigidity of square-root agreement slopes for additive ArkLib RS(q,2) centres",
+  "claim": "For arbitrary additive f on a full ArkLib domain over a finite field of order t², count zero-intercept messages [0,c] by the number of encoder agreements with f. Suppose two distinct slopes a,b each have t agreements and a third d has at least t. The scalars preserving the a-agreement set form a proper subfield K. A slope c has at least t agreements iff c=b or ((c-a)/(b-c))/((d-a)/(b-d)) belongs to K. This recovers the entire qualifying set from three slopes and one agreement set.",
+  "novelty": "Resubmission of #1796 after an import failure. At equality the Cartesian addition map from the first two agreement sets becomes bijective. Each other slope is a graph in this decomposition, with full size exactly when its ratio transports the first set into the second. The third slope supplies an invertible transport. Dividing by it reduces all remaining tests to scalar stability of just the first set. The result is a projective subline description directly at the encoder, including a proof that the stabilizer field cannot be the whole ambient field.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Uses the linear evaluation map on an affine polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1741",
+      "relationship": "Reuses my encoder bridge and adapts my product injection to prove surjectivity at equality. That proof works strictly above the boundary and only one slope survives there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "One specific centre over prime-square fields. Here any additive map satisfying the three slope hypotheses has a full ratio classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1650",
+      "relationship": "Earlier coefficient reconstruction technique used in the encoder bridge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1796",
+      "relationship": "My original submission closed before merit review. This revision migrates the same result to the current verifier."
+    }
+  ],
+  "research_direction": "Summit T5.2 Reed–Solomon agreement lists at the square-root boundary",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the linear evaluation map on an affine polynomial.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1741",
+        "title": "Additive list punctures",
+        "authors": [
+          "kirilaa"
+        ],
+        "relationship": "Reuses my encoder bridge and adapts my product injection to prove surjectivity at equality. That proof works strictly above the boundary and only one slope survives there.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+        "title": "Frobenius centre census",
+        "authors": [
+          "PR 849 contributors"
+        ],
+        "relationship": "One specific centre over prime-square fields. Here any additive map satisfying the three slope hypotheses has a full ratio classification.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1650",
+        "title": "CompPoly RS ties",
+        "authors": [
+          "PR 1650 contributors"
+        ],
+        "relationship": "Earlier coefficient reconstruction technique used in the encoder bridge.",
+        "priority_evidence": "Earlier public research."
+      }
+    ],
+    "discovery_basis": "Studied the equality case of my earlier product bound. A third large slope identifies two equal-size factors by scaling. The remaining slopes are controlled by the scalar stabilizer."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-slope-subfield-rigidity-v2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-slope-subfield-rigidity-v2.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the decomposition, graph criterion, stabilizer field, properness and ratio classification. The bridge and product argument are adapted from my prior work identified above."
+  },
+  "limitations": "Full length and dimension two. Counts zero-intercept slopes only. Requires two exact square-root counts and a third qualifying slope. No assertion about general nonadditive centres or the T5 summit conjecture. This is an ordinary T5 result."
+}

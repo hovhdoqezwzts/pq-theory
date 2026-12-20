@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "LXYYZ26 folded Reed-Solomon curve MCA bound: mcaError <= (ell*n*t + 3*ell^2*t^3)/|F| at radius 1 - rho - 2/t",
+  "claim": "Proves the enrolled Wave 2 milestone lxyyz26-frs-curve-mca verbatim: for an admissibly folded Reed-Solomon code frsCode domain k s omega with s*n < |F|, ell >= 1, t > 0, 4*ell*t^2 < s, mcaError (univariatePowersGenerator F ell) (frsCode domain k s omega) (1 - k/(s*n) - 2/t) <= ENNReal.ofReal ((ell*n*t + 3*ell^2*t^3)/|F|). Proof: the sharp subspace-design profile of frsCode at r=(ell+1)*t is at most rho + 1/(2t) (using 4*ell*t^2 < s), so degree-ell curve pinning (curveCloseSpan finrank bound, terminal curve pinning with retention a=3*ell^2*t^3, b=2*ell*t, Vandermonde interpolation onto a codeword curve) gives strong curve decodability; the Lambda list bound at the boosted radius delta*2t/(2t-1) and curve boost to b'=ell*n+1 finish via IsCurveDecodable.mcaError_le. Corner ell=1,t=2 forces k=0 and the zero code bound; small field via mcaError <= 1 and budget.",
+  "novelty": "Enrolled Wave 2 milestone (statement_hash 50c48038c2421f4e0e245abe9bf99b3bd24a2df1c8efb346b5c711d34af26f25, +2500, reserve 40%). Pinned ArkLib@08dd9464 contains only the ell=1 affine-line frs_mcaError_le; the degree-ell curve version, sharp-profile bound at r=(ell+1)*t, and curve pinning for subspace designs are new here. No competing PR or credited record for this statement_hash was found at submission time.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CapacityBounds/Frs.lean: frs_mcaError_le (ell=1 affine-line case), isSubspaceDesign_frsCode_sharpProfile, sharpSubspaceProfile_two_mul_le_rate_add",
+      "relationship": "Direct ell=1 predecessor; this proof generalizes the profile bound to r=(ell+1)*t and the pinning/boost pipeline to degree-ell curves."
+    },
+    {
+      "reference": "ArkLib@08dd9464 CapacityBounds/SubspaceDesign.lean and ProximityGap/CurveDecoding.lean: subspace_design_mcaError_le, IsCurveDecodable.mcaError_le",
+      "relationship": "Base subspace-design and curve-decoding machinery reused as pinned imports."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib MCA bounds: folded Reed-Solomon degree-ell curve proximity gap (LXYYZ26) via subspace-design curve pinning",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464 in pq-theory Policy v7)",
+        "title": "ArkLib coding theory library: subspace-design affine-line MCA bound and curve decoding",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports; ell=1 pipeline generalized, private pinning helpers replicated in curve form.",
+        "priority_evidence": "ArkLib@08dd9464 and statement_hash 0e553a0d... enrolled in pq-theory Wave 2 (#2133/#2140); local verification compiled against that pin."
+      }
+    ],
+    "discovery_basis": "Wave 2 enrolled milestones screened 2026-12-18 by statement_hash in research records and open/merged PR search; gg25-subspace-design-curve-mca uncontested and uncredited, components present in pinned ArkLib except curve pinning."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lxyyz26-frs-curve-mca.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/lxyyz26-frs-curve-mca.json --lean. Locally: lake env lean on the artifact source with the two listed ArkLib imports at ArkLib@08dd9464 (exit 0, axioms propext/Classical.choice/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the complete formalization (~1980 lines): curveCloseSpan finrank bound, StrongCurveDecodable, terminal curve pinning induction with retention, Vandermonde interpolation onto codeword curves, curve boost, sharp subspace profile bound at r=(ell+1)*t, Lambda radius estimate, and final assembly including ell=1/t=2 zero-code corner and small-field budget."
+  },
+  "limitations": "Statement is exactly the enrolled milestone; no claim for ell=0, t=0, or 4*ell*t^2 >= s (excluded by hypotheses). Compiled locally against ArkLib@08dd9464 with its lakefile VCVio dependency; verifier pin alignment to be confirmed at preflight."
+}

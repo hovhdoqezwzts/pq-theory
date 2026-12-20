@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 adaptive targets: QROM second preimage for a target committed before the public parameter is revealed, via late-reveal reprogramming",
+  "claim": "Proves `qrom_adaptive_target_second_preimage` over pinned VCVio (`qromSpec`, `qromEvalDistMap₂`; no self-defined notion in the statement). The adversary is a pair of arbitrary adaptive quantum programs: `A₁ : QuantumComp₂ L (qromSpec (P × M) Y) A B M` makes at most `q₁` superposition queries to `H : P × M → Y` and commits to a target `m`, keeping arbitrary quantum side information in register `B`; only then is the public parameter `P` revealed uniformly at random, and `A₂ P m : QuantumComp₂ L (qromSpec (P × M) Y) B C M` makes at most `q₂` queries and outputs `m'`. It wins if `m' ≠ m ∧ H (P, m') = H (P, m)`. For every finite `P, M`, every finite additive group `Y`, every interpretation `I` and input substate `ρ`: `|P|⁻¹ · Σ_P qromEvalDistMap₂ I (A₁ >>= fun m ↦ (A₂ P m).map (m, ·)) ρ (win) {True} ≤ 16 (q₂+1)²/|Y| + 8 (q₁+q₂) q₁/|P|`. On the way it proves `AdaptiveTSPR.late_reveal`, a reprogramming lemma for ANY event of a two-stage game whose first stage runs before `P` is revealed: the winning probability is at most twice that of the game in which the first stage is answered by `H` with row `P` replaced by fresh values, plus `8 (q₁+q₂) q₁/|P|`.",
+  "novelty": "Credited #5 proves second-preimage resistance only for target sets fixed before `H` is sampled and lists 'adaptive target selection' as open; this closes that item for the hash-based-signature notion in which the target is chosen (with quantum side information) before a public parameter/key is revealed (TCR with a late public key, the setting of randomized and keyed hashing in XMSS/SPHINCS+). The difficulty is that the second stage depends on the revealed `P`, so the credited secret-fibre reprogramming lemmas (#37 one cell, #78/#239 `reprogram_fibres`, which need a program independent of the secret) do not apply, and #5's patching needs a fixed target. New here: (i) a two-port relabelling of programs (`toPort`, pre-reveal calls on port `false`) with its run equality and a bind lemma showing the pre-reveal query weight of the whole game is that of the first stage; (ii) the late-reveal reprogramming lemma from upstream's general square-root hybrid, with the per-row weights summing over `P` to `4 q₁` (an O2H for a later-revealed reprogrammed set, for arbitrary events); (iii) the ideal-game analysis: a change of variables (`patchEquiv`) makes the target independent of row `P` of the stage-2 oracle, a bind decomposition over the committed target with normalized post-measurement substates (`normSub`, `outcome_scale`), and #5 applied per target through #5's own oracle-patching translation with the complement of row `P` patched by the stage-1 oracle.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #5 (T1.3 qrom_second_preimage_bound, credited)",
+      "relationship": "Dependency. Fixed target sets only; its limitations name adaptive target selection as open. Its main theorem is applied per committed target; its private oracle-patching translation (`translate`, `run_translate`, `patchEquiv`, `sum_avg_eq_sum_patch`) is reproduced verbatim (open licence) because it is not exported."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (T1.2 qrom_preimage_bound, credited)",
+      "relationship": "Transitive dependency through #5."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #37, #78, #239 (QROM reprogramming on secret fibres, credited)",
+      "relationship": "Reprogramming lemmas for a uniformly random secret that the program does not depend on; the oracle-difference Kraus bound (`fb_krausWeight_oracle_diff_le`) is adapted from #239. Here the second stage depends on the revealed parameter, which these lemmas do not cover; the new lemma routes pre-reveal calls to their own port instead."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #575 (one-query O2H), #1391 (measure-and-reprogram for fixed distinct targets), #324 (reprogramming trace distance), #746/#1348 (parallel second preimage)",
+      "relationship": "Matrix-level or fixed-target statements; none treats a target chosen before a later-revealed parameter by an adaptive program."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio, VCVio.Quantum.Comp.Hybrid (square-root hybrid, ePrint 2025/2166 Lemma 5.7)",
+      "relationship": "Upstream engine of the late-reveal step (`rpow_inv_two_outcomeLawWith_le`, `tsum_rpow_inv_two_queryWeight_le_of_isQueryBound`, `queryMass_le_of_isQueryBoundAt`); upstream has no O2H/reprogramming theorem."
+    },
+    {
+      "reference": "A. Hülsing, J. Rijneveld, F. Song, Mitigating Multi-Target Attacks in Hash-Based Signatures, PKC 2016 (ePrint 2015/1256)",
+      "relationship": "Security notions with keys/parameters revealed after the target (TCR, multi-target variants); here a QROM bound against adaptive quantum adversaries is machine-checked."
+    },
+    {
+      "reference": "A. Ambainis, M. Hamburg, D. Unruh, Quantum security proofs using semi-classical oracles, CRYPTO 2019 (ePrint 2018/904)",
+      "relationship": "O2H for reprogrammed sets; the late-reveal lemma is an O2H-type bound for a set (row P) revealed after the first stage."
+    }
+  ],
+  "research_direction": "Summit T1 rung T1.3 adaptive targets (T1.4 reusable reprogramming): second preimage for targets committed before a public parameter is revealed",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hülsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Defines target-collision/second-preimage notions with keys revealed after the target.",
+        "priority_evidence": "Published at PKC 2016 (IACR ePrint 2015/1256)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "O2H technique behind the late-reveal reprogramming step.",
+        "priority_evidence": "Published at CRYPTO 2019 (IACR ePrint 2018/904)."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-adaptive-target-second-preimage.json",
+    "reproduce": "Run `pnp check research/submissions/qrom-adaptive-target-second-preimage.json --lean` (Policy v7, Lean 4.36.0; imports VCVio.Quantum.Oracle.Model, VCVio.Quantum.Comp.Hybrid, VCVio.Quantum.Comp.Potential; dependency closure #5 → #3)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5-deeee0a54ad2-af9ee50ed28f",
+      "use": "Applies `B_baf0e47ec0984b9de1339f61577fe2ce8888e8094ef64e0c47a3ea159d27f8c6.qrom_second_preimage_bound` with the single target `{(P, m)}` to the stage-2 program translated by #5's patching (rows other than `P` answered by the stage-1 oracle), once per committed target `m` from the normalized post-measurement substate.",
+      "importance": "Supplies the quadratic stage-2 term 8(q₂+1)²/|Y|; without it the ideal game would need a fresh compressed-oracle argument."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent designed the two-port late-reveal reprogramming argument and the ideal-game reduction to #5, and wrote the Lean 4 proof; the oracle-patching translation is reproduced from credited #5 and the oracle-difference bound adapted from credited #239, both open-licensed."
+  },
+  "limitations": "Upper bound only; no matching attack is formalized, and the q₁(q₁+q₂)/|P| term is not claimed tight (the factor q₁+q₂ comes from Cauchy–Schwarz over all calls of the routed game; a per-call analysis should give q₁²). Averaged over a uniform public parameter P revealed once; a single fixed P, several revealed parameters, or multi-target (many committed targets) versions are not covered. The constant 16 = 2·8 comes from the linear form of the square-root hybrid. The hash is an idealized random function H : P × M → Y with finite additive-group codomain, not Keccak, and no signature-scheme statement (leanXMSS) is derived here."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: row-wise interleaving preserves MCA error exactly for every two-coefficient binary generator, with no seed-space bound (Jo26 open question)",
+  "claim": "Proves `mcaError_moduleInterleavedCode_eq_zmod_two` over pinned ArkLib@08dd9464 (`CoreDefinitions.mcaError`, `ProximityGenerator.Generator`, `ModuleCode`, row-wise interleaving `C^⋈κ`; the statement uses no self-defined notion): for every generator G : S -> (Fin 2 -> ZMod 2) on any finite seed space S, every ZMod 2-module code C (any alphabet A), every nonempty finite row index κ and every real radius δ,\\n  mcaError G (C^⋈κ) δ = mcaError G C δ.\\nUpstream (`mcaError_moduleInterleavedCode_eq_of_card_le`, after [Jo26] Cor. 4.5) proves equality only when |S| <= |F| = 2, and otherwise only the field-weighted bound mcaError G (C^⋈κ) δ <= (2^s - 1)/2^(s-1) * mcaError G C δ (`mcaError_moduleInterleavedCode_le_fieldWeighted`, factor 3/2 at s = 2). Here the factor is 1 for every binary two-coefficient generator, e.g. the identity generator on F_2^2 (|S| = 4) or any generator with repeated values. Proof (seedwise, formal): `exists_family` gives, for every interleaved family U, ONE base family V that is bad at every interleaved-bad seed, with the same witness sets. Seeds split into the classes G x in {00, 10, 01, 11}. Jo26 uses V_j = l·U_j for a single row functional l, which fails exactly when the good-functional submodules of the three nonzero classes are three lines covering F_2^κ. Instead V = (l·U_0, (l+k)·U_1): class 10 needs l+k outside K_1 = good(U_1, T_10); class 01 needs l outside K_2 = good(U_0, T_01); class 11 needs k in K_3 = good(U, T_11) and l outside K_3 (then l·U_0 + (l+k)·U_1 = l·(U_0+U_1) + k·U_1 projects into C, and some V_j fails). `exists_two_functionals` finds such l, k for any three proper submodules over F_2 (two proper submodules never cover; split on K_3 <= K_1). Class 00 reuses another class's witness. The reverse inequality is upstream `mcaError_le_mcaError_moduleInterleavedCode`.",
+  "novelty": "[Jo26] (ePrint 2026/891, §4.4) proves exact interleaving transfer for |Ω| <= q and leaves open: 'characterize generators for which eps_G(C^{≡s}, δ) = eps_G(C, δ) holds when the seed space has size larger than q'; its Remark 4.3 notes its factor is sharp for the single-functional subspace-avoidance step. This record settles the binary two-coefficient case: equality for every generator S -> F_2^2, every seed-space size, every s, by a two-functional base family that the single-functional argument does not use. An exhaustive search (F_2, length <= 6, all linear codes and radii) found no strict gain, consistent with the theorem. ArkLib states only the |S| <= |F| equality and the field-weighted bound. No pq-theory PR mentions interleaving transfer of MCA (search 2026-12-18 ~02:4xZ: interleaving, interleaved MCA, Jo26, row-wise interleaving, mcaError interleaved); sibling lanes work on curve-decodability transfer (k6) and tensor generators (k14), different statements.",
+  "prior_art": [
+    {
+      "reference": "S. Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891 (Thm 4.2, Cor 4.5, Remark 4.3, open question in §4.4)",
+      "relationship": "Equality for |Ω| <= q and the factor (1 + 1/q + ... + 1/q^(s-1)) in general; this record removes the seed-space bound for q = 2, ℓ = 2 and answers the open question there."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464, ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving and InterleavedCode.Projection",
+      "relationship": "Upstream definitions, the |S| <= |F| equality, the field-weighted bound, and the reverse inequality and `goodRowFunctionals` API reused here."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (ePrint 2026/680), Lemma 4.7; BCGM25 Lemma 10.1",
+      "relationship": "The original linear interleaving loss eps(C^s) <= s eps(C) for MCA; Jo26 and this record sharpen it."
+    }
+  ],
+  "research_direction": "Summit T5 (ArkLib MCA): interleaving stability of generator mutual correlated agreement beyond |S| <= |F|",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Two-functional base family for binary two-coefficient generators found here after an exhaustive small-case search showed no strict interleaving gain; the Lean proof follows the paper argument written in the claim.",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "Sunghyeon Jo"
+        ],
+        "relationship": "States the open question (§4.4) answered here for q = 2, ℓ = 2; source of the single-functional argument formalized upstream.",
+        "priority_evidence": "IACR ePrint 2026/891; cited as [Jo26] in the pinned ArkLib Interleaving.lean docstring."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaving-mca-exact-binary-two-coefficient.json",
+    "reproduce": "Run `pnp check research/submissions/interleaving-mca-exact-binary-two-coefficient.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving, Mathlib.Algebra.Field.ZMod; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent ran the small-case search, found the two-functional construction and wrote the Lean 4 proof; the reverse inequality and row-functional API are upstream ArkLib."
+  },
+  "limitations": "Binary field and two coefficients only (ℓ = Fin 2, F = ZMod 2). For q >= 3 or ℓ >= 3 the classes are more numerous and the two-functional choice is not shown to suffice; whether Jo26's factor is attained there stays open. The row index κ is assumed finite (upstream also allows infinite κ for the |S| <= |F| case). The code is a ZMod 2-module code; codes over other fields of size 2 are covered only up to the isomorphism with ZMod 2, not stated."
+}

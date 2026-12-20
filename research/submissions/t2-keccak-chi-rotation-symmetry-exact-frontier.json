@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "contributions": "Statement, Lean proof and local verification, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c"
+  },
+  "claim": "Summit T2 exact frontier for the coordinate symmetry of the Keccak chi row, the symmetry every chi differential/linear trail classification silently quotients by. For the explicit chi row on Fin 5 -> ZMod 2, ChiSym.result proves jointly: (1) Classification: a coordinate permutation sigma of the five row positions commutes with chi (chi r composed with sigma equals chi of r composed with sigma, for every row r) if and only if sigma is a rotation i |-> i + k. The coordinate-symmetry group of chi is therefore exactly the cyclic group C5 of order 5; in particular no reflection commutes with chi, so mirror-image trails are not identified by any coordinate symmetry. The proof is structural, not a census: chi of a basis row e_j is supported exactly on {j, j-2} with value 1 at j-2, so commutation forces the inverse permutation tau to satisfy tau (j-2) = tau j - 2 for all j, and 2 generates Fin 5, hence tau, and so sigma, is a rotation. (2) Trail invariance: every difference-distribution-table entry of chi is invariant under simultaneous rotation of input and output differences, DDT[a][b] = DDT[rot a][rot b] as exact Finset.card counts, so differential trail weights through a chi row are constant on rotation orbits. A pinned VCVio qromSpec bridge (320 row ports) ties the row layer to the T1 quantum-oracle interface.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-keccak-chi-rotation-symmetry-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned Policy v7 verifier on ChiSym.result (imports Mathlib.Data.Finset.Card, Mathlib.Data.ZMod.Basic, VCVio.Quantum.Oracle.Model); locally lean 4.36.0 --trust=0 on the assembled artifact source (imports plus source, no import lines in source) exits 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Coordinate permutations only: the classification does not address general affine (EA/CCZ) symmetries of chi, translations, or symmetries of the full Keccak round including theta/rho/pi/iota, and it does not by itself bound any multi-round trail weight. The qromSpec conjunct is an interface bridge identifying the 320-row chi layer (Fin 320 row ports) with the pinned quantum-oracle port type; no QROM security bound is asserted. Reflection non-commutation is proved via the classification; the explicit mirror DDT discrepancy quoted in provenance is brute-force evidence, not a separate formal conjunct.",
+  "novelty": "No coordinate-symmetry, rotation-orbit or necklace result for the Keccak chi row exists on this track: credited and open T2 work bounds trail weights, chi differential/linear/boomerang/division spectra, derivative rank, invariant states and sponge distinguishers, none of which classifies which coordinate permutations commute with chi. Rotational cryptanalysis of whole permutations and the yoyo/mixture row-swap properties are different statements: here the object is the exact symmetry group of the chi row itself. The new exact step is the iff classification (rotations only, reflection excluded) proved from the basis-row support {j, j-2}, bundled with exact DDT rotation-invariance, which together fix precisely how far chi trail search can be quotiented by coordinate symmetry: by the factor-5 rotation group, and no further.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited: exact joint differential spectrum of the Keccak chi row. Here the symmetry group of chi itself is classified and DDT entries are proved constant on its orbits; no spectrum value is recomputed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2078",
+      "relationship": "Open: chi DDT and LAT geometric weight classification with a multi-row trail weight floor. Here the exact coordinate-symmetry group C5 that such classifications quotient by, with reflection explicitly excluded."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2282",
+      "relationship": "Open: Keccak chi invariant states, row-constant iff and rho/pi/chi fixed states. Invariant states are fixed points of the round maps; here commuting coordinate permutations of the chi row are classified, a different symmetry notion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2303",
+      "relationship": "Open: two-chi-layer yoyo zero-pattern frontier, swapping ciphertext rows on the agreement set. Here no rows are swapped between texts; the five positions inside one chi row are permuted and the commuting permutations are classified exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/655",
+      "relationship": "Open: linear structures of masked chi components. Linear structures are input translations with constant derivative; here coordinate permutations commuting with chi are classified, and the DDT orbit invariance they induce is proved."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Checked 2026-12-19 against the reserve10 snapshots: 528 merged pq-theory submission slugs and 366 open PR titles on base research; searches for rotation-symmetry, coordinate-symmetry, necklace, chi orbit, chi symmetry and chi commute return no chi item (orbit hits are RS monomial orbits and sponge squeeze-orbit; symmetry hits are RS automorphisms). Adjacent occupied or rejected families screened out: complement, slide, rotational cryptanalysis, zero-correlation, algebraic immunity, rectangle, conditional differential, cube, subspace trail, herding, fault, biclique, Walsh/nonlinearity, Ascon, binary MDS, mixture differential (merit-rejected #2310), yoyo (open #2303), boomerang (open #2292), division property (open #1844), inverse-chi differential-linear (open #2231), chi invariant states (open #2282), DDT/LAT geometric classification (open #2078). Formulae verified by brute force before formalizing: exactly 5 of 120 coordinate permutations commute with chi, all rotations; DDT is rotation-invariant on all 1024 entries while mirror reflection changes 350 of 1024 DDT entries (e.g. a=00001, b=11000: DDT 0 versus mirrored 8), confirming the reflection exclusion is sharp.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2: Keccak differential-trail companions, chi coordinate-symmetry exact frontier.",
+  "schema_version": 3,
+  "title": "Summit T2: Keccak chi coordinate-symmetry exact frontier - rotations C5 only, DDT rotation-invariant"
+}
